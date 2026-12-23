@@ -1,0 +1,31 @@
+name: Submit URLs to IndexNow
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for GitHub Pages deploy
+        run: sleep 45
+
+      - name: Submit URLs to IndexNow
+        run: |
+          curl -s -o response.txt -w "%{http_code}" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "www.amaregetachew.com",
+              "key": "cd197aa094114d91aad065b1a83524dd",
+              "keyLocation": "https://www.amaregetachew.com/cd197aa094114d91aad065b1a83524dd.txt",
+              "urlList": [
+                "https://www.amaregetachew.com/",
+                "https://www.amaregetachew.com/faq.html",
+                "https://www.amaregetachew.com/blog-installment-apartments-addis-ababa.html",
+                "https://www.amaregetachew.com/about.html",
+                "https://www.amaregetachew.com/contact.html"
+              ]
+            }'
+          echo "IndexNow HTTP status: $(cat response.txt)"
