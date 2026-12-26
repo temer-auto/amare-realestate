@@ -1,207 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact - Amare Getachew Haile</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="canonical" href="https://www.amaregetachew.com/contact.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <title>Contact Amare Getachew | Addis Ababa Real Estate Investment Advisor</title>
+  <meta name="description" content="Contact Amare Getachew (አማረ ጌታቸው) on WhatsApp, Telegram, phone, or email for off-plan apartments, commercial shops, reservation, and PP pricing.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Amare Getachew Real Estate">
+  <meta property="og:url" content="https://www.amaregetachew.com/contact.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a1626;
+      --gold: #dfb55c;
+      --gold-light: #f4d58d;
+      --wa: #25d366;
+      --tg: #1d9bf0;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(244, 213, 141, 0.34);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Inter", "Noto Sans Ethiopic", -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #070f1a;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { width: min(960px, 92%); margin: 0 auto; }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            background-color: #f8f9fa;
-        }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(10, 22, 38, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 0;
+      flex-wrap: wrap;
+    }
+    .nav-links { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+    nav a { color: var(--text); text-decoration: none; font-weight: 600; }
+    nav a[aria-current="page"] { color: var(--gold-light); }
 
-        /* Styled Contact Box Content Wrapper */
-        .contact-main {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 40px 20px;
-        }
+    .contact-main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2.5rem 0 3rem;
+    }
+    .contact-card {
+      background: rgba(13, 27, 46, 0.92);
+      max-width: 580px;
+      width: 100%;
+      padding: 2.25rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .contact-card h1 { font-size: 1.85rem; margin-bottom: 0.3rem; }
+    .contact-card h2 {
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.5rem;
+    }
+    .am-role { color: var(--gold-light); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem; }
 
-        .contact-card {
-            background: #ffffff;
-            max-width: 550px;
-            width: 100%;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            text-align: center;
-            border-bottom: 4px solid #e94560;
-        }
+    .contact-method { margin-bottom: 1.25rem; color: var(--muted); font-size: 1rem; }
+    .contact-method strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+    }
+    .contact-method a { color: #fff; text-decoration: none; font-weight: 600; }
+    .contact-method a:hover { color: var(--gold-light); text-decoration: underline; }
 
-        .contact-card h1 {
-            font-size: 26px;
-            color: #1a1a2e;
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-top: 1.5rem;
+    }
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .btn-wa { background: var(--wa); color: #052211; }
+    .btn-tg { background: var(--tg); color: #fff; }
+    .btn-gold {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy);
+    }
 
-        .contact-card h2 {
-            font-size: 16px;
-            color: #e94560;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 25px;
-            font-weight: 600;
-        }
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(10, 22, 38, 0.92);
+      color: var(--muted);
+      padding: 1.75rem 0 2.25rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .footer-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.65rem;
+    }
+    footer p { margin: 0.25rem 0; }
+    .footer-bottom { margin-top: 0.9rem; font-size: 0.8rem; color: #94a3b8; }
 
-        .contact-method {
-            margin-bottom: 20px;
-            font-size: 16px;
-            color: #4e4e4e;
-            line-height: 1.6;
-        }
-
-        .contact-method strong {
-            color: #1a1a2e;
-            display: block;
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 4px;
-        }
-
-        .contact-method a {
-            color: #e94560;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .contact-method a:hover {
-            text-decoration: underline;
-        }
-
-        /* Footer Styles */
-        .footer {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            color: #ffffff;
-            padding: 30px 20px;
-            text-align: center;
-            border-top: 4px solid #e94560;
-        }
-
-        .footer-container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .footer-name {
-            font-size: 22px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin-bottom: 15px;
-            color: #e94560;
-            text-transform: uppercase;
-        }
-
-        .footer-divider {
-            width: 80px;
-            height: 2px;
-            background-color: #e94560;
-            margin: 0 auto 15px auto;
-        }
-
-        .footer-details {
-            font-size: 15px;
-            line-height: 1.8;
-            color: #d1d1d1;
-        }
-
-        .footer-details span {
-            color: #ffffff;
-            font-weight: 500;
-        }
-
-        .footer-bottom {
-            margin-top: 20px;
-            font-size: 12px;
-            color: #888888;
-            letter-spacing: 0.5px;
-        }
-
-        /* Responsive UI adjustments */
-        @media (max-width: 480px) {
-            .contact-card {
-                padding: 25px;
-            }
-            .contact-card h1 {
-                font-size: 22px;
-            }
-            .footer-name {
-                font-size: 18px;
-            }
-            .footer-details {
-                font-size: 13px;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- ============================================ -->
-    <!-- MAIN CONTACT SECTION                        -->
-    <!-- ============================================ -->
-    <main class="contact-main">
-        <div class="contact-card">
-            <h1>Get In Touch</h1>
-            <h2>Real Estate Investment Advisor</h2>
-            
-            <div class="contact-method">
-                <strong>Phone Channel</strong>
-                +251 937 103600
-            </div>
-
-            <div class="contact-method">
-                <strong>Email Address</strong>
-                <a href="mailto:info@amaregetachew.com">info@amaregetachew.com</a>
-            </div>
-
-            <div class="contact-method">
-                <strong>Registered Enterprise Location</strong>
-                Addis Ababa, Kirkos Sub-city, Woreda 08, Kebele 17/18, House No 005, Ethiopia
-            </div>
-        </div>
-    </main>
-
-    <!-- ============================================ -->
-    <!-- FOOTER - Amare Getachew Haile               -->
-    <!-- ============================================ -->
-    <footer class="footer">
-        <div class="footer-container">
-
-            <!-- Name -->
-            <div class="footer-name">Amare Getachew Haile</div>
-            <div class="footer-divider"></div>
-
-            <!-- Details -->
-            <div class="footer-details">
-                <p>
-                    <span>TIN:</span> 0051845324
-                </p>
-                <p>
-                    Addis Ababa, Kirkos Sub-city, Woreda 08, Kebele 17/18, House No 005, Ethiopia
-                </p>
-            </div>
-
-            <!-- Bottom line -->
-            <div class="footer-bottom">
-                &copy; 2026 Amare Getachew Haile. All rights reserved.
-            </div>
-
-        </div>
-    </footer>
-    <!-- ============================================ -->
-
-</body>
-</html>
+    @media (max-width: 520px) {
+      .contact-card { padding: 1.5rem; }
+      .cta-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</
