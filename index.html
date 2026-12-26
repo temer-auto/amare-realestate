@@ -3,872 +3,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <link rel="canonical" href="https://www.amaregetachew.com/" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <title>Amare Getachew – Real Estate Investment Advisor</title>
-  <meta name="description" content="Explore apartments and commercial shops in Addis Ababa with Amare Getachew (አማረ ጌታቸው). Ask discount price on WhatsApp.">
-  <meta name="author" content="Amare Getachew">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Amare Getachew Real Estate">
-  <meta property="og:url" content="https://www.amaregetachew.com/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230b1829'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle' fill='%23e5be67' font-family='Georgia,serif'%3EAG%3C/text%3E%3C/svg%3E">
+  <link rel="canonical" href="https://www.amaregetachew.com/contact.html">
+  <title>Contact | Amare Getachew</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --navy: #0a1626;
-      --gold: #dfb55c;
-      --gold-light: #f4d58d;
-      --wa: #25d366;
-      --call: #eab308;
-      --tg: #1d9bf0;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --border: rgba(244, 213, 141, 0.34);
-    }
-    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: "Inter", "Noto Sans Ethiopic", -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text);
-      background: #070f1a;
-      line-height: 1.55;
-      padding-bottom: 5.5rem;
-    }
-    a, button, select, input, .spot-card, .prop-card, .cat-pill, .cmp-btn { touch-action: manipulation; }
-    .am-text { font-family: "Noto Sans Ethiopic", "Inter", sans-serif; }
-    .container { width: min(1160px, 92%); margin: 0 auto; }
-
-    /* Glowing Top-Right WhatsApp Button */
-    .wa-glow-top-right {
-      position: fixed;
-      top: max(0.85rem, env(safe-area-inset-top));
-      right: max(0.95rem, env(safe-area-inset-right));
-      z-index: 95;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      text-decoration: none;
-      padding: 0.45rem 0.85rem 0.45rem 0.5rem;
-      border-radius: 999px;
-      background: rgba(8, 22, 36, 0.94);
-      border: 1.5px solid #25d366;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.78rem;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 0 18px rgba(37, 211, 102, 0.6), 0 10px 26px rgba(0, 0, 0, 0.55);
-      animation: waPulse 2.4s ease-in-out infinite;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .wa-glow-top-right:hover, .wa-glow-top-right:focus-visible {
-      transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 0 30px rgba(37, 211, 102, 0.95), 0 14px 30px rgba(0, 0, 0, 0.65);
-    }
-    .wa-glow-top-right img { width: 28px; height: 28px; border-radius: 999px; object-fit: contain; background: #fff; padding: 2px; display: block; }
-    @keyframes waPulse {
-      0%, 100% { box-shadow: 0 0 16px rgba(37, 211, 102, 0.5), 0 10px 24px rgba(0, 0, 0, 0.5); }
-      50% { box-shadow: 0 0 30px rgba(37, 211, 102, 0.9), 0 12px 28px rgba(0, 0, 0, 0.6); }
-    }
-
-    /* Hero */
-    .sky-hero {
-      position: relative;
-      min-height: 560px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      background: linear-gradient(180deg, #0b192c 0%, #10253f 55%, #070f1a 100%);
-    }
-    .agent-backdrop {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-      transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.05);
-      transition: transform 0.35s ease-out;
-    }
-    .agent-backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; opacity: 0.72; }
-    .sky-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgba(7, 15, 26, 0.86) 0%, rgba(10, 22, 38, 0.62) 48%, rgba(7, 15, 26, 0.96) 100%);
-    }
-
-    .topbar { position: relative; z-index: 5; padding: 0.95rem 0; padding-right: clamp(8.5rem, 19vw, 14.5rem); }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
-    .brand-wrap { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #fff; }
-    .brand-mark {
-      width: 40px; height: 40px; border-radius: 10px;
-      border: 1.5px solid var(--gold-light); display: grid; place-items: center;
-      font-family: "Playfair Display", Georgia, serif; font-weight: 700; color: var(--gold-light);
-      background: rgba(7, 15, 26, 0.7);
-    }
-    .brand-title { font-weight: 800; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1; }
-    .brand-sub { font-size: 0.72rem; color: var(--gold-light); letter-spacing: 0.12em; text-transform: uppercase; }
-    .nav-right { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
-    .nav-links { display: flex; gap: 0.9rem; font-size: 0.9rem; font-weight: 500; }
-    .nav-links a { color: #f1f5f9; text-decoration: none; }
-    .nav-links a:hover { color: var(--gold-light); }
-    .lang-toggle {
-      display: inline-flex; align-items: center; gap: 0.2rem;
-      background: rgba(7, 15, 26, 0.7); border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 999px; padding: 0.22rem 0.55rem; font-size: 0.78rem; font-weight: 700;
-    }
-    .lang-toggle button { border: none; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; font-size: 0.78rem; }
-    .lang-toggle button.active { color: var(--gold-light); }
-    .btn-explore {
-      text-decoration: none; padding: 0.58rem 1.15rem; border-radius: 8px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: var(--navy); font-weight: 800; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
-    }
-
-    .hero-center { position: relative; z-index: 4; text-align: center; padding: 1.5rem 0 1.4rem; }
-    .hero-center h1 { margin: 0; font-size: clamp(2.2rem, 5.8vw, 3.8rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.02em; }
-    .hero-am { margin: 0.55rem auto 0.35rem; color: var(--gold-light); font-weight: 700; font-size: 1rem; }
-    .hero-sub { margin: 0 auto 1.25rem; max-width: 64ch; color: #e2e8f0; font-size: 1rem; }
-
-    .search-bar {
-      width: min(880px, 100%); margin: 0 auto; display: grid; grid-template-columns: 1.35fr 1fr 1fr auto; gap: 0.55rem;
-      padding: 0.55rem; border-radius: 12px; background: rgba(9, 20, 35, 0.82); backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-    }
-    .search-bar select, .search-bar input {
-      width: 100%; padding: 0.72rem 0.85rem; border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 0.92rem; outline: none;
-    }
-    .search-bar input::placeholder { color: #cbd5e1; }
-    .search-bar option { background: #0d1f36; color: #fff; }
-    .btn-search {
-      border: none; border-radius: 8px; padding: 0.72rem 1.4rem;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); font-weight: 800; font-size: 0.92rem; cursor: pointer;
-    }
-
-    /* Spotlight */
-    .spotlight-wrap { position: relative; z-index: 6; margin-top: -3.1rem; padding-bottom: 1.25rem; }
-    .spotlight-grid { display: grid; grid-template-columns: minmax(280px, 560px); justify-content: center; }
-    .spot-card {
-      position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(244, 213, 141, 0.45);
-      background: #0d1e34; aspect-ratio: 16 / 10; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5); cursor: pointer;
-    }
-    .spot-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .spot-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(6, 13, 24, 0.94) 0%, rgba(6, 13, 24, 0.18) 65%, transparent 100%);
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 0.95rem; gap: 0.25rem;
-    }
-    .spot-overlay strong { font-size: 1.05rem; color: #fff; }
-    .spot-overlay span { font-size: 0.84rem; color: var(--gold-light); font-weight: 700; }
-
-    /* Controls */
-    .controls-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin: 1.15rem 0 0.55rem; }
-    .cat-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-    .cat-pill {
-      border: 1px solid var(--border); background: rgba(15, 33, 55, 0.78); color: #e2e8f0;
-      border-radius: 999px; padding: 0.46rem 0.95rem; font-size: 0.84rem; font-weight: 600; cursor: pointer;
-    }
-    .cat-pill.active { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); border-color: transparent; }
-    .chat-strip { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-
-    .btn-wa, .btn-call, .btn-tg, .btn-sync {
-      text-decoration: none; padding: 0.58rem 0.92rem; border-radius: 9px;
-      font-weight: 800; font-size: 0.84rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.42rem; cursor: pointer;
-      transition: box-shadow 0.18s ease, transform 0.18s ease, filter 0.18s ease;
-    }
-    .btn-wa { background: var(--wa); color: #052211; }
-    .btn-call { background: linear-gradient(135deg, var(--gold-light), var(--call)); color: var(--navy); }
-    .btn-tg { background: var(--tg); color: #fff; }
-    .btn-sync { border: 1px solid var(--border); background: rgba(15, 33, 55, 0.85); color: var(--gold-light); }
-    .btn-wa img, .btn-tg img { width: 18px; height: 18px; border-radius: 999px; object-fit: contain; background: #fff; padding: 1px; }
-
-    .btn-wa:hover, .btn-wa:focus-visible, .btn-wa:active { box-shadow: 0 0 24px rgba(37, 211, 102, 0.95); filter: brightness(1.06); }
-    .btn-call:hover, .btn-call:focus-visible, .btn-call:active { box-shadow: 0 0 24px rgba(234, 179, 8, 0.95); filter: brightness(1.06); }
-
-    .status-bar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.85rem; font-size: 0.84rem; color: var(--muted); }
-    .status-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-    .btn-reset { border: 1px solid var(--border); background: transparent; color: var(--gold-light); border-radius: 8px; padding: 0.3rem 0.7rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-    .btn-reset.active { background: rgba(223, 181, 92, 0.2); }
-
-    /* Cards */
-    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.05rem; align-items: start; }
-    .prop-card {
-      position: relative; background: rgba(13, 27, 46, 0.92); border: 1px solid rgba(244, 213, 141, 0.24);
-      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
-      transition: transform 0.16s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .prop-card:hover, .prop-card:focus-within, .prop-card.highlighted, .prop-card.expanded {
-      border-color: var(--gold-light);
-      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.65), 0 0 24px rgba(223, 181, 92, 0.34);
-    }
-    .prop-card:hover .prop-actions .btn-wa, .prop-card.highlighted .prop-actions .btn-wa, .prop-card.expanded .prop-actions .btn-wa, .prop-card:focus-within .prop-actions .btn-wa {
-      box-shadow: 0 0 22px rgba(37, 211, 102, 0.9);
-    }
-    .prop-card:hover .prop-actions .btn-call, .prop-card.highlighted .prop-actions .btn-call, .prop-card.expanded .prop-actions .btn-call, .prop-card:focus-within .prop-actions .btn-call {
-      box-shadow: 0 0 22px rgba(234, 179, 8, 0.9);
-    }
-
-    .prop-media { position: relative; height: 185px; background: #10243d; display: flex; align-items: flex-end; gap: 0.4rem; padding: 0.75rem; flex-wrap: wrap; }
-    .prop-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .prop-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,13,24,0.88), transparent 55%); }
-    .chip { position: relative; z-index: 2; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.24rem 0.58rem; border-radius: 999px; background: rgba(9,19,33,0.86); border: 1px solid var(--border); color: var(--gold-light); }
-    .prop-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
-    .prop-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
-    .prop-body h3 { margin: 0; font-size: 1.08rem; }
-    .card-tools { display: flex; gap: 0.35rem; flex-shrink: 0; }
-    .cmp-btn { border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--muted); border-radius: 8px; padding: 0.25rem 0.55rem; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
-    .cmp-btn.active { background: rgba(223,181,92,0.24); color: var(--gold-light); }
-    .spec-strip { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.8rem; color: #f1f5f9; }
-    .spec-tag { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(244, 213, 141, 0.22); border-radius: 8px; padding: 0.22rem 0.52rem; }
-    .prop-meta { margin: 0; font-size: 0.84rem; color: var(--muted); }
-    .prop-price { margin: 0.1rem 0 0; font-weight: 700; color: var(--gold-light); font-size: 0.88rem; }
-
-    .card-details {
-      display: none; margin-top: 0.35rem; padding: 0.75rem; border-radius: 12px;
-      background: rgba(7, 15, 26, 0.78); border: 1px solid rgba(244, 213, 141, 0.32); font-size: 0.82rem; color: #e2e8f0;
-    }
-    .prop-card.expanded .card-details { display: block; }
-    .card-details-row { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.25rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
-    .card-details-row:last-child { border-bottom: none; }
-    .card-details-row span { color: var(--muted); }
-    .card-details-row strong { color: var(--gold-light); text-align: right; }
-    .prop-actions { margin-top: auto; padding-top: 0.55rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-
-    /* Get In Touch & Follow Us */
-    .social-section {
-      margin-top: 2.25rem;
-      background: rgba(13, 27, 46, 0.94);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.5rem;
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 1.25rem;
-      align-items: center;
-    }
-    .social-section h2 { margin: 0 0 0.45rem; font-size: 1.22rem; color: var(--gold-light); }
-    .touch-list { display: flex; flex-wrap: wrap; gap: 0.55rem; }
-    .touch-pill {
-      display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none;
-      padding: 0.55rem 0.92rem; border-radius: 10px; border: 1px solid var(--border);
-      background: rgba(7, 15, 26, 0.78); color: #fff; font-weight: 700; font-size: 0.85rem;
-    }
-    .touch-pill img { width: 18px; height: 18px; border-radius: 4px; object-fit: contain; background: #fff; padding: 1px; }
-    .follow-box { display: flex; flex-direction: column; gap: 0.5rem; }
-    .follow-title { font-size: 0.92rem; font-weight: 700; color: var(--gold-light); }
-    .social-png-row { display: flex; gap: 0.55rem; flex-wrap: wrap; align-items: center; }
-    .social-png-link {
-      width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border);
-      background: rgba(7, 15, 26, 0.82); display: grid; place-items: center; text-decoration: none;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-    .social-png-link:hover { transform: translateY(-2px); border-color: var(--gold-light); }
-    .social-png-link img { width: 22px; height: 22px; object-fit: contain; display: block; }
-
-    /* Compare Modal */
-    .compare-tray { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 50; width: min(540px, 92%); background: #0e223b; border: 1px solid var(--gold); border-radius: 14px; padding: 0.65rem 0.9rem; display: none; align-items: center; justify-content: space-between; gap: 0.75rem; }
-    .compare-tray.visible { display: flex; }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(5,11,20,0.84); display: none; align-items: center; justify-content: center; padding: 1rem; }
-    .modal-backdrop.open { display: flex; }
-    .modal { width: min(820px, 100%); max-height: 86vh; overflow-y: auto; background: #0e2138; border: 1px solid var(--border); border-radius: 18px; }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); }
-    .modal-body { padding: 1.2rem; }
-    .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    .cmp-table th, .cmp-table td { padding: 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-    .cmp-table th { color: var(--gold-light); white-space: nowrap; }
-
-    footer.site-footer { margin-top: 1.5rem; border-top: 1px solid var(--border); padding: 1.5rem 0; color: var(--muted); font-size: 0.88rem; text-align: center; }
-
-    @media (max-width: 820px) {
-      .nav-links { display: none; }
-      .topbar { padding-right: 0; }
-      .search-bar { grid-template-columns: 1fr; }
-      .spotlight-grid { grid-template-columns: 1fr; }
-      .social-section { grid-template-columns: 1fr; }
-      .wa-glow-top-right span { display: none; }
-      .wa-glow-top-right { padding: 0.35rem; }
-      .wa-glow-top-right img { width: 34px; height: 34px; }
-    }
+    :root { --navy:#0a1626; --gold:#dfb55c; --gold-light:#f4d58d; --text:#f8fafc; --muted:#cbd5e1; --border:rgba(244,213,141,0.32); }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Inter","Noto Sans Ethiopic",sans-serif; min-height:100vh; display:flex; flex-direction:column; background:#070f1a; color:var(--text); }
+    .container { width:min(920px,92%); margin:0 auto; }
+    header { border-bottom:1px solid var(--border); background:rgba(10,22,38,0.95); }
+    nav { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0.95rem 0; flex-wrap:wrap; }
+    .nav-links { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; }
+    nav a { color:var(--text); text-decoration:none; font-weight:600; }
+    nav a[aria-current="page"] { color:var(--gold-light); }
+    .lang-btn { border:1px solid var(--border); background:transparent; color:var(--gold-light); border-radius:999px; padding:0.25rem 0.65rem; font-weight:700; cursor:pointer; }
+    main { flex:1; display:flex; align-items:center; padding:2.2rem 0; }
+    .card { width:100%; max-width:640px; margin:0 auto; background:rgba(13,27,46,0.95); border:1px solid var(--border); border-bottom:4px solid var(--gold); border-radius:16px; padding:2rem; }
+    h1 { font-size:1.75rem; color:var(--gold-light); margin-bottom:0.35rem; }
+    .sub { color:var(--muted); margin-bottom:1.25rem; }
+    .touch-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.6rem; margin-bottom:1.35rem; }
+    .touch-pill { display:flex; align-items:center; gap:0.5rem; text-decoration:none; padding:0.7rem 0.85rem; border-radius:10px; border:1px solid var(--border); background:rgba(7,15,26,0.82); color:#fff; font-weight:700; font-size:0.9rem; }
+    .touch-pill img { width:20px; height:20px; object-fit:contain; background:#fff; border-radius:4px; padding:1px; }
+    .follow-title { font-size:0.95rem; font-weight:700; color:var(--gold-light); margin-bottom:0.55rem; }
+    .social-row { display:flex; gap:0.55rem; flex-wrap:wrap; margin-bottom:1.35rem; }
+    .social-link { width:44px; height:44px; border-radius:10px; border:1px solid var(--border); background:rgba(7,15,26,0.85); display:grid; place-items:center; text-decoration:none; }
+    .social-link img { width:22px; height:22px; object-fit:contain; }
+    .back-btn { display:inline-block; text-decoration:none; padding:0.7rem 1.15rem; border-radius:10px; background:linear-gradient(135deg,var(--gold-light),var(--gold)); color:var(--navy); font-weight:800; font-size:0.9rem; }
+    footer { border-top:1px solid var(--border); background:rgba(10,22,38,0.95); color:var(--muted); padding:1.2rem 0; text-align:center; font-size:0.86rem; }
+    @media (max-width:600px) { .touch-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
-  <a id="wa-glow-top" class="wa-glow-top-right" href="#" target="_blank" rel="noopener noreferrer" aria-label="Ask discount price on WhatsApp">
-    <img class="png-wa" src="" alt="WhatsApp">
-    <span>Ask Discount Price</span>
-  </a>
-
-  <section class="sky-hero" id="top">
-    <div class="agent-backdrop" id="agent-backdrop">
-      <img id="agent-photo" src="" alt="AI Real Estate Advisor">
-    </div>
-    <div class="sky-scrim"></div>
-
-    <header class="topbar">
-      <div class="container topbar-inner">
-        <a class="brand-wrap" href="#top">
-          <div class="brand-mark">AG</div>
-          <div>
-            <div class="brand-title">Amare Getachew</div>
-            <div class="brand-sub">Investment Advisor</div>
-          </div>
-        </a>
-        <div class="nav-right">
-          <nav class="nav-links" aria-label="Primary">
-            <a href="#top" id="nav-home">Home</a>
-            <a href="#listings" id="nav-buy">Buy</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-            <a href="#compare-modal" id="nav-compare">Compare</a>
-          </nav>
-          <div class="lang-toggle">
-            <button type="button" id="lang-en" class="active">EN</button>
-            <span>/</span>
-            <button type="button" id="lang-am">አማ</button>
-          </div>
-          <a id="top-explore" class="btn-explore" href="#listings">Explore</a>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" id="c-brand">Amare Getachew</a>
+        <div class="nav-links">
+          <a href="index.html" id="c-home">Home</a>
+          <a href="about.html" id="c-about">About</a>
+          <a href="contact.html" aria-current="page" id="c-contact">Contact</a>
+          <button type="button" class="lang-btn" id="c-lang">አማ</button>
         </div>
-      </div>
-    </header>
-
-    <div class="container hero-center">
-      <h1 id="txt-title">Own Your Dream Property</h1>
-      <p class="hero-am am-text" id="txt-am">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ</p>
-      <p class="hero-sub">
-        Kazanchis apartment and commercial gated compound. Ask discount price on WhatsApp.
-      </p>
-
-      <form class="search-bar" role="search" id="search-form">
-        <input id="q-input" type="search" placeholder="Search Kazanchis, Sarbet, Ayat..." aria-label="Search projects">
-        <select id="loc-filter" aria-label="Location"><option value="">Location</option></select>
-        <select id="cat-select" aria-label="Category">
-          <option value="">Apartments &amp; Shops</option>
-          <option value="Apartments">Apartments</option>
-          <option value="Shops">Shops</option>
-        </select>
-        <button type="submit" id="search-btn" class="btn-search">Search</button>
-      </form>
+      </nav>
     </div>
-
-    <div style="height:3.4rem;"></div>
-  </section>
-
-  <main class="container">
-    <section class="spotlight-wrap" aria-label="Featured Project">
-      <div class="spotlight-grid" id="spotlight-grid"></div>
-    </section>
-
-    <div class="controls-row">
-      <div class="cat-pills" id="cat-pills">
-        <button type="button" class="cat-pill active" data-cat="">All</button>
-        <button type="button" class="cat-pill" data-cat="Apartments">Apartments</button>
-        <button type="button" class="cat-pill" data-cat="Shops">Shops</button>
-      </div>
-      <div class="chat-strip">
-        <button type="button" id="sync-btn" class="btn-sync">↻ Sync</button>
-        <a id="hero-wa" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer">
-          <img class="png-wa" src="" alt="WhatsApp">
-          <span>WhatsApp</span>
-        </a>
-        <a id="hero-call" class="btn-call" href="tel:+251937103600">📞 Call</a>
-        <a id="hero-tg" class="btn-tg" href="#" target="_blank" rel="noopener noreferrer">
-          <img class="png-tg" src="" alt="Telegram">
-          <span>Telegram</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="status-bar">
-      <span id="feed-status">Syncing live projects...</span>
-      <div class="status-actions">
-        <button type="button" id="toggle-all-btn" class="btn-reset">Show All Projects</button>
-        <button type="button" id="reset-filters" class="btn-reset">Reset Filters</button>
-      </div>
-    </div>
-
-    <section id="listings" aria-label="Off-Plan Comparison Grid">
-      <div id="listings-grid" class="listings-grid"></div>
-    </section>
-
-    <section class="social-section" id="contact-section" aria-label="Get in Touch">
-      <div>
-        <h2>Get in Touch</h2>
-        <div class="touch-list">
-          <a id="soc-wa" class="touch-pill" href="#" target="_blank" rel="noopener noreferrer"><img class="png-wa" src="" alt="WhatsApp"><span>WhatsApp</span></a>
-          <a id="soc-tg" class="touch-pill" href="#" target="_blank" rel="noopener noreferrer"><img class="png-tg" src="" alt="Telegram"><span>Telegram</span></a>
+  </header>
+  <main>
+    <div class="container">
+      <div class="card">
+        <h1 id="c-title">Get in Touch</h1>
+        <p class="sub" id="c-sub">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ</p>
+        <div class="touch-grid">
+          <a class="touch-pill" href="https://wa.me/251937103600?text=Hello%20Amare%20Getachew%2C%20please%20share%20discount%20price." target="_blank" rel="noopener noreferrer"><img class="ico-wa" src="" alt="WhatsApp"><span class="t-wa">WhatsApp</span></a>
+          <a class="touch-pill" href="https://t.me/amaregetachew" target="_blank" rel="noopener noreferrer"><img class="ico-tg" src="" alt="Telegram"><span class="t-tg">Telegram</span></a>
           <a class="touch-pill" href="tel:+251937103600">📞 +251 937 103 600</a>
           <a class="touch-pill" href="mailto:info@amaregetachew.com">✉ info@amaregetachew.com</a>
         </div>
-      </div>
-
-      <div class="follow-box">
-        <div class="follow-title">Follow us on</div>
-        <div class="social-png-row">
-          <a id="soc-ig" class="social-png-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img class="png-ig" src="" alt="Instagram"></a>
-          <a id="soc-tt" class="social-png-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img class="png-tt" src="" alt="TikTok"></a>
-          <a id="soc-yt" class="social-png-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img class="png-yt" src="" alt="YouTube"></a>
-          <a id="soc-li" class="social-png-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img class="png-li" src="" alt="LinkedIn"></a>
-          <a id="soc-fb" class="social-png-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img class="png-fb" src="" alt="Facebook"></a>
+        <div class="follow-title" id="c-follow">Follow us on</div>
+        <div class="social-row">
+          <a class="social-link" data-social="telegram" href="https://t.me/amaregetachew" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img class="ico-tg" src="" alt="Telegram"></a>
+          <a class="social-link" data-social="whatsapp" href="https://wa.me/251937103600" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img class="ico-wa" src="" alt="WhatsApp"></a>
+          <a class="social-link" data-social="instagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img class="ico-ig" src="" alt="Instagram"></a>
+          <a class="social-link" data-social="tiktok" href="#" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img class="ico-tt" src="" alt="TikTok"></a>
+          <a class="social-link" data-social="youtube" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img class="ico-yt" src="" alt="YouTube"></a>
+          <a class="social-link" data-social="linkedin" href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img class="ico-li" src="" alt="LinkedIn"></a>
+          <a class="social-link" data-social="facebook" href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img class="ico-fb" src="" alt="Facebook"></a>
         </div>
+        <a class="back-btn" href="index.html#listings" id="c-back">Back to Projects</a>
       </div>
-    </section>
+    </div>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 Amare Getachew Haile • <a href="about.html" style="color:var(--gold-light);">About</a> • <a href="contact.html" style="color:var(--gold-light);">Contact</a></p>
-    </div>
-  </footer>
-
-  <div id="compare-tray" class="compare-tray">
-    <span id="compare-count" style="color:var(--gold-light);font-weight:700;font-size:0.86rem;">0 selected</span>
-    <div style="display:flex;gap:0.45rem;">
-      <button type="button" id="open-compare" class="btn-search" style="padding:0.45rem 0.9rem;font-size:0.82rem;">Compare</button>
-      <button type="button" id="clear-compare" style="border:1px solid var(--border);background:transparent;color:#fff;border-radius:8px;padding:0.45rem 0.7rem;cursor:pointer;">Clear</button>
-    </div>
-  </div>
-
-  <div id="compare-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-head">
-        <strong id="modal-title">Side-by-Side Comparison</strong>
-        <button id="close-compare" type="button" style="border:none;background:rgba(255,255,255,0.12);color:#fff;border-radius:8px;padding:0.25rem 0.65rem;cursor:pointer;">&times;</button>
-      </div>
-      <div class="modal-body" id="compare-body"></div>
-    </div>
-  </div>
-
+  <footer><div class="container" id="c-footer">&copy; 2026 አማረ ጌታቸው</div></footer>
   <script>
-    const WHATSAPP_NUMBER = '251937103600';
-    const PHONE_NUMBER = '+251937103600';
-
-    // Replace these with your hosted PNG URLs when ready
-    const PNG_URLS = {
-      wa: 'https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg',
-      tg: 'https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg',
-      ig: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png',
-      tt: 'https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg',
-      yt: 'https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg',
-      li: 'https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png',
-      fb: 'https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png'
+    const PNGS = {
+      wa:'assets/icons/whatsapp.png',
+      tg:'assets/icons/telegram.png',
+      ig:'assets/icons/instagram.png',
+      tt:'assets/icons/tiktok.png',
+      yt:'assets/icons/youtube.png',
+      li:'assets/icons/linkedin.png',
+      fb:'assets/icons/facebook.png'
     };
-
-    const SOCIAL_URLS = {
-      telegram: 'https://t.me/amaregetachew',
-      instagram: '#',
-      tiktok: '#',
-      youtube: '#',
-      linkedin: '#',
-      facebook: '#'
+    const SOCIALS = {
+      telegram:'https://t.me/amaregetachew',
+      whatsapp:'https://wa.me/251937103600',
+      instagram:'#',
+      tiktok:'#',
+      youtube:'#',
+      linkedin:'#',
+      facebook:'#'
     };
-
-    const SUPABASE_URL = 'https://wytudirswupnjhkkzrls.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_7l-22dfmFNAfwg6OBOWYpA_ZfcEofQJ';
-    const SUPABASE_TABLE = 'properties';
-    const FRONT_PAGE_LIMIT = 6;
-
-    const AI_ADVISOR_IMG = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"%3E%3Cdefs%3E%3ClinearGradient id="bg" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0%25" stop-color="%230b192c"/%3E%3Cstop offset="55%25" stop-color="%23153254"/%3E%3Cstop offset="100%25" stop-color="%23091322"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="1200" height="700" fill="url(%23bg)"/%3E%3Ccircle cx="600" cy="255" r="105" fill="%23e5be67" fill-opacity="0.22" stroke="%23f4d58d" stroke-width="3"/%3E%3Cpath d="M415 620c18-122 92-192 185-192s167 70 185 192" fill="%23f4d58d" fill-opacity="0.16" stroke="%23f4d58d" stroke-width="3"/%3E%3C/svg%3E';
-
-    function aiPropertyImg(title, loc) {
-      const safeTitle = encodeURIComponent(String(title || 'Property').slice(0, 28));
-      const safeLoc = encodeURIComponent(String(loc || 'Addis Ababa').slice(0, 22));
-      return `data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0%25" stop-color="%230d2138"/%3E%3Cstop offset="100%25" stop-color="%231f426b"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="800" height="500" fill="url(%23g)"/%3E%3Crect x="170" y="95" width="180" height="330" rx="12" fill="%23f4d58d" fill-opacity="0.16" stroke="%23f4d58d" stroke-opacity="0.5" stroke-width="2"/%3E%3Crect x="375" y="65" width="250" height="360" rx="12" fill="%23dfb55c" fill-opacity="0.2" stroke="%23f4d58d" stroke-opacity="0.6" stroke-width="2"/%3E%3Ctext x="400" y="468" text-anchor="middle" fill="%23f8fafc" font-family="Inter,sans-serif" font-size="22" font-weight="700"%3E${safeTitle} • ${safeLoc}%3C/text%3E%3C/svg%3E`;
-    }
-
-    const FALLBACK = [
-      {
-        id: 'demo-1',
-        project_name: 'Kazanchis Residence & Compound',
-        location: 'Kazanchis',
-        category: 'Apartments',
-        bedrooms: 2,
-        bathrooms: 2,
-        size_m2: 112,
-        price_display: 'PP',
-        amenities: 'Gated compound, elevators, backup generator, parking, 24/7 security',
-        written_info: 'Ask discount price on WhatsApp.',
-        photos: []
-      }
-    ];
-
-    let listings = FALLBACK;
-    let activeCat = '';
-    let showAllProjects = false;
-    let lang = 'en';
-    const compareIds = new Set();
-    const expandedKeys = new Set();
-
-    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-    const norm = (v) => String(v ?? '').trim().toLowerCase();
-    const waUrl = (msg) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-    const tgUrl = (msg) => SOCIAL_URLS.telegram && SOCIAL_URLS.telegram !== '#' ? `${SOCIAL_URLS.telegram}?text=${encodeURIComponent(msg)}` : '#';
-    const telUrl = () => `tel:${PHONE_NUMBER}`;
-    const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-    function setPngs() {
-      const map = { wa: PNG_URLS.wa, tg: PNG_URLS.tg, ig: PNG_URLS.ig, tt: PNG_URLS.tt, yt: PNG_URLS.yt, li: PNG_URLS.li, fb: PNG_URLS.fb };
-      Object.entries(map).forEach(([k, src]) => {
-        document.querySelectorAll(`.png-${k}`).forEach((img) => {
-          img.src = src;
-          img.onerror = () => { img.style.display = 'none'; };
-        });
-      });
-    }
-    setPngs();
-
-    document.getElementById('agent-photo').src = AI_ADVISOR_IMG;
-
-    const baseMsg = 'Hello Amare Getachew, please share discount price and availability.';
-    document.getElementById('wa-glow-top').href = waUrl(baseMsg);
-    document.getElementById('hero-wa').href = waUrl(baseMsg);
-    document.getElementById('hero-call').href = telUrl();
-    document.getElementById('hero-tg').href = tgUrl(baseMsg);
-    document.getElementById('soc-wa').href = waUrl(baseMsg);
-    document.getElementById('soc-tg').href = tgUrl(baseMsg);
-    document.getElementById('soc-ig').href = SOCIAL_URLS.instagram;
-    document.getElementById('soc-tt').href = SOCIAL_URLS.tiktok;
-    document.getElementById('soc-yt').href = SOCIAL_URLS.youtube;
-    document.getElementById('soc-li').href = SOCIAL_URLS.linkedin;
-    document.getElementById('soc-fb').href = SOCIAL_URLS.facebook;
-
-    function normalizeCategory(rawCat, bedrooms) {
-      const c = norm(rawCat);
-      if (c.includes('shop') || c.includes('retail') || c.includes('commercial')) return 'Shops';
-      if (c.includes('apart') || bedrooms != null) return 'Apartments';
-      return 'Apartments';
-    }
-
-    function normalizeRow(row, i) {
-      const photos = Array.isArray(row.photos) ? row.photos : (typeof row.image_url === 'string' && row.image_url ? [row.image_url] : []);
-      const bedrooms = row.bedrooms ?? row.beds ?? null;
-      return {
-        ...row,
-        id: row.id ?? row.slug ?? `row-${i}`,
-        project_name: row.project_name || row.title || row.name || 'Property',
-        location: row.location || row.area || row.corridor || 'Addis Ababa',
-        category: normalizeCategory(row.category || row.property_type, bedrooms),
-        bedrooms,
-        bathrooms: row.bathrooms ?? row.baths ?? (bedrooms ? Math.max(1, Number(bedrooms)) : null),
-        size_m2: row.size_m2 ?? row.area_m2 ?? null,
-        photos
-      };
-    }
-
-    function getPhoto(item) {
-      if (Array.isArray(item.photos) && item.photos.length) {
-        const p = item.photos[0];
-        if (typeof p === 'string' && /^https?:\/\//i.test(p)) return p;
-        if (p && typeof p.url === 'string' && /^https?:\/\//i.test(p.url)) return p.url;
-      }
-      return aiPropertyImg(item.project_name, item.location);
-    }
-
-    function getItemKey(item, idx) {
-      return String(item.id ?? item.slug ?? item.project_name ?? idx);
-    }
-
-    function matchesFilter(item) {
-      const qVal = norm(document.getElementById('q-input')?.value);
-      const locVal = norm(document.getElementById('loc-filter')?.value);
-      if (qVal) {
-        const hay = norm([item.project_name, item.location, item.category, item.amenities, item.written_info, item.bedrooms ? `${item.bedrooms}br` : ''].join(' '));
-        if (!hay.includes(qVal)) return false;
-      }
-      if (locVal && norm(item.location) !== locVal) return false;
-      if (!activeCat) return true;
-      return item.category === activeCat;
-    }
-
-    function curateFrontPage(rows) {
-      const qVal = norm(document.getElementById('q-input')?.value);
-      const locVal = norm(document.getElementById('loc-filter')?.value);
-      if (showAllProjects || qVal || locVal || activeCat) {
-        return { visible: rows, totalFiltered: rows.length, capped: false };
-      }
-      const seenLoc = new Set();
-      const curated = [];
-      for (const item of rows) {
-        const locKey = norm(item.location) || norm(item.project_name);
-        if (!seenLoc.has(locKey)) { seenLoc.add(locKey); curated.push(item); }
-        if (curated.length >= FRONT_PAGE_LIMIT) break;
-      }
-      return { visible: curated, totalFiltered: rows.length, capped: rows.length > curated.length };
-    }
-
-    function bindCardInteractions(container) {
-      if (!container) return;
-      container.querySelectorAll('.prop-card').forEach((card) => {
-        card.addEventListener('click', (e) => {
-          if (e.target.closest('a, button')) return;
-          const key = card.dataset.key;
-          container.querySelectorAll('.prop-card.highlighted').forEach((el) => el.classList.remove('highlighted'));
-          card.classList.add('highlighted');
-          if (key) {
-            if (expandedKeys.has(key)) expandedKeys.delete(key);
-            else expandedKeys.add(key);
-            card.classList.toggle('expanded', expandedKeys.has(key));
-          }
-        });
-      });
-    }
-
-    function renderSpotlight() {
-      const grid = document.getElementById('spotlight-grid');
-      if (!grid || !listings.length) return;
-      const item = listings[0];
-      const msg = `Hello Amare Getachew, ask discount price for ${item.project_name} (${item.location}).`;
-      grid.innerHTML = `
-        <div class="spot-card" tabindex="0">
-          <img src="${esc(getPhoto(item))}" alt="${esc(item.project_name)}" loading="lazy">
-          <div class="spot-overlay">
-            <strong>${esc(item.project_name)}</strong>
-            <span>${esc(item.location)} • Ask discount price on WhatsApp</span>
-          </div>
-        </div>
-      `;
-      const card = grid.querySelector('.spot-card');
-      const activate = () => window.open(waUrl(msg), '_blank', 'noopener,noreferrer');
-      card.addEventListener('click', activate);
-      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
-    }
-
-    function renderGrid() {
-      const filtered = listings.filter(matchesFilter);
-      const { visible: rows, totalFiltered, capped } = curateFrontPage(filtered);
-      const grid = document.getElementById('listings-grid');
-      const toggleBtn = document.getElementById('toggle-all-btn');
-
-      if (toggleBtn) {
-        toggleBtn.textContent = showAllProjects ? 'Front Page View' : `Show All (${listings.length})`;
-        toggleBtn.classList.toggle('active', showAllProjects);
-      }
-
-      if (!rows.length) {
-        grid.innerHTML = '<p style="color:var(--muted);">No matching projects found. Tap Reset Filters.</p>';
-        return;
-      }
-
-      grid.innerHTML = rows.map((item, idx) => {
-        const key = getItemKey(item, idx);
-        const bedsLabel = item.bedrooms ? `🛏️ ${esc(item.bedrooms)} BR` : '🏢 Shop';
-        const bathLabel = item.bathrooms ? `🚿 ${esc(item.bathrooms)} Bath` : '🚿 On-site';
-        const sizeLabel = item.size_m2 ? `📐 ${esc(item.size_m2)} m²` : '📐 PP';
-        const isOpen = expandedKeys.has(key) ? ' expanded' : '';
-        const checked = compareIds.has(key) ? ' active' : '';
-        const msg = `Hello Amare Getachew, ask discount price for ${item.project_name} (${item.location}).`;
-
-        return `
-          <article class="prop-card${isOpen}" data-key="${esc(key)}">
-            <div class="prop-media">
-              <img src="${esc(getPhoto(item))}" alt="${esc(item.project_name)}" loading="lazy">
-              <span class="chip">${esc(item.category)}</span>
-            </div>
-            <div class="prop-body">
-              <div class="prop-top">
-                <h3>${esc(item.project_name)}</h3>
-                <div class="card-tools">
-                  <button type="button" class="cmp-btn detail-btn" data-key="${esc(key)}">${expandedKeys.has(key) ? 'Close' : 'Details'}</button>
-                  <button type="button" class="cmp-btn${checked}" data-key="${esc(key)}">${compareIds.has(key) ? 'Added' : 'Compare'}</button>
-                </div>
-              </div>
-              <div class="spec-strip">
-                <span class="spec-tag">📍 ${esc(item.location)}</span>
-                <span class="spec-tag">${bedsLabel}</span>
-                <span class="spec-tag">${bathLabel}</span>
-                <span class="spec-tag">${sizeLabel}</span>
-              </div>
-              <p class="prop-price">Ask discount price on WhatsApp</p>
-
-              <div class="card-details">
-                <div class="card-details-row"><span>Location</span><strong>${esc(item.location)}</strong></div>
-                <div class="card-details-row"><span>Category</span><strong>${esc(item.category)}</strong></div>
-                <div class="card-details-row"><span>Rooms</span><strong>${bedsLabel} • ${bathLabel}</strong></div>
-                <div class="card-details-row"><span>Floor Size</span><strong>${sizeLabel}</strong></div>
-                <div class="card-details-row"><span>Amenities</span><strong>${esc(item.amenities || 'Gated compound')}</strong></div>
-              </div>
-
-              <div class="prop-actions">
-                <a class="btn-wa" href="${waUrl(msg)}" target="_blank" rel="noopener noreferrer"><img class="png-wa" src="" alt="WhatsApp"><span>WhatsApp</span></a>
-                <a class="btn-call" href="${telUrl()}">📞 Call</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      setPngs();
-
-      grid.querySelectorAll('.detail-btn').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const k = btn.dataset.key;
-          if (expandedKeys.has(k)) expandedKeys.delete(k);
-          else expandedKeys.add(k);
-          renderGrid();
-        });
-      });
-
-      grid.querySelectorAll('.cmp-btn:not(.detail-btn)').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const k = btn.dataset.key;
-          if (compareIds.has(k)) compareIds.delete(k);
-          else if (compareIds.size < 4) compareIds.add(k);
-          updateCompareTray();
-          renderGrid();
-        });
-      });
-
-      bindCardInteractions(grid);
-
-      if (statusEl && listings.length > 1) {
-        statusEl.textContent = capped
-          ? `Showing ${rows.length} of ${totalFiltered} active projects`
-          : `Showing ${rows.length} of ${totalFiltered} active projects`;
-      }
-    }
-
-    function updateCompareTray() {
-      const tray = document.getElementById('compare-tray');
-      const count = document.getElementById('compare-count');
-      if (count) count.textContent = `${compareIds.size} selected`;
-      if (tray) tray.classList.toggle('visible', compareIds.size > 0);
-    }
-
-    function openCompareModal() {
-      const items = listings.filter((item, idx) => compareIds.has(getItemKey(item, idx)));
-      const body = document.getElementById('compare-body');
-      if (!items.length || !body) return;
-      const cell = (fn) => items.map((it) => `<td>${esc(fn(it))}</td>`).join('');
-      body.innerHTML = `
-        <table class="cmp-table">
-          <tr><th>Feature</th>${cell((i) => i.project_name)}</tr>
-          <tr><th>Location</th>${cell((i) => i.location)}</tr>
-          <tr><th>Category</th>${cell((i) => i.category)}</tr>
-          <tr><th>Rooms</th>${cell((i) => `${i.bedrooms ? `${i.bedrooms} BR` : 'Shop'} • ${i.bathrooms ? `${i.bathrooms} Bath` : 'On-site'}`)}</tr>
-          <tr><th>Size</th>${cell((i) => i.size_m2 ? `${i.size_m2} m²` : 'PP')}</tr>
-          <tr><th>Pricing</th>${cell(() => 'Ask discount price on WhatsApp')}</tr>
-          <tr><th>Amenities</th>${cell((i) => i.amenities || 'Gated compound')}</tr>
-        </table>
-      `;
-      document.getElementById('compare-modal').classList.add('open');
-    }
-
-    document.getElementById('nav-home')?.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    document.getElementById('nav-buy')?.addEventListener('click', (e) => { e.preventDefault(); scrollToId('listings'); });
-    document.getElementById('top-explore')?.addEventListener('click', (e) => { e.preventDefault(); scrollToId('listings'); });
-    document.getElementById('open-compare')?.addEventListener('click', openCompareModal);
-    document.getElementById('nav-compare')?.addEventListener('click', (e) => { e.preventDefault(); if (!compareIds.size) compareIds.add(getItemKey(listings[0], 0)); openCompareModal(); });
-    document.getElementById('close-compare')?.addEventListener('click', () => document.getElementById('compare-modal').classList.remove('open'));
-    document.getElementById('compare-modal')?.addEventListener('click', (e) => { if (e.target.id === 'compare-modal') e.currentTarget.classList.remove('open'); });
-    document.getElementById('clear-compare')?.addEventListener('click', () => { compareIds.clear(); updateCompareTray(); renderGrid(); });
-
-    document.querySelectorAll('#cat-pills .cat-pill').forEach((pill) => {
-      pill.addEventListener('click', () => {
-        document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.classList.remove('active'));
-        pill.classList.add('active');
-        activeCat = pill.dataset.cat || '';
-        const sel = document.getElementById('cat-select');
-        if (sel) sel.value = activeCat;
-        renderGrid();
-      });
+    Object.entries(PNGS).forEach(([k,s]) => document.querySelectorAll(`.ico-${k}`).forEach((i) => { i.src = s; i.onerror = () => { i.style.display = 'none'; }; }));
+    document.querySelectorAll('.social-link[data-social]').forEach((el) => {
+      const url = SOCIALS[el.dataset.social];
+      if (!url || url === '#') el.style.display = 'none';
+      else el.href = url;
     });
-
-    function runSearch(e) {
-      if (e) e.preventDefault();
-      const sel = document.getElementById('cat-select');
-      activeCat = sel ? sel.value : '';
-      document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.classList.toggle('active', (p.dataset.cat || '') === activeCat));
-      renderGrid();
-      scrollToId('listings');
-    }
-
-    document.getElementById('search-form')?.addEventListener('submit', runSearch);
-    document.getElementById('search-btn')?.addEventListener('click', runSearch);
-    document.getElementById('q-input')?.addEventListener('input', renderGrid);
-    document.getElementById('loc-filter')?.addEventListener('change', renderGrid);
-    document.getElementById('cat-select')?.addEventListener('change', (e) => {
-      activeCat = e.target.value;
-      document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.classList.toggle('active', (p.dataset.cat || '') === activeCat));
-      renderGrid();
+    let am = false;
+    document.getElementById('c-lang').addEventListener('click', () => {
+      am = !am;
+      document.documentElement.lang = am ? 'am' : 'en';
+      document.getElementById('c-lang').textContent = am ? 'EN' : 'አማ';
+      document.getElementById('c-brand').textContent = am ? 'አማረ ጌታቸው' : 'Amare Getachew';
+      document.getElementById('c-home').textContent = am ? 'መነሻ' : 'Home';
+      document.getElementById('c-about').textContent = am ? 'ስለ እኔ' : 'About';
+      document.getElementById('c-contact').textContent = am ? 'ያግኙን' : 'Contact';
+      document.getElementById('c-title').textContent = am ? 'ያግኙን' : 'Get in Touch';
+      document.getElementById('c-follow').textContent = am ? 'ይከተሉን በ' : 'Follow us on';
+      document.getElementById('c-back').textContent = am ? 'ወደ ፕሮጀክቶች ይመለሱ' : 'Back to Projects';
+      document.getElementById('c-footer').textContent = am ? '© 2026 አማረ ጌታቸው' : '© 2026 አማረ ጌታቸው';
+      document.querySelector('.t-wa').textContent = am ? 'ዋትስአፕ' : 'WhatsApp';
+      document.querySelector('.t-tg').textContent = am ? 'ቴሌግራም' : 'Telegram';
     });
-
-    document.getElementById('toggle-all-btn')?.addEventListener('click', () => { showAllProjects = !showAllProjects; renderGrid(); });
-    document.getElementById('reset-filters')?.addEventListener('click', () => {
-      activeCat = ''; showAllProjects = false; expandedKeys.clear();
-      ['q-input', 'loc-filter', 'cat-select'].forEach((id) => { const el = document.getElementById(id); if (el) el.value = ''; });
-      document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.classList.toggle('active', (p.dataset.cat || '') === ''));
-      renderGrid();
-    });
-
-    function setLang(next) {
-      lang = next;
-      document.getElementById('lang-en')?.classList.toggle('active', lang === 'en');
-      document.getElementById('lang-am')?.classList.toggle('active', lang === 'am');
-      document.getElementById('txt-title').textContent = lang === 'am' ? 'የህልምዎን ንብረት ይኑሩዎት' : 'Own Your Dream Property';
-    }
-    document.getElementById('lang-en')?.addEventListener('click', () => setLang('en'));
-    document.getElementById('lang-am')?.addEventListener('click', () => setLang('am'));
-
-    const statusEl = document.getElementById('feed-status');
-
-    async function loadSupabase() {
-      if (statusEl) statusEl.textContent = 'Syncing live projects...';
-      const endpoints = [
-        `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*&order=created_at.desc`,
-        `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*`
-      ];
-      const headerSets = [
-        { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, Accept: 'application/json' },
-        { apikey: SUPABASE_ANON_KEY, Accept: 'application/json' }
-      ];
-
-      let rows = null;
-      for (const url of endpoints) {
-        for (const headers of headerSets) {
-          try {
-            const res = await fetch(url, { headers, cache: 'no-store' });
-            if (res.ok) {
-              const data = await res.json();
-              if (Array.isArray(data) && data.length) {
-                rows = data.filter((r) => r.active !== false && r.is_active !== false).map(normalizeRow);
-                if (rows.length) break;
-              }
-            }
-          } catch (err) {
-            console.error('Supabase fetch error:', err);
-          }
-        }
-        if (rows && rows.length) break;
-      }
-
-      if (rows && rows.length) {
-        listings = rows;
-        if (statusEl) statusEl.textContent = `Synced ${rows.length} active projects`;
-      } else {
-        listings = FALLBACK.map(normalizeRow);
-        if (statusEl) statusEl.textContent = 'Showing AI preview';
-      }
-
-      const locs = [...new Set(listings.map((i) => String(i.location || '').trim()).filter(Boolean))].sort();
-      const locEl = document.getElementById('loc-filter');
-      if (locEl) {
-        const prevLoc = locEl.value;
-        locEl.innerHTML = '<option value="">Location</option>' + locs.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
-        if (locs.includes(prevLoc)) locEl.value = prevLoc;
-      }
-      renderSpotlight();
-      renderGrid();
-    }
-
-    document.getElementById('sync-btn')?.addEventListener('click', loadSupabase);
-    renderSpotlight();
-    renderGrid();
-    loadSupabase();
   </script>
 </body>
 </html>
