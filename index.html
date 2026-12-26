@@ -27,7 +27,7 @@
       --muted: #cbd5e1;
       --border: rgba(244, 213, 141, 0.34);
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -313,12 +313,14 @@
     const SUPABASE_URL = 'https://wytudirswupnjhkkzrls.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_7l-22dfmFNAfwg6OBOWYpA_ZfcEofQJ';
     const FALLBACK = [
-      { id: '1', project_name: 'Luxury Villa / Residence', location: 'Sarbet', category: 'Apartments', bedrooms: 3, size_m2: 165, down_payment_pct: 15, full_payment_discount_pct: 35, is_offer: true, price_display: '15% Down • Up to 35% Off (100% Pay)', photos: [] },
-      { id: '2', project_name: 'Kazanchis Commercial Shops', location: 'Kazanchis', category: 'Shops', bedrooms: null, size_m2: 64, down_payment_pct: 15, full_payment_discount_pct: 35, is_offer: true, price_display: '15% Down • Up to 35% Off (100% Pay)', photos: [] },
-      { id: '3', project_name: 'Megenagna Sky Units', location: 'Megenagna', category: 'Apartments', bedrooms: 2, size_m2: 118, down_payment_pct: 15, full_payment_discount_pct: 35, is_offer: false, price_display: '15% Down • Up to 35% Off (100% Pay)', photos: [] }
+      { id: '1', project_name: 'Sarbet - City Plus (1BR)', location: 'Sarbet', category: 'Apartments', bedrooms: 1, size_m2: 76, down_payment_pct: 15, full_payment_discount_pct: 35, is_offer: true, price_display: 'PP', photos: [] },
+      { id: '2', project_name: 'Bulgaria Commercial Shop', location: 'Bulgaria', category: 'Shops', bedrooms: null, size_m2: 65, down_payment_pct: 15, full_payment_discount_pct: 35, is_offer: true, price_display: 'PP', photos: [] },
+      { id: '3', project_name: 'Megenagna Diaspora (2BR)', location: 'Megenagna', category: 'Apartments', bedrooms: 2, size_m2: 100, down_payment_pct: 15, full_payment_discount_pct: 35, is_offer: false, price_display: 'PP', photos: [] }
     ];
 
-    let listings = FALLBACK, activeCat = '';
+    let listings = FALLBACK;
+    let activeCat = '';
+    let lang = 'en';
     const compareIds = new Set();
 
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
@@ -326,7 +328,7 @@
     const waUrl = (msg) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     const tgUrl = (msg) => `${TELEGRAM_URL}?text=${encodeURIComponent(msg)}`;
 
-    const baseMsg = 'Hello Amare Getachew, I want details on 15% down payment AND up to 35% discount for 100% payment.';
+    const baseMsg = 'Hello Amare Getachew, I want PP (price details) on 15% down payment AND up to 35% discount for 100% payment.';
     document.getElementById('hero-wa').href = waUrl(baseMsg);
     document.getElementById('hero-tg').href = tgUrl(baseMsg);
 
@@ -343,3 +345,217 @@
         const p = item.photos[0];
         if (typeof p === 'string' && /^https?:\/\//i.test(p)) return p;
         if (p && typeof p.url === 'string' && /^https?:\/\//i.test(p.url)) return p.url;
+      }
+      return '';
+    }
+
+    function getItemKey(item, idx) {
+      return String(item.id ?? item.slug ?? idx);
+    }
+
+    function matchesFilter(item, catOverride) {
+      const locVal = norm(document.getElementById('loc-filter').value);
+      const catVal = catOverride !== undefined ? catOverride : activeCat;
+      if (locVal && norm(item.location) !== locVal) return false;
+      if (!catVal) return true;
+      const c = norm(item.category);
+      if (catVal === 'Apartments') return c.includes('apart') || item.bedrooms != null;
+      if (catVal === 'Shops') return c.includes('shop') || c.includes('retail') || c.includes('commercial');
+      if (catVal === 'Special Offers') return Boolean(item.is_offer) || Number(item.down_payment_pct) <= 15;
+      if (catVal === 'Full Payment') return Number(item.full_payment_discount_pct) >= 30;
+      return true;
+    }
+
+    function renderSpotlight() {
+      const picks = listings.slice(0, 3);
+      const grid = document.getElementById('spotlight-grid');
+      grid.innerHTML = picks.map((item, i) => {
+        const photo = getPhoto(item);
+        const feat = i === 1 ? ' featured' : '';
+        const priceLabel = esc(item.price_display || 'PP');
+        return `
+          <div class="spot-card${feat}" data-loc="${esc(item.location || '')}">
+            ${photo ? `<img src="${esc(photo)}" alt="${esc(item.project_name || '')}" loading="lazy">` : ''}
+            <div class="spot-overlay">
+              <strong>${esc(item.project_name || 'Project')}</strong>
+              <span>${esc(item.location || 'Addis Ababa')} • ${priceLabel}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.spot-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const loc = card.dataset.loc || '';
+          document.getElementById('loc-filter').value = loc;
+          renderGrid();
+          document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderGrid() {
+      const rows = listings.filter((i) => matchesFilter(i));
+      const grid = document.getElementById('listings-grid');
+      if (!rows.length) {
+        grid.innerHTML = '<p style="color:var(--muted);">No matching projects found. Clear filters to view all active properties.</p>';
+        return;
+      }
+
+      grid.innerHTML = rows.map((item, idx) => {
+        const key = getItemKey(item, idx);
+        const photo = getPhoto(item);
+        const beds = item.bedrooms ? `${esc(item.bedrooms)} BR` : 'Commercial';
+        const size = item.size_m2 ? `${esc(item.size_m2)} m²` : 'Size PP';
+        const down = item.down_payment_pct ?? 15;
+        const disc = item.full_payment_discount_pct ?? 35;
+        const checked = compareIds.has(key) ? ' active' : '';
+        const msg = `Hello Amare Getachew, PP price & payment details for ${item.project_name || 'this project'} (${item.location || 'Addis Ababa'}).`;
+
+        return `
+          <article class="prop-card">
+            <div class="prop-media">
+              ${photo ? `<img src="${esc(photo)}" alt="${esc(item.project_name || '')}" loading="lazy">` : ''}
+              <span class="chip">${esc(item.category || 'Property')}</span>
+              <span class="chip">${esc(down)}% Down</span>
+              <span class="chip">Up to ${esc(disc)}% Off</span>
+            </div>
+            <div class="prop-body">
+              <div class="prop-top">
+                <h3>${esc(item.project_name || 'Project')}</h3>
+                <button type="button" class="cmp-btn${checked}" data-key="${esc(key)}">${compareIds.has(key) ? 'Added' : 'Compare'}</button>
+              </div>
+              <p class="prop-meta">${esc(item.location || 'Addis Ababa')} • ${beds} • ${size}</p>
+              <p class="prop-price">Price: ${esc(item.price_display || 'PP')} (Ask on WhatsApp)</p>
+              <div class="prop-actions">
+                <a class="btn-wa" href="${waUrl(msg)}" target="_blank" rel="noopener noreferrer">WhatsApp PP</a>
+                <a class="btn-tg" href="${tgUrl(msg)}" target="_blank" rel="noopener noreferrer">Telegram</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.cmp-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.key;
+          if (compareIds.has(k)) compareIds.delete(k);
+          else if (compareIds.size < 4) compareIds.add(k);
+          updateCompareTray();
+          renderGrid();
+        });
+      });
+    }
+
+    function updateCompareTray() {
+      const tray = document.getElementById('compare-tray');
+      const count = document.getElementById('compare-count');
+      count.textContent = `${compareIds.size} selected`;
+      tray.classList.toggle('visible', compareIds.size > 0);
+    }
+
+    function openCompareModal() {
+      const items = listings.filter((item, idx) => compareIds.has(getItemKey(item, idx)));
+      const body = document.getElementById('compare-body');
+      if (!items.length) return;
+      const cell = (fn) => items.map((it) => `<td>${esc(fn(it))}</td>`).join('');
+      body.innerHTML = `
+        <table class="cmp-table">
+          <tr><th>Feature</th>${cell((i) => i.project_name || '-')}</tr>
+          <tr><th>Location</th>${cell((i) => i.location || '-')}</tr>
+          <tr><th>Category</th>${cell((i) => i.category || '-')}</tr>
+          <tr><th>Layout</th>${cell((i) => i.bedrooms ? `${i.bedrooms} BR` : 'Commercial')}</tr>
+          <tr><th>Size</th>${cell((i) => i.size_m2 ? `${i.size_m2} m²` : 'PP')}</tr>
+          <tr><th>Down Payment</th>${cell((i) => `${i.down_payment_pct ?? 15}%`)}</tr>
+          <tr><th>100% Pay Discount</th>${cell((i) => `Up to ${i.full_payment_discount_pct ?? 35}%`)}</tr>
+          <tr><th>Price Model</th>${cell((i) => i.price_display || 'PP')}</tr>
+        </table>
+      `;
+      document.getElementById('compare-modal').classList.add('open');
+    }
+
+    document.getElementById('open-compare').addEventListener('click', openCompareModal);
+    document.getElementById('nav-compare').addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!compareIds.size) compareIds.add(getItemKey(listings[0], 0));
+      openCompareModal();
+    });
+    document.getElementById('close-compare').addEventListener('click', () => document.getElementById('compare-modal').classList.remove('open'));
+    document.getElementById('clear-compare').addEventListener('click', () => { compareIds.clear(); updateCompareTray(); renderGrid(); });
+
+    document.querySelectorAll('#cat-pills .cat-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeCat = pill.dataset.cat || '';
+        document.getElementById('cat-select').value = activeCat;
+        renderGrid();
+      });
+    });
+
+    document.getElementById('search-btn').addEventListener('click', () => {
+      activeCat = document.getElementById('cat-select').value;
+      document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.classList.toggle('active', (p.dataset.cat || '') === activeCat));
+      renderGrid();
+      document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function setLang(next) {
+      lang = next;
+      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('lang-am').classList.toggle('active', lang === 'am');
+      if (lang === 'am') {
+        document.getElementById('txt-ribbon').textContent = '15% ቅድመ ክፍያ • ለ100% ክፍያ እስከ 35% ቅናሽ';
+        document.getElementById('txt-title').textContent = 'የህልምዎን ንብረት ይኑሩዎት';
+      } else {
+        document.getElementById('txt-ribbon').textContent = '15% Down Payment • Up to 35% Discount for 100% Payment';
+        document.getElementById('txt-title').textContent = 'Own Your Dream Property';
+      }
+    }
+    document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
+    document.getElementById('lang-am').addEventListener('click', () => setLang('am'));
+
+    async function loadSupabase() {
+      const endpoints = [
+        `${SUPABASE_URL}/rest/v1/properties?active=eq.true&select=*&order=created_at.desc`,
+        `${SUPABASE_URL}/rest/v1/properties?active=eq.true&select=*`
+      ];
+      const headerSets = [
+        { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+        { apikey: SUPABASE_ANON_KEY }
+      ];
+
+      let rows = null;
+      for (const url of endpoints) {
+        for (const headers of headerSets) {
+          try {
+            const res = await fetch(url, { headers, cache: 'no-store' });
+            if (res.ok) {
+              const data = await res.json();
+              if (Array.isArray(data) && data.length) {
+                rows = data;
+                break;
+              }
+            }
+          } catch (_) {}
+        }
+        if (rows) break;
+      }
+
+      if (rows) {
+        listings = rows;
+      }
+
+      const locs = [...new Set(listings.map((i) => String(i.location || '').trim()).filter(Boolean))].sort();
+      const locEl = document.getElementById('loc-filter');
+      locEl.innerHTML = '<option value="">Location</option>' + locs.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
+      renderSpotlight();
+      renderGrid();
+    }
+
+    renderSpotlight();
+    renderGrid();
+    loadSupabase();
+  </script>
+</body>
+</html>
