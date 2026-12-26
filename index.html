@@ -1,6 +1,7 @@
 <script>
     const SUPABASE_URL = 'https://wytudirswupnjhkkzrls.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_7l-22dfmFNAfwg6OBOWYpA_ZfcEofQJ';
+    const WHATSAPP_NUMBER = '251937103600';
 
     const FALLBACK_LISTINGS = [
       {
@@ -8,7 +9,10 @@
         project_name: 'Sarbet City Plus',
         location: 'Sarbet',
         bedrooms: 1,
+        bathrooms: 1,
         size_m2: 76,
+        delivery_months: 36,
+        price_display: 'Ask Price on WhatsApp',
         active: true
       }
     ];
@@ -21,9 +25,23 @@
       }[ch]));
     }
 
+    function normalizeText(value) {
+      return String(value ?? '').trim().toLowerCase();
+    }
+
     function buildWaUrl(item) {
-      const msg = `Hello Amare, I want the price and payment plan for Temer Properties - ${item.project_name} ${item.bedrooms} Bedroom ${item.location}`;
-      return `https://wa.me/251937103600?text=${encodeURIComponent(msg)}`;
+      const beds = item.bedrooms ? `${item.bedrooms} Bedroom` : 'Apartment';
+      const msg = `Hello Amare, I want the price and payment plan for ${item.project_name} - ${beds} ${item.location || 'Addis Ababa'}`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function formatMeta(item) {
+      const parts = [];
+      if (item.bedrooms != null) parts.push(`${escapeHtml(item.bedrooms)} Bedroom`);
+      if (item.bathrooms != null) parts.push(`${escapeHtml(item.bathrooms)} Bath`);
+      if (item.size_m2 != null) parts.push(`~${escapeHtml(item.size_m2)} m&sup2;`);
+      if (item.delivery_months != null) parts.push(`${escapeHtml(item.delivery_months)} mo handover`);
+      return parts.join(' &bull; ');
     }
 
     function renderListings(items) {
@@ -37,49 +55,66 @@
       }
 
       status.textContent = '';
-      grid.innerHTML = items.map((item) => `
-        <article class="listing-card">
-          <div>
-            <span class="listing-loc">${escapeHtml(item.location)}</span>
-            <h3>${escapeHtml(item.project_name)}</h3>
-            <p class="listing-meta">${escapeHtml(item.bedrooms)} Bedroom &bull; ~${escapeHtml(item.size_m2)} m&sup2;</p>
-            <p class="listing-price">Ask Price on WhatsApp</p>
-          </div>
-          <a class="wa-btn" href="${buildWaUrl(item)}" target="_blank" rel="noopener noreferrer">
-            Ask Price on WhatsApp
-          </a>
-        </article>
-      `).join('');
+      grid.innerHTML = items.map((item) => {
+        const priceLabel = escapeHtml(item.price_display || 'Ask Price on WhatsApp');
+        return `
+          <article class="listing-card">
+            <div>
+              <span class="listing-loc">${escapeHtml(item.location || 'Addis Ababa')}</span>
+              <h3>${escapeHtml(item.project_name)}</h3>
+              <p class="listing-meta">${formatMeta(item)}</p>
+              <p class="listing-price">${priceLabel}</p>
+            </div>
+            <a class="wa-btn" href="${buildWaUrl(item)}" target="_blank" rel="noopener noreferrer">
+              Ask Price on WhatsApp
+            </a>
+          </article>
+        `;
+      }).join('');
     }
 
     function applyFilters() {
-      const loc = document.getElementById('loc-filter').value;
+      const loc = normalizeText(document.getElementById('loc-filter').value);
       const bed = document.getElementById('bed-filter').value;
+
       const filtered = listings.filter((item) => {
-        const matchLoc = !loc || item.location === loc;
-        const matchBed = !bed || String(item.bedrooms) === bed;
+        const matchLoc = !loc || normalizeText(item.location) === loc;
+        const matchBed = !bed || String(item.bedrooms ?? '') === bed;
         return matchLoc && matchBed;
       });
+
       renderListings(filtered);
     }
 
+    async function fetchProperties(includeBearer) {
+      const headers = { apikey: SUPABASE_ANON_KEY };
+      if (includeBearer) {
+        headers.Authorization = `Bearer ${SUPABASE_ANON_KEY}`;
+      }
+
+      const selectCols = 'id,project_name,location,bedrooms,bathrooms,size_m2,delivery_months,price_display,active';
+      const url = `${SUPABASE_URL}/rest/v1/properties?active=eq.true&select=${selectCols}&order=id.desc`;
+      return fetch(url, { headers });
+    }
+
     async function loadListings() {
+      const status = document.getElementById('listings-status');
+      status.textContent = 'Loading verified listings...';
+
       try {
-        const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/properties?active=eq.true&select=id,project_name,location,bedrooms,size_m2,active&order=id.desc`,
-          {
-            headers: {
-              apikey: SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
-            }
-          }
-        );
+        let res = await fetchProperties(true);
+        if (res.status === 401) {
+          res = await fetchProperties(false);
+        }
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
         const rows = await res.json();
         listings = Array.isArray(rows) && rows.length ? rows : FALLBACK_LISTINGS;
       } catch (err) {
+        console.warn('Supabase listings fallback triggered:', err);
         listings = FALLBACK_LISTINGS;
       }
+
       applyFilters();
     }
 
