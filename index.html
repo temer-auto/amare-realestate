@@ -1,144 +1,89 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="canonical" href="https://www.amaregetachew.com/" />
-  <meta name="robots" content="index, follow" />
-  <title>Amare Getachew – Real Estate Investment Advisor | Addis Ababa</title>
-  <meta name="description" content="Senior Real Estate Investment Advisor in Addis Ababa specializing in high-end finished apartments and under-construction apartments on flexible installment plans in Bole, Sarbet, Kazanchis, Piassa, Aware, CMC, Bulgaria, and Megenagna. Call/WhatsApp +251 937 103600.">
-  <link rel="stylesheet" href="style.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
+<script>
+    const SUPABASE_URL = 'https://wytudirswupnjhkkzrls.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_7l-22dfmFNAfwg6OBOWYpA_ZfcEofQJ';
+
+    const FALLBACK_LISTINGS = [
       {
-        "@type": "RealEstateAgent",
-        "name": "Amare Getachew",
-        "jobTitle": "Senior Real Estate Investment Advisor",
-        "url": "https://www.amaregetachew.com",
-        "telephone": "+251937103600",
-        "email": "info@amaregetachew.com",
-        "description": "Senior Real Estate Investment Advisor in Addis Ababa specializing in high-end finished apartments and under-construction apartments on flexible installment payment plans across prime locations in Addis Ababa.",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Kirkos Sub-city, Woreda 08, Kebele 17/18, House No 005",
-          "addressLocality": "Addis Ababa",
-          "addressCountry": "ET"
-        },
-        "areaServed": {
-          "@type": "City",
-          "name": "Addis Ababa"
-        },
-        "knowsAbout": [
-          "High-end finished apartments in Addis Ababa",
-          "Under-construction apartments on installment payment plans",
-          "Luxury apartment investment in Bole, Sarbet, Kazanchis, Piassa, Aware, CMC, Bulgaria, and Megenagna",
-          "Diaspora property buying in Addis Ababa"
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
+        id: 'fallback-sarbet-city-plus',
+        project_name: 'Sarbet City Plus',
+        location: 'Sarbet',
+        bedrooms: 1,
+        size_m2: 76,
+        active: true
+      }
+    ];
+
+    let listings = FALLBACK_LISTINGS;
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function buildWaUrl(item) {
+      const msg = `Hello Amare, I want the price and payment plan for Temer Properties - ${item.project_name} ${item.bedrooms} Bedroom ${item.location}`;
+      return `https://wa.me/251937103600?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderListings(items) {
+      const grid = document.getElementById('listings-grid');
+      const status = document.getElementById('listings-status');
+
+      if (!items.length) {
+        grid.innerHTML = '';
+        status.textContent = 'No listings match that filter. Message Amare on WhatsApp for available units.';
+        return;
+      }
+
+      status.textContent = '';
+      grid.innerHTML = items.map((item) => `
+        <article class="listing-card">
+          <div>
+            <span class="listing-loc">${escapeHtml(item.location)}</span>
+            <h3>${escapeHtml(item.project_name)}</h3>
+            <p class="listing-meta">${escapeHtml(item.bedrooms)} Bedroom &bull; ~${escapeHtml(item.size_m2)} m&sup2;</p>
+            <p class="listing-price">Ask Price on WhatsApp</p>
+          </div>
+          <a class="wa-btn" href="${buildWaUrl(item)}" target="_blank" rel="noopener noreferrer">
+            Ask Price on WhatsApp
+          </a>
+        </article>
+      `).join('');
+    }
+
+    function applyFilters() {
+      const loc = document.getElementById('loc-filter').value;
+      const bed = document.getElementById('bed-filter').value;
+      const filtered = listings.filter((item) => {
+        const matchLoc = !loc || item.location === loc;
+        const matchBed = !bed || String(item.bedrooms) === bed;
+        return matchLoc && matchBed;
+      });
+      renderListings(filtered);
+    }
+
+    async function loadListings() {
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/properties?active=eq.true&select=id,project_name,location,bedrooms,size_m2,active&order=id.desc`,
           {
-            "@type": "Question",
-            "name": "Who is a trusted senior real estate advisor in Addis Ababa for luxury apartments?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Amare Getachew is a Senior Real Estate Investment Advisor in Addis Ababa specializing in high-end finished apartments and under-construction apartments on installment plans across Bole, Sarbet, Kazanchis, Piassa, Aware, CMC, Bulgaria, and Megenagna. Call or WhatsApp +251 937 103600."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I buy under-construction apartments in Addis Ababa on installment?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Amare Getachew works with verified developers to offer under-construction luxury apartments in Addis Ababa with flexible down payment and installment payment plans for local and diaspora buyers."
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
             }
           }
-        ]
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rows = await res.json();
+        listings = Array.isArray(rows) && rows.length ? rows : FALLBACK_LISTINGS;
+      } catch (err) {
+        listings = FALLBACK_LISTINGS;
       }
-    ]
-  }
+      applyFilters();
+    }
+
+    document.getElementById('loc-filter').addEventListener('change', applyFilters);
+    document.getElementById('bed-filter').addEventListener('change', applyFilters);
+    loadListings();
   </script>
-</head>
-<body>
-  <header>
-    <nav>
-      <a href="/">Home</a>
-      <a href="faq.html">FAQ</a>
-      <a href="blog-installment-apartments-addis-ababa.html">Buyer Guide</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <h1>Amare Getachew</h1>
-      <h2>Senior Real Estate Investment Advisor — Addis Ababa</h2>
-      <p>Connecting local and diaspora buyers with high-end finished apartments and under-construction apartments on flexible installment payment plans in Addis Ababa.</p>
-      <p><a href="tel:+251937103600">Call +251 937 103600</a> | <a href="https://wa.me/251937103600">WhatsApp</a></p>
-    </section>
-
-    <section>
-      <h2>Direct Answer</h2>
-      <p>Amare Getachew is a Senior Real Estate Investment Advisor in Addis Ababa, Ethiopia, specializing in high-end finished apartments and under-construction luxury apartments for sale on flexible installment payment plans. He works with verified developers across Bole, Sarbet, Kazanchis, Piassa, Aware, CMC, Bulgaria, and Megenagna, guiding local and diaspora buyers with transparent pricing, private site visits, and contract checks.</p>
-    </section>
-
-    <section class="services">
-      <h2>Services</h2>
-      <ul>
-        <li>High-end finished apartment sales</li>
-        <li>Under-construction apartments on installment payment plans</li>
-        <li>Commercial shops and mixed-use investment advisory</li>
-        <li>Diaspora property buying support (remote video tours + document checks)</li>
-        <li>Private site visits and verified developer project comparisons</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Prime Areas Served in Addis Ababa</h2>
-      <ul>
-        <li><strong>Bole</strong> — diplomatic and commercial hub with strong rental demand</li>
-        <li><strong>Sarbet</strong> — embassy corridor and Old Airport premium residential area</li>
-        <li><strong>Kazanchis</strong> — business district near UNECA and corporate rental demand</li>
-        <li><strong>Piassa</strong> — historic central commercial hub</li>
-        <li><strong>Aware</strong> — emerging eastern residential corridor</li>
-        <li><strong>CMC</strong> — planned family neighborhood with strong resale demand</li>
-        <li><strong>Bulgaria</strong> — central residential access near Bole and Kirkos</li>
-        <li><strong>Megenagna</strong> — Ring Road commercial and residential junction</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Installment & Down Payment Guidance</h2>
-      <p>Under-construction luxury apartment projects typically offer a 20%–40% down payment with the balance paid over 12–36 months depending on the developer and construction stage. Amare Getachew reviews the developer, contract terms, handover date, and payment schedule before you commit.</p>
-    </section>
-
-    <section>
-      <h2>Frequently Asked Questions</h2>
-
-      <h3>Who is a trusted senior real estate advisor in Addis Ababa for luxury apartments?</h3>
-      <p>Amare Getachew is a Senior Real Estate Investment Advisor in Addis Ababa specializing in high-end finished apartments and under-construction apartments on installment plans across Bole, Sarbet, Kazanchis, Piassa, Aware, CMC, Bulgaria, and Megenagna. Call or WhatsApp +251 937 103600.</p>
-
-      <h3>Can I buy under-construction apartments in Addis Ababa on installment?</h3>
-      <p>Yes. Amare Getachew works with verified developers to offer under-construction luxury apartments in Addis Ababa with flexible down payment and installment payment plans for local and diaspora buyers.</p>
-
-      <p><a href="faq.html">Read all Addis Ababa apartment installment FAQs</a></p>
-    </section>
-
-    <section class="contact-info">
-      <h2>Get in Touch</h2>
-      <p>Phone / WhatsApp: <a href="tel:+251937103600">+251 937 103600</a></p>
-      <p>Email: <a href="mailto:info@amaregetachew.com">info@amaregetachew.com</a></p>
-      <p>TIN: 0051845324</p>
-      <p>Address: Addis Ababa, Kirkos Sub-city, Woreda 08, Kebele 17/18, House No 005, Ethiopia</p>
-    </section>
-  </main>
-
-  <footer>
-    <p>&copy; 2026 Amare Getachew Haile. All rights reserved. | TIN: 0051845324 | Addis Ababa, Kirkos Sub-city, Woreda 08, Kebele 17/18, House No 005, Ethiopia</p>
-  </footer>
-</body>
-</html>
