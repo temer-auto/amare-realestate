@@ -37,8 +37,41 @@
       line-height: 1.5;
       padding-bottom: 4.5rem;
     }
+    a, button, select, input, .spot-card, .prop-card, .cat-pill, .cmp-btn {
+      touch-action: manipulation;
+    }
     .am-text { font-family: "Noto Sans Ethiopic", "Inter", sans-serif; }
     .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    /* Left-side WhatsApp Popup (For price and reservation) */
+    .wa-float-left {
+      position: fixed;
+      left: 0.85rem;
+      bottom: 1.1rem;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      background: linear-gradient(135deg, #25d366, #16a34a);
+      color: #041b0d;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 0.65rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(37, 211, 102, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .wa-float-left:hover, .wa-float-left:focus-visible {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65), 0 0 26px rgba(37, 211, 102, 0.55);
+    }
+    .wa-badge {
+      width: 28px; height: 28px; border-radius: 999px;
+      background: #052211; color: #25d366;
+      display: grid; place-items: center; font-size: 1rem; flex: 0 0 auto;
+    }
 
     /* Skyhaven-style Hero with Dynamic Agent Portrait */
     .sky-hero {
@@ -55,6 +88,7 @@
       inset: 0;
       z-index: 0;
       overflow: hidden;
+      pointer-events: none;
       transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.06);
       transition: transform 0.35s ease-out;
     }
@@ -74,6 +108,7 @@
       position: absolute;
       inset: 0;
       z-index: 1;
+      pointer-events: none;
       background:
         linear-gradient(180deg, rgba(7, 15, 26, 0.84) 0%, rgba(10, 22, 38, 0.56) 44%, rgba(7, 15, 26, 0.94) 100%),
         radial-gradient(circle at 50% 35%, rgba(223, 181, 92, 0.14), transparent 60%);
@@ -91,10 +126,10 @@
     }
     .brand-title { font-weight: 800; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1; }
     .brand-sub { font-size: 0.72rem; color: var(--gold-light); letter-spacing: 0.12em; text-transform: uppercase; }
-    .nav-right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-    .nav-links { display: flex; gap: 1rem; font-size: 0.9rem; font-weight: 500; }
-    .nav-links a { color: #f1f5f9; text-decoration: none; }
-    .nav-links a:hover { color: var(--gold-light); }
+    .nav-right { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 0.95rem; font-size: 0.9rem; font-weight: 500; }
+    .nav-links a { color: #f1f5f9; text-decoration: none; padding: 0.25rem 0.15rem; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--gold-light); }
     .lang-toggle {
       display: inline-flex; align-items: center; gap: 0.2rem;
       background: rgba(7, 15, 26, 0.65); border: 1px solid rgba(255,255,255,0.22);
@@ -126,37 +161,28 @@
       text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
     }
     .search-bar {
-      width: min(780px, 100%); margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr auto; gap: 0.55rem;
-      padding: 0.55rem; border-radius: 12px; background: rgba(9, 20, 35, 0.72); backdrop-filter: blur(14px);
+      width: min(880px, 100%); margin: 0 auto; display: grid; grid-template-columns: 1.35fr 1fr 1fr auto; gap: 0.55rem;
+      padding: 0.55rem; border-radius: 12px; background: rgba(9, 20, 35, 0.78); backdrop-filter: blur(14px);
       border: 1px solid var(--border); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
     .search-bar select, .search-bar input {
       width: 100%; padding: 0.72rem 0.85rem; border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 0.92rem; outline: none;
     }
+    .search-bar input::placeholder { color: #cbd5e1; }
     .search-bar option { background: #0d1f36; color: #fff; }
     .btn-search {
       border: none; border-radius: 8px; padding: 0.72rem 1.4rem;
       background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); font-weight: 800; font-size: 0.92rem; cursor: pointer;
     }
 
-    /* Single Centered Spotlight Card with Touch/Hover Highlight */
+    /* Single Centered Spotlight Card */
     .spotlight-wrap { position: relative; z-index: 6; margin-top: -3.2rem; padding-bottom: 1.25rem; }
     .spotlight-grid { display: grid; grid-template-columns: minmax(280px, 520px); justify-content: center; gap: 0.9rem; }
     .spot-card {
       position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(244, 213, 141, 0.45);
       background: #0d1e34; aspect-ratio: 16 / 10.5; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
-      cursor: pointer; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .spot-card.featured { transform: scale(1.03); z-index: 2; border-color: rgba(244, 213, 141, 0.75); }
-    .spot-card:hover,
-    .spot-card:active,
-    .spot-card:focus-visible,
-    .spot-card.selected {
-      transform: scale(1.06) translateY(-4px);
-      z-index: 4;
-      border-color: var(--gold-light);
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7), 0 0 24px rgba(223, 181, 92, 0.38);
+      cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .spot-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .spot-overlay {
@@ -168,7 +194,7 @@
     .spot-overlay span { font-size: 0.8rem; color: var(--gold-light); font-weight: 700; }
 
     /* Quick Category Filter & Direct Chat Strip */
-    .controls-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin: 1.15rem 0 0.95rem; }
+    .controls-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin: 1.15rem 0 0.55rem; }
     .cat-pills { display: flex; gap: 0.45rem; overflow-x: auto; scrollbar-width: none; }
     .cat-pills::-webkit-scrollbar { display: none; }
     .cat-pill {
@@ -176,22 +202,70 @@
       color: #e2e8f0; border-radius: 999px; padding: 0.46rem 0.92rem; font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
     .cat-pill.active { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); border-color: transparent; }
-    .chat-strip { display: flex; gap: 0.5rem; }
-    .btn-wa, .btn-tg {
-      text-decoration: none; padding: 0.52rem 0.95rem; border-radius: 8px;
-      font-weight: 800; font-size: 0.84rem; display: inline-flex; align-items: center; gap: 0.35rem;
+    .chat-strip { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .btn-wa, .btn-tg, .btn-sync {
+      text-decoration: none; padding: 0.52rem 0.9rem; border-radius: 8px;
+      font-weight: 800; font-size: 0.84rem; display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer;
     }
     .btn-wa { background: var(--wa); color: #052211; }
     .btn-tg { background: var(--tg); color: #fff; }
+    .btn-sync { border: 1px solid var(--border); background: rgba(15, 33, 55, 0.85); color: var(--gold-light); }
 
-    /* Full Supabase Comparison Grid */
-    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
-    .prop-card { background: rgba(13, 27, 46, 0.85); border: 1px solid rgba(244, 213, 141, 0.24); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .status-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+      margin-bottom: 0.85rem; font-size: 0.84rem; color: var(--muted);
+    }
+    .status-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .btn-reset {
+      border: 1px solid var(--border); background: transparent; color: var(--gold-light);
+      border-radius: 8px; padding: 0.3rem 0.7rem; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-reset.active { background: rgba(223, 181, 92, 0.2); }
+
+    .btn-explore:active, .btn-search:active, .btn-wa:active, .btn-tg:active, .cat-pill:active, .btn-sync:active, .btn-reset:active {
+      transform: scale(0.97);
+    }
+
+    /* Cursor-Reactive Dynamic Cards */
+    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; perspective: 1000px; }
+    .prop-card, .spot-card {
+      --rx: 0deg;
+      --ry: 0deg;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.16s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .prop-card {
+      background: rgba(13, 27, 46, 0.88);
+      border: 1px solid rgba(244, 213, 141, 0.24);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .prop-card::before, .spot-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      background: radial-gradient(320px circle at var(--mx) var(--my), rgba(244, 213, 141, 0.22), transparent 65%);
+    }
+    .prop-card:hover, .prop-card:focus-within, .spot-card:hover, .spot-card:focus-visible, .spot-card.selected {
+      border-color: var(--gold-light);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.62), 0 0 22px rgba(223, 181, 92, 0.28);
+    }
+    .prop-card:hover::before, .spot-card:hover::before { opacity: 1; }
+
     .prop-media { position: relative; height: 175px; background: #10243d; display: flex; align-items: flex-end; gap: 0.4rem; padding: 0.75rem; flex-wrap: wrap; }
     .prop-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .prop-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,13,24,0.88), transparent 55%); }
     .chip { position: relative; z-index: 2; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.24rem 0.58rem; border-radius: 999px; background: rgba(9,19,33,0.85); border: 1px solid var(--border); color: var(--gold-light); }
-    .prop-body { padding: 0.95rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+    .prop-body { padding: 0.95rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; position: relative; z-index: 4; }
     .prop-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
     .prop-body h3 { margin: 0; font-size: 1.08rem; }
     .cmp-btn { border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--muted); border-radius: 8px; padding: 0.24rem 0.52rem; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
@@ -200,6 +274,34 @@
     .prop-price { margin: 0.2rem 0 0; font-weight: 700; color: var(--gold-light); font-size: 0.9rem; }
     .prop-actions { margin-top: auto; padding-top: 0.65rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
     .prop-actions a { text-align: center; text-decoration: none; padding: 0.58rem; border-radius: 8px; font-weight: 800; font-size: 0.82rem; }
+
+    /* Contact & Social Media Section */
+    .social-section {
+      margin-top: 2.25rem;
+      background: rgba(13, 27, 46, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .social-section h2 { margin: 0 0 0.25rem; font-size: 1.2rem; color: var(--gold-light); }
+    .social-section p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .social-links { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+    .social-pill {
+      text-decoration: none;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(7, 15, 26, 0.72);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .social-pill:hover { border-color: var(--gold-light); color: var(--gold-light); }
 
     /* Compare Tray & Modal */
     .compare-tray { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 50; width: min(540px, 92%); background: #0e223b; border: 1px solid var(--gold); border-radius: 14px; padding: 0.65rem 0.9rem; display: none; align-items: center; justify-content: space-between; gap: 0.75rem; }
@@ -213,18 +315,32 @@
     .cmp-table th, .cmp-table td { padding: 0.6rem; border-bottom: 1px solid var(--border); text-align: left; }
     .cmp-table th { color: var(--gold-light); }
 
+    footer.site-footer {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
     @media (max-width: 820px) {
       .nav-links { display: none; }
       .search-bar { grid-template-columns: 1fr; }
       .spotlight-grid { grid-template-columns: 1fr; }
-      .spot-card.featured { transform: none; }
+      .wa-float-left { left: 0.6rem; bottom: 0.8rem; font-size: 0.78rem; padding: 0.55rem 0.8rem; }
     }
   </style>
 </head>
 <body>
+  <a id="wa-popup-left" class="wa-float-left" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp for price and reservation">
+    <span class="wa-badge">💬</span>
+    <span>For price &amp; reservation</span>
+  </a>
+
   <section class="sky-hero" id="top">
     <div class="agent-backdrop" id="agent-backdrop">
-      <img id="agent-photo" src="amare-getachew.jpg" alt="Amare Getachew Real Estate Investment Advisor" onerror="this.style.opacity='0.14'">
+      <img id="agent-photo" src="amare-getachew.jpg?v=20261226" alt="Amare Getachew Real Estate Investment Advisor" onerror="this.style.opacity='0.14'">
     </div>
     <div class="sky-scrim"></div>
 
@@ -239,9 +355,11 @@
         </a>
         <div class="nav-right">
           <nav class="nav-links" aria-label="Primary">
-            <a href="#top">Home</a>
-            <a href="#listings">Buy</a>
-            <a href="#compare-link" id="nav-compare">Compare</a>
+            <a href="#top" id="nav-home">Home</a>
+            <a href="#listings" id="nav-buy">Buy</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="#compare-modal" id="nav-compare">Compare</a>
           </nav>
           <div class="lang-toggle">
             <button type="button" id="lang-en" class="active">EN</button>
@@ -259,7 +377,8 @@
       <p class="hero-am am-text" id="txt-am">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • ከ15% ቅድመ ክፍያ • እስከ 35% ቅናሽ ለ100% ክፍያ</p>
       <p class="hero-sub">Start investing today from <strong>15% down payment</strong> on off-plan apartments &amp; commercial shops, or unlock <strong>up to 35% discount for 100% payment</strong>.</p>
 
-      <div class="search-bar" role="search">
+      <form class="search-bar" role="search" id="search-form">
+        <input id="q-input" type="search" placeholder="Search project, Sarbet, Ayat, 2BR..." aria-label="Search projects">
         <select id="loc-filter" aria-label="Location"><option value="">Location</option></select>
         <select id="cat-select" aria-label="Category">
           <option value="">Apartments &amp; Shops (15% / 35%)</option>
@@ -268,8 +387,8 @@
           <option value="Special Offers">15% Offers</option>
           <option value="Full Payment">Up to 35% Off (100% Pay)</option>
         </select>
-        <button type="button" id="search-btn" class="btn-search">Search</button>
-      </div>
+        <button type="submit" id="search-btn" class="btn-search">Search</button>
+      </form>
     </div>
 
     <div style="height:3.6rem;"></div>
@@ -289,15 +408,45 @@
         <button type="button" class="cat-pill" data-cat="Full Payment">Up to 35% (100% Pay)</button>
       </div>
       <div class="chat-strip">
+        <button type="button" id="sync-btn" class="btn-sync">↻ Sync</button>
         <a id="hero-wa" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
         <a id="hero-tg" class="btn-tg" href="#" target="_blank" rel="noopener noreferrer">✈ Telegram</a>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="feed-status">Syncing live projects...</span>
+      <div class="status-actions">
+        <button type="button" id="toggle-all-btn" class="btn-reset">Show All Projects</button>
+        <button type="button" id="reset-filters" class="btn-reset">Reset Filters</button>
       </div>
     </div>
 
     <section id="listings" aria-label="Off-Plan Comparison Grid">
       <div id="listings-grid" class="listings-grid"></div>
     </section>
+
+    <section class="social-section" aria-label="Contact Us and Social Media">
+      <div>
+        <h2>Contact Us &amp; Social Channels</h2>
+        <p>For reservation and price contact us — direct support in Addis Ababa &amp; diaspora.</p>
+      </div>
+      <div class="social-links">
+        <a id="soc-wa" class="social-pill" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a id="soc-tg" class="social-pill" href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a class="social-pill" href="tel:+251937103600">+251 937 103 600</a>
+        <a class="social-pill" href="mailto:info@amaregetachew.com">Email</a>
+        <a class="social-pill" href="about.html">About</a>
+        <a class="social-pill" href="contact.html">Contact Page</a>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Amare Getachew Haile • <a href="about.html" style="color:var(--gold-light);">About</a> • <a href="contact.html" style="color:var(--gold-light);">Contact</a></p>
+    </div>
+  </footer>
 
   <div id="compare-tray" class="compare-tray">
     <span id="compare-count" style="color:var(--gold-light);font-weight:700;font-size:0.86rem;">0 selected</span>
@@ -322,6 +471,7 @@
     const TELEGRAM_URL = 'https://t.me/amaregetachew';
     const SUPABASE_URL = 'https://wytudirswupnjhkkzrls.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_7l-22dfmFNAfwg6OBOWYpA_ZfcEofQJ';
+    const FRONT_PAGE_LIMIT = 6;
     const FALLBACK = [
       {
         id: '1',
@@ -342,6 +492,7 @@
 
     let listings = FALLBACK;
     let activeCat = '';
+    let showAllProjects = false;
     let lang = 'en';
     const compareIds = new Set();
 
@@ -349,18 +500,49 @@
     const norm = (v) => String(v ?? '').trim().toLowerCase();
     const waUrl = (msg) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     const tgUrl = (msg) => `${TELEGRAM_URL}?text=${encodeURIComponent(msg)}`;
+    const scrollToId = (id) => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
 
     const baseMsg = 'Hello Amare Getachew, for reservation and price contact us — please share details on 15% down payment AND up to 35% discount for 100% payment.';
     document.getElementById('hero-wa').href = waUrl(baseMsg);
     document.getElementById('hero-tg').href = tgUrl(baseMsg);
+    document.getElementById('soc-wa').href = waUrl(baseMsg);
+    document.getElementById('soc-tg').href = tgUrl(baseMsg);
+    document.getElementById('wa-popup-left').href = waUrl(baseMsg);
 
     const backdrop = document.getElementById('agent-backdrop');
     window.addEventListener('pointermove', (e) => {
+      if (!backdrop) return;
       const x = (e.clientX / window.innerWidth - 0.5) * -14;
       const y = (e.clientY / window.innerHeight - 0.5) * -10;
       backdrop.style.setProperty('--px', `${x.toFixed(1)}px`);
       backdrop.style.setProperty('--py', `${y.toFixed(1)}px`);
     }, { passive: true });
+
+    function bindDynamicCards(container) {
+      if (!container) return;
+      container.querySelectorAll('.prop-card, .spot-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          const ry = (px - 0.5) * 7;
+          const rx = (0.5 - py) * 7;
+          card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+          card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+          card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+          card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+          card.style.setProperty('--mx', '50%');
+          card.style.setProperty('--my', '50%');
+        });
+      });
+    }
 
     function getPhoto(item) {
       if (Array.isArray(item.photos) && item.photos.length) {
@@ -383,8 +565,23 @@
     }
 
     function matchesFilter(item, catOverride) {
-      const locVal = norm(document.getElementById('loc-filter').value);
+      const qVal = norm(document.getElementById('q-input')?.value);
+      const locVal = norm(document.getElementById('loc-filter')?.value);
       const catVal = catOverride !== undefined ? catOverride : activeCat;
+
+      if (qVal) {
+        const hay = norm([
+          item.project_name,
+          item.location,
+          item.category,
+          item.amenities,
+          item.written_info,
+          item.payment_summary,
+          item.bedrooms ? `${item.bedrooms}br` : ''
+        ].join(' '));
+        if (!hay.includes(qVal)) return false;
+      }
+
       if (locVal && norm(item.location) !== locVal) return false;
       if (!catVal) return true;
       const c = norm(item.category);
@@ -395,12 +592,29 @@
       return true;
     }
 
+    function curateFrontPage(rows) {
+      const qVal = norm(document.getElementById('q-input')?.value);
+      const locVal = norm(document.getElementById('loc-filter')?.value);
+      if (showAllProjects || qVal || locVal || activeCat) {
+        return { visible: rows, totalFiltered: rows.length, capped: false };
+      }
+      // Pick 1 representative project per corridor/location so every project isn't dumped on the front page
+      const seenLoc = new Set();
+      const curated = [];
+      for (const item of rows) {
+        const locKey = norm(item.location) || norm(item.project_name);
+        if (!seenLoc.has(locKey)) {
+          seenLoc.add(locKey);
+          curated.push(item);
+        }
+        if (curated.length >= FRONT_PAGE_LIMIT) break;
+      }
+      return { visible: curated, totalFiltered: rows.length, capped: rows.length > curated.length };
+    }
+
     function renderSpotlight() {
       const grid = document.getElementById('spotlight-grid');
-      if (!listings.length) {
-        grid.innerHTML = '';
-        return;
-      }
+      if (!grid || !listings.length) return;
       const item = listings.find((i) => i.is_offer) || listings[0];
       const photo = getPhoto(item);
       const msg = `Hello Amare Getachew, for reservation and price contact us — ${item.project_name || 'this featured project'} (${item.location || 'Addis Ababa'}).`;
@@ -427,13 +641,22 @@
           activate();
         }
       });
+      bindDynamicCards(grid);
     }
 
     function renderGrid() {
-      const rows = listings.filter((i) => matchesFilter(i));
+      const filtered = listings.filter((i) => matchesFilter(i));
+      const { visible: rows, totalFiltered, capped } = curateFrontPage(filtered);
       const grid = document.getElementById('listings-grid');
+      const toggleBtn = document.getElementById('toggle-all-btn');
+
+      if (toggleBtn) {
+        toggleBtn.textContent = showAllProjects ? 'Front Page View' : `Show All (${listings.length})`;
+        toggleBtn.classList.toggle('active', showAllProjects);
+      }
+
       if (!rows.length) {
-        grid.innerHTML = '<p style="color:var(--muted);">No matching projects found. Clear filters to view all active properties.</p>';
+        grid.innerHTML = '<p style="color:var(--muted);">No matching projects found. Tap Reset Filters to view all active properties.</p>';
         return;
       }
 
@@ -482,19 +705,27 @@
           renderGrid();
         });
       });
+
+      bindDynamicCards(grid);
+
+      if (statusEl && listings.length > 1) {
+        statusEl.textContent = capped
+          ? `Showing ${rows.length} corridor picks on front page (${totalFiltered} active total — tap Show All to expand)`
+          : `Showing ${rows.length} of ${totalFiltered} active projects`;
+      }
     }
 
     function updateCompareTray() {
       const tray = document.getElementById('compare-tray');
       const count = document.getElementById('compare-count');
-      count.textContent = `${compareIds.size} selected`;
-      tray.classList.toggle('visible', compareIds.size > 0);
+      if (count) count.textContent = `${compareIds.size} selected`;
+      if (tray) tray.classList.toggle('visible', compareIds.size > 0);
     }
 
     function openCompareModal() {
       const items = listings.filter((item, idx) => compareIds.has(getItemKey(item, idx)));
       const body = document.getElementById('compare-body');
-      if (!items.length) return;
+      if (!items.length || !body) return;
       const cell = (fn) => items.map((it) => `<td>${esc(fn(it))}</td>`).join('');
       body.innerHTML = `
         <table class="cmp-table">
@@ -513,36 +744,83 @@
       document.getElementById('compare-modal').classList.add('open');
     }
 
-    document.getElementById('open-compare').addEventListener('click', openCompareModal);
-    document.getElementById('nav-compare').addEventListener('click', (e) => {
+    document.getElementById('nav-home')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('nav-buy')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollToId('listings');
+    });
+    document.getElementById('top-explore')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollToId('listings');
+    });
+
+    document.getElementById('open-compare')?.addEventListener('click', openCompareModal);
+    document.getElementById('nav-compare')?.addEventListener('click', (e) => {
       e.preventDefault();
       if (!compareIds.size) compareIds.add(getItemKey(listings[0], 0));
       openCompareModal();
     });
-    document.getElementById('close-compare').addEventListener('click', () => document.getElementById('compare-modal').classList.remove('open'));
-    document.getElementById('clear-compare').addEventListener('click', () => { compareIds.clear(); updateCompareTray(); renderGrid(); });
+    document.getElementById('close-compare')?.addEventListener('click', () => document.getElementById('compare-modal').classList.remove('open'));
+    document.getElementById('compare-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'compare-modal') e.currentTarget.classList.remove('open');
+    });
+    document.getElementById('clear-compare')?.addEventListener('click', () => { compareIds.clear(); updateCompareTray(); renderGrid(); });
 
     document.querySelectorAll('#cat-pills .cat-pill').forEach((pill) => {
       pill.addEventListener('click', () => {
         document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.classList.remove('active'));
         pill.classList.add('active');
         activeCat = pill.dataset.cat || '';
-        document.getElementById('cat-select').value = activeCat;
+        const sel = document.getElementById('cat-select');
+        if (sel) sel.value = activeCat;
         renderGrid();
       });
     });
 
-    document.getElementById('search-btn').addEventListener('click', () => {
-      activeCat = document.getElementById('cat-select').value;
+    function runSearch(e) {
+      if (e) e.preventDefault();
+      const sel = document.getElementById('cat-select');
+      activeCat = sel ? sel.value : '';
       document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.classList.toggle('active', (p.dataset.cat || '') === activeCat));
       renderGrid();
-      document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+      scrollToId('listings');
+    }
+
+    document.getElementById('search-form')?.addEventListener('submit', runSearch);
+    document.getElementById('search-btn')?.addEventListener('click', runSearch);
+    document.getElementById('q-input')?.addEventListener('input', renderGrid);
+    document.getElementById('loc-filter')?.addEventListener('change', renderGrid);
+    document.getElementById('cat-select')?.addEventListener('change', (e) => {
+      activeCat = e.target.value;
+      document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.classList.toggle('active', (p.dataset.cat || '') === activeCat));
+      renderGrid();
+    });
+
+    document.getElementById('toggle-all-btn')?.addEventListener('click', () => {
+      showAllProjects = !showAllProjects;
+      renderGrid();
+    });
+
+    document.getElementById('reset-filters')?.addEventListener('click', () => {
+      activeCat = '';
+      showAllProjects = false;
+      const q = document.getElementById('q-input');
+      const loc = document.getElementById('loc-filter');
+      const cat = document.getElementById('cat-select');
+      if (q) q.value = '';
+      if (loc) loc.value = '';
+      if (cat) cat.value = '';
+      document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.classList.toggle('active', (p.dataset.cat || '') === ''));
+      renderGrid();
     });
 
     function setLang(next) {
       lang = next;
-      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
-      document.getElementById('lang-am').classList.toggle('active', lang === 'am');
+      document.getElementById('lang-en')?.classList.toggle('active', lang === 'en');
+      document.getElementById('lang-am')?.classList.toggle('active', lang === 'am');
       if (lang === 'am') {
         document.getElementById('txt-ribbon').textContent = '15% ቅድመ ክፍያ • ለ100% ክፍያ እስከ 35% ቅናሽ';
         document.getElementById('txt-title').textContent = 'የህልምዎን ንብረት ይኑሩዎት';
@@ -551,10 +829,13 @@
         document.getElementById('txt-title').textContent = 'Own Your Dream Property';
       }
     }
-    document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
-    document.getElementById('lang-am').addEventListener('click', () => setLang('am'));
+    document.getElementById('lang-en')?.addEventListener('click', () => setLang('en'));
+    document.getElementById('lang-am')?.addEventListener('click', () => setLang('am'));
+
+    const statusEl = document.getElementById('feed-status');
 
     async function loadSupabase() {
+      if (statusEl) statusEl.textContent = 'Syncing live projects...';
       const endpoints = [
         `${SUPABASE_URL}/rest/v1/properties?active=eq.true&select=*&order=created_at.desc`,
         `${SUPABASE_URL}/rest/v1/properties?active=eq.true&select=*`
@@ -565,10 +846,12 @@
       ];
 
       let rows = null;
+      let lastStatus = '';
       for (const url of endpoints) {
         for (const headers of headerSets) {
           try {
             const res = await fetch(url, { headers, cache: 'no-store' });
+            lastStatus = String(res.status);
             if (res.ok) {
               const data = await res.json();
               if (Array.isArray(data) && data.length) {
@@ -576,21 +859,31 @@
                 break;
               }
             }
-          } catch (_) {}
+          } catch (err) {
+            console.error('Supabase fetch error:', err);
+          }
         }
         if (rows) break;
       }
 
       if (rows) {
         listings = rows;
+      } else if (statusEl) {
+        statusEl.textContent = lastStatus ? `Backup preview (Supabase status ${lastStatus})` : 'Backup preview (offline)';
       }
 
       const locs = [...new Set(listings.map((i) => String(i.location || '').trim()).filter(Boolean))].sort();
       const locEl = document.getElementById('loc-filter');
-      locEl.innerHTML = '<option value="">Location</option>' + locs.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
+      if (locEl) {
+        const prevLoc = locEl.value;
+        locEl.innerHTML = '<option value="">Location</option>' + locs.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
+        if (locs.includes(prevLoc)) locEl.value = prevLoc;
+      }
       renderSpotlight();
       renderGrid();
     }
+
+    document.getElementById('sync-btn')?.addEventListener('click', loadSupabase);
 
     renderSpotlight();
     renderGrid();
