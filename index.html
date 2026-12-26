@@ -6,63 +6,29 @@
   <link rel="canonical" href="https://www.amaregetachew.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <title>Amare Getachew – Real Estate Investment Advisor | 15% Down Payment</title>
-  <meta name="description" content="Start investing today from 15% down payment on off-plan apartments and commercial shops in Addis Ababa. Compare projects with Amare Getachew on WhatsApp &amp; Telegram.">
+  <meta name="description" content="Start investing today from 15% down payment on off-plan apartments and commercial shops in Addis Ababa. Interactive tower floor explorer & side-by-side comparison.">
   <meta name="author" content="Amare Getachew">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Amare Getachew Real Estate">
-  <meta property="og:title" content="Amare Getachew – Real Estate Investment Advisor">
-  <meta property="og:description" content="Off-plan apartments &amp; commercial shops comparison in Addis Ababa. Start from 15% down payment.">
   <meta property="og:url" content="https://www.amaregetachew.com/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230b1829'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='%23e5be67' font-family='Georgia,serif'>AG</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "RealEstateAgent",
-        "name": "Amare Getachew",
-        "alternateName": "አማረ ጌታቸው",
-        "jobTitle": "Real Estate Investment Advisor",
-        "url": "https://www.amaregetachew.com",
-        "image": "https://www.amaregetachew.com/amare-getachew.jpg",
-        "telephone": "+251937103600",
-        "email": "info@amaregetachew.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Kirkos Sub-city, Woreda 08, Kebele 17/18, House No 005",
-          "addressLocality": "Addis Ababa",
-          "addressCountry": "ET"
-        },
-        "areaServed": { "@type": "City", "name": "Addis Ababa" },
-        "knowsAbout": [
-          "Off-plan investment apartments in Addis Ababa",
-          "Off-plan commercial shops in Addis Ababa",
-          "15% down payment installment plans"
-        ]
-      }
-    ]
-  }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
       --navy-dark: #091321;
       --navy-mid: #10243c;
-      --slate-accent: #1d3d5e;
       --gold: #dfb55c;
       --gold-light: #f5d78e;
       --gold-dark: #b38934;
-      --red: #d9232d;
-      --tg: #1d9bf0;
       --wa: #25d366;
-      --glass: rgba(16, 36, 60, 0.56);
-      --glass-border: rgba(245, 215, 142, 0.24);
+      --tg: #1d9bf0;
+      --red: #d9232d;
+      --glass: rgba(16, 36, 60, 0.62);
+      --glass-border: rgba(245, 215, 142, 0.25);
       --text: #f8fafc;
       --muted: #cbd5e1;
-      --surface-light: #f7f6f2;
-      --ink-dark: #0f2033;
       --bottom-nav-h: 72px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -71,12 +37,11 @@
       margin: 0;
       font-family: "Inter", "Noto Sans Ethiopic", -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text);
-      background: linear-gradient(135deg, #070e18 0%, #0e2138 38%, #162b44 70%, #091321 100%);
+      background: linear-gradient(135deg, #070e18 0%, #0e2138 38%, #1a314d 72%, #091321 100%);
       background-size: 220% 220%;
       animation: morphBg 16s ease-in-out infinite alternate;
       line-height: 1.5;
       padding-bottom: calc(var(--bottom-nav-h) + 4.4rem);
-      min-height: 100vh;
     }
     @keyframes morphBg {
       0% { background-position: 0% 20%; }
@@ -84,136 +49,236 @@
       100% { background-position: 100% 15%; }
     }
     .am-text { font-family: "Noto Sans Ethiopic", "Inter", sans-serif; }
-    .container { width: min(1120px, 92%); margin: 0 auto; }
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    /* 4-Beat Opening Cinema: Airplane -> Open Plot -> Tower Build -> Website Reveal */
+    .flight-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1.25rem;
+      background:
+        radial-gradient(circle at 70% 26%, rgba(245, 215, 142, 0.22), transparent 44%),
+        linear-gradient(175deg, #1b2d42 0%, #0c1b2e 55%, #060d16 100%);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s;
+    }
+    .flight-intro.done {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .cinema-frame {
+      width: min(560px, 92vw);
+      aspect-ratio: 16 / 10;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 215, 142, 0.35);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+      background: #08121f;
+      position: relative;
+    }
+    .cinema-svg { width: 100%; height: 100%; display: block; }
+
+    /* Beat 1: Airplane flyby */
+    .plane-group {
+      transform: translate(-150px, 45px) scale(0.85);
+      opacity: 0;
+      animation: planeFly 1.55s cubic-bezier(0.18, 0.85, 0.32, 1) forwards;
+    }
+    .contrail {
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      animation: trailDraw 1.3s ease-out 0.15s forwards;
+    }
+    @keyframes planeFly {
+      0% { transform: translate(-150px, 45px) scale(0.85); opacity: 0; }
+      20% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translate(430px, -68px) scale(1.05); opacity: 0; }
+    }
+    @keyframes trailDraw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Beat 2: Open plot of land appears */
+    .plot-zone {
+      opacity: 0;
+      animation: plotReveal 0.8s ease 1.15s forwards;
+    }
+    @keyframes plotReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Beat 3: Apartment rises floor by floor */
+    .tower-rise {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      transform: scaleY(0);
+      opacity: 0;
+      animation: towerGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .t-podium { animation-delay: 1.95s; }
+    .t-mid { animation-delay: 2.35s; }
+    .t-top { animation-delay: 2.75s; }
+    .t-lights {
+      opacity: 0;
+      animation: lightsOn 0.65s ease 3.25s forwards;
+    }
+    @keyframes towerGrow {
+      to { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes lightsOn {
+      to { opacity: 1; }
+    }
+
+    .cinema-caption {
+      text-align: center;
+      max-width: 520px;
+    }
+    .cinema-step {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+    .cinema-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .cinema-actions { display: flex; gap: 0.6rem; }
+    .cinema-skip {
+      border: 1px solid rgba(245, 215, 142, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-radius: 999px;
+      padding: 0.48rem 1.05rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body { animation: none; }
+      .plane-group, .contrail, .plot-zone, .tower-rise, .t-lights {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+    }
 
     /* Header */
     .topbar {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(9, 19, 33, 0.82);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(245, 215, 142, 0.14);
+      position: sticky; top: 0.6rem; z-index: 45;
+      width: min(1140px, 94%); margin: 0.6rem auto 0;
+      border-radius: 999px;
+      background: rgba(9, 19, 33, 0.78);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(245, 215, 142, 0.22);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; padding: 0.78rem 0; gap: 0.75rem; }
-    .brand { text-decoration: none; color: #fff; font-family: "Playfair Display", Georgia, serif; font-size: 1.32rem; font-weight: 700; }
-    .topbar-actions { display: flex; align-items: center; gap: 0.6rem; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; padding: 0.55rem 1rem; gap: 0.6rem; flex-wrap: wrap; }
+    .brand { text-decoration: none; color: #fff; font-family: "Playfair Display", Georgia, serif; font-size: 1.15rem; font-weight: 700; }
+    .topbar-links { display: flex; gap: 1rem; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .topbar-links a { color: var(--muted); text-decoration: none; }
+    .topbar-actions { display: flex; align-items: center; gap: 0.45rem; }
+    .btn-replay {
+      border: 1px solid rgba(245, 215, 142, 0.35); background: rgba(255, 255, 255, 0.06);
+      color: var(--gold-light); border-radius: 999px; padding: 0.36rem 0.72rem; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
     .lang-toggle {
-      display: inline-flex; align-items: center; gap: 0.25rem;
+      display: inline-flex; align-items: center; gap: 0.2rem;
       background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px; padding: 0.24rem 0.58rem; font-size: 0.82rem; font-weight: 600; color: var(--muted);
+      border-radius: 999px; padding: 0.22rem 0.55rem; font-size: 0.78rem; font-weight: 700;
     }
-    .lang-toggle button { border: none; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; padding: 0.12rem 0.22rem; font-size: 0.82rem; }
+    .lang-toggle button { border: none; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; font-size: 0.78rem; }
     .lang-toggle button.active { color: var(--gold-light); }
-    .gold-pill-btn {
-      padding: 0.45rem 0.85rem; border-radius: 999px; text-decoration: none;
+    .pill-cta {
+      padding: 0.42rem 0.88rem; border-radius: 999px; text-decoration: none;
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: var(--navy-dark); font-size: 0.8rem; font-weight: 800;
-      box-shadow: 0 6px 18px rgba(223, 181, 92, 0.28);
+      color: var(--navy-dark); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
     }
 
-    /* Advisor + Dynamic Showcase Hero */
-    .hero-stage {
-      margin-top: 1.25rem;
-      border-radius: 26px;
-      padding: 1.35rem;
-      background: linear-gradient(135deg, rgba(16, 36, 60, 0.78), rgba(29, 61, 94, 0.52), rgba(179, 137, 52, 0.22));
+    /* Tower Hero */
+    .tower-hero {
+      margin-top: 1.1rem; border-radius: 28px; overflow: hidden;
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(18px);
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 1.25rem;
-      align-items: center;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(145deg, rgba(11, 24, 41, 0.92), rgba(24, 48, 76, 0.72));
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+      display: grid; grid-template-columns: 1.05fr 1.15fr; min-height: 500px;
     }
-    .eyebrow { font-size: 0.76rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.55rem; }
-    .hero-copy h1 { margin: 0 0 0.45rem; font-family: "Playfair Display", Georgia, serif; font-size: clamp(2rem, 5.2vw, 3.15rem); line-height: 1.08; color: #fff; }
-    .hero-am { margin: 0 0 0.7rem; color: #e2e8f0; font-size: 1.05rem; font-weight: 600; }
-    .hero-lead { margin: 0 0 1.1rem; color: var(--muted); font-size: 0.96rem; }
+    .tower-hud { padding: 1.65rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; }
+    .eyebrow { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); }
+    .tower-hud h1 { margin: 0.35rem 0 0.45rem; font-family: "Playfair Display", Georgia, serif; font-size: clamp(2.1rem, 4.6vw, 3.2rem); line-height: 1.04; color: #fff; }
+    .advisor-strip {
+      display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 0.85rem; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(245, 215, 142, 0.25);
+    }
+    .advisor-avatar { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; object-position: top center; border: 1.5px solid var(--gold-light); background: #091321; }
+    .advisor-strip strong { display: block; font-size: 0.98rem; color: #fff; }
+    .advisor-strip span { display: block; font-size: 0.8rem; color: var(--gold-light); }
+    .floor-panel { background: rgba(7, 14, 24, 0.58); border: 1px solid rgba(245, 215, 142, 0.22); border-radius: 18px; padding: 0.95rem; }
+    .floor-head { display: flex; justify-content: space-between; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 0.6rem; }
+    .floor-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
+    .floor-btn { border: 1px solid rgba(245, 215, 142, 0.25); background: rgba(255, 255, 255, 0.05); color: #fff; border-radius: 10px; padding: 0.52rem 0.35rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .floor-btn.active { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy-dark); border-color: transparent; }
+    .floor-meta { margin-top: 0.7rem; display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; font-size: 0.86rem; color: var(--gold-light); font-weight: 600; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-    .btn-wa, .btn-tg {
-      display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none;
-      padding: 0.78rem 1.15rem; border-radius: 12px; font-weight: 800; font-size: 0.9rem;
-    }
+    .btn-wa, .btn-tg { display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none; padding: 0.78rem 1.15rem; border-radius: 12px; font-weight: 800; font-size: 0.9rem; }
     .btn-wa { background: var(--wa); color: #052211; }
     .btn-tg { background: var(--tg); color: #fff; }
 
-    /* Dynamic 2nd & 3rd Reference Frame (Advisor Portrait + Live Apartment/Shop Slides) */
-    .dynamic-frame {
-      position: relative;
-      border-radius: 22px;
-      overflow: hidden;
-      min-height: 330px;
-      border: 1px solid rgba(245, 215, 142, 0.35);
-      background: linear-gradient(160deg, #122842, #091321);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
+    .tower-visual {
+      position: relative; min-height: 430px;
+      background: radial-gradient(circle at 65% 22%, rgba(245, 215, 142, 0.24), transparent 48%), linear-gradient(180deg, #1b2f47 0%, #0d1b2d 62%, #070e18 100%);
+      display: flex; align-items: flex-end; justify-content: center; padding: 1.4rem; overflow: hidden;
     }
-    .dynamic-frame img.slide-img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center;
-      transition: opacity 0.45s ease, transform 0.6s ease;
+    .skyline-svg { width: 100%; max-width: 470px; height: auto; }
+    .floor-band { transition: all 0.35s ease; cursor: pointer; }
+    .floor-band.lit { fill: rgba(245, 215, 142, 0.58) !important; stroke: #fff3c4; stroke-width: 1.5; }
+    .interior-card {
+      position: absolute; right: 1rem; bottom: 1rem; z-index: 4; width: min(295px, 88%);
+      border-radius: 18px; padding: 0.85rem 0.95rem;
+      background: rgba(9, 19, 33, 0.86); border: 1px solid rgba(245, 215, 142, 0.42); backdrop-filter: blur(14px);
     }
-    .dynamic-frame::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(7, 14, 24, 0.92) 0%, rgba(7, 14, 24, 0.32) 55%, transparent 100%);
-    }
-    .slide-caption { position: relative; z-index: 2; padding: 1.1rem; }
-    .slide-badge {
-      display: inline-block; padding: 0.28rem 0.72rem; border-radius: 999px;
-      background: rgba(223, 181, 92, 0.24); border: 1px solid rgba(245, 215, 142, 0.55);
-      color: var(--gold-light); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
-      margin-bottom: 0.45rem;
-    }
-    .slide-caption h2 { margin: 0 0 0.2rem; font-family: "Playfair Display", Georgia, serif; font-size: 1.45rem; color: #fff; }
-    .slide-caption p { margin: 0 0 0.7rem; font-size: 0.86rem; color: var(--muted); }
-    .slide-dots { display: flex; gap: 0.4rem; }
-    .slide-dot {
-      width: 24px; height: 6px; border-radius: 999px; border: none; cursor: pointer;
-      background: rgba(255, 255, 255, 0.28); transition: all 0.25s ease;
-    }
-    .slide-dot.active { width: 38px; background: var(--gold-light); }
+    .interior-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .interior-top strong { font-size: 0.92rem; color: #fff; }
+    .mood-toggle { display: inline-flex; border-radius: 999px; background: rgba(255, 255, 255, 0.1); padding: 0.15rem; }
+    .mood-toggle button { border: none; background: transparent; color: var(--muted); font-size: 0.7rem; font-weight: 700; padding: 0.22rem 0.55rem; border-radius: 999px; cursor: pointer; }
+    .mood-toggle button.active { background: var(--gold-light); color: var(--navy-dark); }
+    .interior-card p { margin: 0.38rem 0 0; font-size: 0.78rem; color: var(--muted); }
 
-    /* Quick Category Pills */
     .quick-cats { display: flex; gap: 0.55rem; overflow-x: auto; padding: 1.15rem 0 0.7rem; scrollbar-width: none; }
     .quick-cats::-webkit-scrollbar { display: none; }
-    .cat-pill {
-      flex: 0 0 auto; border: 1px solid var(--glass-border); background: var(--glass);
-      color: #e2e8f0; border-radius: 999px; padding: 0.52rem 1rem; font-size: 0.84rem; font-weight: 600; cursor: pointer;
-    }
+    .cat-pill { flex: 0 0 auto; border: 1px solid var(--glass-border); background: var(--glass); color: #e2e8f0; border-radius: 999px; padding: 0.52rem 1rem; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
     .cat-pill.active { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy-dark); border-color: transparent; }
-
-    /* Filters */
-    .filter-shell {
-      display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0.65rem;
-      background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(16px);
-      padding: 0.75rem; border-radius: 16px; margin-bottom: 1.25rem;
-    }
-    .filter-shell input, .filter-shell select {
-      width: 100%; padding: 0.7rem 0.85rem; border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(7, 14, 24, 0.68); color: #fff; font-size: 0.9rem; outline: none;
-    }
+    .filter-shell { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0.65rem; background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(16px); padding: 0.75rem; border-radius: 16px; margin-bottom: 1.25rem; }
+    .filter-shell input, .filter-shell select { width: 100%; padding: 0.7rem 0.85rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(7, 14, 24, 0.68); color: #fff; font-size: 0.9rem; outline: none; }
     .filter-shell option { background: #0e2138; color: #fff; }
-
-    /* Listings Grid */
     .section-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
     .section-head h2 { margin: 0; font-size: 1.35rem; color: #fff; }
     .status-badge { font-size: 0.8rem; color: var(--gold-light); background: var(--glass); border: 1px solid var(--glass-border); padding: 0.3rem 0.75rem; border-radius: 999px; }
     .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.15rem; }
-    .prop-card {
-      background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(16px);
-      border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-    .prop-card:hover { transform: translateY(-3px); border-color: rgba(245, 215, 142, 0.55); }
+    .prop-card { background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(16px); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
     .prop-media { position: relative; height: 175px; background: linear-gradient(135deg, #163252, #091321); display: flex; align-items: flex-end; gap: 0.4rem; padding: 0.8rem; }
     .prop-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .prop-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7, 14, 24, 0.86), transparent 55%); }
-    .chip-loc, .chip-type { position: relative; z-index: 2; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.25rem 0.6rem; border-radius: 999px; }
+    .chip-loc, .chip-type { position: relative; z-index: 2; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 999px; }
     .chip-loc { background: rgba(9, 19, 33, 0.82); border: 1px solid rgba(223, 181, 92, 0.55); color: var(--gold-light); }
     .chip-type { background: rgba(255, 255, 255, 0.16); color: #fff; }
     .prop-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.38rem; flex: 1; }
     .prop-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
     .prop-body h3 { margin: 0; font-size: 1.12rem; color: #fff; }
-    .cmp-check { flex: 0 0 auto; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.06); color: var(--muted); border-radius: 8px; padding: 0.25rem 0.55rem; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+    .cmp-check { border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.06); color: var(--muted); border-radius: 8px; padding: 0.25rem 0.55rem; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
     .cmp-check.selected { background: rgba(223, 181, 92, 0.24); border-color: var(--gold); color: var(--gold-light); }
     .prop-meta { margin: 0; font-size: 0.85rem; color: var(--muted); }
     .prop-price { margin: 0.2rem 0 0; font-weight: 700; color: var(--gold-light); font-size: 0.9rem; }
@@ -223,107 +288,180 @@
     .btn-tg-sm { background: var(--tg); color: #fff; }
     .btn-det { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid var(--glass-border); }
 
-    /* Compare Tray */
-    .compare-tray {
-      position: fixed; left: 50%; bottom: calc(var(--bottom-nav-h) + 0.55rem); transform: translateX(-50%); z-index: 48;
-      width: min(560px, 92%); background: rgba(14, 33, 56, 0.96); border: 1px solid var(--gold);
-      border-radius: 16px; padding: 0.65rem 0.9rem; display: none; align-items: center; justify-content: space-between; gap: 0.75rem;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-    }
+    .compare-tray { position: fixed; left: 50%; bottom: calc(var(--bottom-nav-h) + 0.55rem); transform: translateX(-50%); z-index: 48; width: min(560px, 92%); background: rgba(14, 33, 56, 0.96); border: 1px solid var(--gold); border-radius: 16px; padding: 0.65rem 0.9rem; display: none; align-items: center; justify-content: space-between; gap: 0.75rem; }
     .compare-tray.visible { display: flex; }
     .compare-tray span { font-size: 0.86rem; font-weight: 700; color: var(--gold-light); }
-    .compare-tray-actions { display: flex; gap: 0.45rem; }
     .btn-gold-sm { border: none; border-radius: 10px; padding: 0.5rem 0.85rem; background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy-dark); font-weight: 800; font-size: 0.82rem; cursor: pointer; }
     .btn-clear-sm { border: 1px solid var(--glass-border); border-radius: 10px; padding: 0.5rem 0.7rem; background: transparent; color: #fff; font-size: 0.8rem; cursor: pointer; }
-
-    .glass-panel { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 20px; padding: 1.35rem; margin-top: 2rem; color: #e2e8f0; font-size: 0.93rem; }
-    .glass-panel h2 { margin-top: 0; color: var(--gold-light); font-size: 1.25rem; }
-
     .float-stack { position: fixed; right: 0.9rem; bottom: calc(var(--bottom-nav-h) + 4.8rem); z-index: 45; display: flex; flex-direction: column; gap: 0.65rem; }
-    .float-btn { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; color: #fff; font-size: 1.3rem; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); border: 2px solid rgba(255, 255, 255, 0.25); }
+    .float-btn { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; color: #fff; font-size: 1.3rem; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
     .float-tg { background: var(--tg); }
     .float-wa { background: var(--wa); }
-
-    .bottom-nav {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; height: var(--bottom-nav-h);
-      background: #ffffff; border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(5, 1fr);
-      align-items: center; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.16);
-    }
-    .bnav-item { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; font-size: 0.66rem; font-weight: 700; color: #64748b; text-transform: uppercase; cursor: pointer; padding: 0.25rem; }
-    .bnav-item .ico { font-size: 1.25rem; line-height: 1; }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; height: var(--bottom-nav-h); background: #fff; border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding-bottom: env(safe-area-inset-bottom); }
+    .bnav-item { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; font-size: 0.66rem; font-weight: 700; color: #64748b; text-transform: uppercase; cursor: pointer; }
+    .bnav-item .ico { font-size: 1.25rem; }
     .bnav-item.active { color: var(--gold-dark); }
     .bnav-offers { position: relative; top: -12px; color: var(--red) !important; }
-    .bnav-offers .ico { width: 52px; height: 52px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 1.45rem; border: 4px solid #fff; box-shadow: 0 8px 20px rgba(217, 35, 45, 0.35); }
-
-    .menu-overlay { position: fixed; inset: 0; z-index: 80; background: #ffffff; color: var(--ink-dark); display: none; flex-direction: column; overflow-y: auto; padding: 1rem 1.1rem 2.5rem; }
-    .menu-overlay.open { display: flex; }
-    .menu-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid #ecebe6; margin-bottom: 1.15rem; }
-    .menu-head h2 { margin: 0; font-size: 1.35rem; font-weight: 800; color: var(--ink-dark); }
-    .menu-close { width: 38px; height: 38px; border-radius: 50%; border: none; background: #f1f0ec; color: #334155; font-size: 1.4rem; cursor: pointer; }
-    .menu-section-label { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #7c8798; margin: 0.6rem 0 0.75rem; }
-    .tile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.25rem; }
-    .menu-tile { background: var(--surface-light); border: 1px solid #eceae2; border-radius: 18px; padding: 0.95rem 0.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.55rem; text-decoration: none; color: var(--ink-dark); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-    .tile-icon { width: 48px; height: 48px; border-radius: 14px; background: #fff; display: grid; place-items: center; font-size: 1.35rem; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); }
-
+    .bnav-offers .ico { width: 52px; height: 52px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 1.45rem; border: 4px solid #fff; }
     .modal-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(5, 11, 20, 0.82); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 1rem; }
     .modal-backdrop.open { display: flex; }
     .modal { width: min(760px, 100%); max-height: 88vh; overflow-y: auto; background: #0e2138; border: 1px solid var(--glass-border); border-radius: 22px; color: #fff; }
     .modal-head { position: sticky; top: 0; background: #0e2138; display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.2rem; border-bottom: 1px solid var(--glass-border); }
-    .modal-head h3 { margin: 0; font-size: 1.15rem; }
     .modal-body { padding: 1.2rem; }
-    .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.9rem 0; }
-    .spec-box { background: rgba(255, 255, 255, 0.06); border-radius: 12px; padding: 0.65rem 0.8rem; font-size: 0.88rem; }
-    .spec-box strong { display: block; font-size: 0.72rem; color: var(--gold-light); text-transform: uppercase; }
     .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    .cmp-table th, .cmp-table td { padding: 0.65rem; border-bottom: 1px solid var(--glass-border); text-align: left; vertical-align: top; }
-    .cmp-table th { color: var(--gold-light); font-size: 0.76rem; text-transform: uppercase; }
-
-    @media (max-width: 860px) { .hero-stage { grid-template-columns: 1fr; } }
+    .cmp-table th, .cmp-table td { padding: 0.65rem; border-bottom: 1px solid var(--glass-border); text-align: left; }
+    .cmp-table th { color: var(--gold-light); }
+    @media (max-width: 900px) { .tower-hero { grid-template-columns: 1fr; } .topbar-links { display: none; } }
     @media (max-width: 720px) { .filter-shell { grid-template-columns: 1fr; } }
     @media (min-width: 769px) { .bottom-nav { max-width: 680px; left: 50%; transform: translateX(-50%); border-radius: 20px 20px 0 0; } }
   </style>
 </head>
 <body>
+  <!-- 4-Beat Opening Cinema -->
+  <div id="flight-intro" class="flight-intro" role="status" aria-live="polite">
+    <div class="cinema-frame">
+      <svg id="cinema-svg" class="cinema-svg" viewBox="0 0 640 400" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#192d45" />
+            <stop offset="68%" stop-color="#0d1c2f" />
+            <stop offset="100%" stop-color="#070e18" />
+          </linearGradient>
+        </defs>
+        <rect width="640" height="400" fill="url(#skyGrad)" />
+        <circle cx="515" cy="96" r="56" fill="rgba(245,215,142,0.16)" />
+
+        <!-- Beat 1: Airplane & Contrail -->
+        <path class="contrail" d="M20 170 Q240 135 470 92" stroke="rgba(245,215,142,0.55)" stroke-width="2" stroke-dasharray="6 4" />
+        <g class="plane-group">
+          <path d="M20 128 L66 118 L98 92 L108 94 L94 116 L124 113 L136 102 L142 104 L136 118 L144 123 L100 130 L74 146 L66 144 L78 131 L20 132 Z" fill="#f5d78e" />
+        </g>
+
+        <!-- Beat 2: Open Plot of Land & Survey Grid -->
+        <g class="plot-zone">
+          <polygon points="70,356 570,356 525,314 115,314" fill="rgba(223,181,92,0.14)" stroke="#dfb55c" stroke-width="2" />
+          <line x1="145" y1="335" x2="495" y2="335" stroke="rgba(245,215,142,0.35)" stroke-dasharray="5 5" />
+          <line x1="320" y1="314" x2="320" y2="356" stroke="rgba(245,215,142,0.35)" stroke-dasharray="5 5" />
+        </g>
+
+        <!-- Beat 3: Apartment Tower Rising From Scratch -->
+        <g class="tower-rise t-podium">
+          <rect x="224" y="274" width="192" height="54" rx="4" fill="rgba(223,181,92,0.28)" stroke="#f5d78e" stroke-width="1.8" />
+        </g>
+        <g class="tower-rise t-mid">
+          <rect x="236" y="182" width="168" height="92" fill="rgba(29,155,240,0.2)" stroke="#f5d78e" stroke-width="1.8" />
+        </g>
+        <g class="tower-rise t-top">
+          <rect x="236" y="96" width="168" height="86" rx="4" fill="rgba(245,215,142,0.22)" stroke="#f5d78e" stroke-width="1.8" />
+          <line x1="436" y1="48" x2="436" y2="328" stroke="rgba(245,215,142,0.55)" stroke-width="2" stroke-dasharray="5 4" />
+          <line x1="382" y1="68" x2="478" y2="68" stroke="#f5d78e" stroke-width="3" />
+        </g>
+
+        <!-- Beat 4: Lit Windows & Office Readiness -->
+        <g class="t-lights">
+          <rect x="254" y="114" width="28" height="18" rx="2" fill="#f5d78e" />
+          <rect x="306" y="114" width="28" height="18" rx="2" fill="#f5d78e" />
+          <rect x="358" y="114" width="28" height="18" rx="2" fill="#f5d78e" />
+          <rect x="254" y="202" width="28" height="18" rx="2" fill="#f5d78e" />
+          <rect x="306" y="202" width="28" height="18" rx="2" fill="#f5d78e" />
+          <rect x="358" y="202" width="28" height="18" rx="2" fill="#f5d78e" />
+          <rect x="292" y="294" width="56" height="34" rx="4" fill="#dfb55c" />
+        </g>
+      </svg>
+    </div>
+    <div class="cinema-caption">
+      <div id="cinema-step" class="cinema-step">1 / 4 • Arrival Over Addis Ababa</div>
+      <p id="cinema-sub" class="cinema-sub">Spotting the open plot, rising floor by floor, and opening your advisory office.</p>
+    </div>
+    <div class="cinema-actions">
+      <button type="button" id="skip-flight" class="cinema-skip">Enter Website →</button>
+    </div>
+  </div>
+
   <header class="topbar">
-    <div class="container topbar-inner">
+    <div class="topbar-inner">
       <a class="brand" href="#top" data-cfg="brandName">Amare Getachew</a>
+      <nav class="topbar-links" aria-label="Primary">
+        <a href="#tower">The Tower</a>
+        <a href="#listings">Homes &amp; Shops</a>
+        <a href="#compare-anchor">Compare</a>
+      </nav>
       <div class="topbar-actions">
-        <div class="lang-toggle" aria-label="Language switcher">
+        <button type="button" id="replay-flight" class="btn-replay">Replay Flight</button>
+        <div class="lang-toggle">
           <button type="button" id="lang-en" class="active">EN</button>
           <span>/</span>
           <button type="button" id="lang-am">አማ</button>
         </div>
-        <a id="top-wa-gold" class="gold-pill-btn" href="#" target="_blank" rel="noopener noreferrer">15% Start</a>
+        <a id="top-wa-gold" class="pill-cta" href="#" target="_blank" rel="noopener noreferrer">15% Start</a>
       </div>
     </div>
   </header>
 
   <main id="top" class="container">
-    <!-- Dynamic Hero: Advisor Identity + Auto-Cycling 2nd/3rd Showcase Frames -->
-    <section class="hero-stage" aria-label="Real Estate Investment Advisor">
-      <div class="hero-copy">
-        <div class="eyebrow" id="txt-eyebrow">REAL ESTATE INVESTMENT ADVISOR • ADDIS ABABA</div>
-        <h1 id="txt-hero-title">Amare Getachew</h1>
-        <p class="hero-am am-text" id="txt-hero-am">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • ከ15% ቅድመ ክፍያ</p>
-        <p class="hero-lead" id="txt-hero-lead">Start your investment today from <strong>15% down payment</strong> on off-plan apartments and commercial shops. Compare verified projects side by side.</p>
+    <section id="tower" class="tower-hero" aria-label="Interactive Off-Plan Tower Explorer">
+      <div class="tower-hud">
+        <div>
+          <div class="eyebrow" id="txt-eyebrow">OFF-PLAN TOWER • 15% DOWN PAYMENT</div>
+          <h1 id="txt-hero-title">Start Investment Today</h1>
+          <p class="am-text" style="margin:0 0 0.85rem;color:#e2e8f0;font-weight:600;">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • ከ15% ቅድመ ክፍያ</p>
+          <div class="advisor-strip">
+            <img class="advisor-avatar" src="amare-getachew.jpg" alt="Amare Getachew Real Estate Investment Advisor" onerror="this.style.opacity='0.25'">
+            <div>
+              <strong>Amare Getachew</strong>
+              <span>Your Real Estate Investment Advisor • Apartments &amp; Shops</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="floor-panel">
+          <div class="floor-head">
+            <span>Pick Your Floor / Stage</span>
+            <span id="stage-label">Stage 1 • Foundation</span>
+          </div>
+          <div class="floor-tabs">
+            <button type="button" class="floor-btn active" data-floor="0">Podium</button>
+            <button type="button" class="floor-btn" data-floor="1">Floor 6</button>
+            <button type="button" class="floor-btn" data-floor="2">Floor 14</button>
+            <button type="button" class="floor-btn" data-floor="3">Floor 19</button>
+          </div>
+          <div class="floor-meta">
+            <span id="floor-units">Commercial Shops • From 15% Down</span>
+            <span id="floor-area">~58 – 185 m²</span>
+          </div>
+        </div>
+
         <div class="cta-row">
-          <a id="hero-wa" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
-          <a id="hero-tg" class="btn-tg" href="#" target="_blank" rel="noopener noreferrer">✈ Telegram</a>
+          <a id="hero-wa" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp Advisor</a>
+          <a id="hero-tg" class="btn-tg" href="#" target="_blank" rel="noopener noreferrer">✈ Telegram Channel</a>
         </div>
       </div>
 
-      <div class="dynamic-frame" id="dynamic-frame">
-        <img id="slide-img" class="slide-img" src="amare-getachew.jpg" alt="Amare Getachew Real Estate Investment Advisor" onerror="this.style.opacity='0.18'">
-        <div class="slide-caption">
-          <span class="slide-badge" id="slide-badge">YOUR ADVISOR</span>
-          <h2 id="slide-title">Amare Getachew</h2>
-          <p id="slide-sub">Real Estate Investment Advisor • 15% Down Payment Plans</p>
-          <div class="slide-dots" id="slide-dots"></div>
+      <div class="tower-visual">
+        <svg class="skyline-svg" viewBox="0 0 420 460" fill="none" aria-label="Off-Plan Tower Elevation">
+          <line x1="25" y1="428" x2="395" y2="428" stroke="#dfb55c" stroke-width="2.5" />
+          <line x1="318" y1="46" x2="318" y2="428" stroke="rgba(245,215,142,0.5)" stroke-width="2" stroke-dasharray="6 5" />
+          <line x1="250" y1="78" x2="352" y2="78" stroke="#f5d78e" stroke-width="3" />
+          <rect class="floor-band" data-band="3" x="120" y="102" width="168" height="72" rx="4" fill="rgba(245,215,142,0.16)" stroke="rgba(245,215,142,0.55)" />
+          <rect class="floor-band" data-band="2" x="120" y="182" width="168" height="74" rx="4" fill="rgba(245,215,142,0.16)" stroke="rgba(245,215,142,0.55)" />
+          <rect class="floor-band" data-band="1" x="120" y="264" width="168" height="74" rx="4" fill="rgba(245,215,142,0.16)" stroke="rgba(245,215,142,0.55)" />
+          <rect class="floor-band lit" data-band="0" x="108" y="346" width="192" height="80" rx="6" fill="rgba(223,181,92,0.28)" stroke="#f5d78e" stroke-width="1.5" />
+        </svg>
+
+        <div class="interior-card">
+          <div class="interior-top">
+            <strong id="interior-title">Podium • Retail Shops</strong>
+            <div class="mood-toggle">
+              <button type="button" id="mood-sunset" class="active">Sunset</button>
+              <button type="button" id="mood-night">Night</button>
+            </div>
+          </div>
+          <p id="interior-desc">High-footfall commercial frontage &amp; residential lobby • 15% down installment plan.</p>
         </div>
       </div>
     </section>
 
-    <div class="quick-cats" id="quick-cats" aria-label="Investment Categories">
+    <div class="quick-cats" id="quick-cats">
       <button type="button" class="cat-pill active" data-cat="">All</button>
       <button type="button" class="cat-pill" data-cat="Apartments">Apartments</button>
       <button type="button" class="cat-pill" data-cat="Shops">Shops</button>
@@ -345,74 +483,34 @@
       </div>
       <div id="listings-grid" class="listings-grid"></div>
     </section>
-
-    <section class="glass-panel" aria-label="About Amare Getachew">
-      <h2>Invest on Your Future Today</h2>
-      <p style="margin:0;">Work directly with <strong>Amare Getachew</strong> (<strong>አማረ ጌታቸው</strong>) to compare off-plan <strong>apartments and commercial shops</strong> starting from <strong>15% down payment</strong> across Addis Ababa. Private pricing and payment schedules are shared on WhatsApp and Telegram via <strong data-cfg="phoneDisplay">+251 937 103600</strong>.</p>
-    </section>
   </main>
 
-  <div id="compare-tray" class="compare-tray" role="region" aria-label="Comparison Selection">
+  <div id="compare-tray" class="compare-tray">
     <span id="compare-count">0 selected to compare</span>
-    <div class="compare-tray-actions">
+    <div style="display:flex;gap:0.45rem;">
       <button type="button" id="open-compare-btn" class="btn-gold-sm">Compare Now</button>
       <button type="button" id="clear-compare-btn" class="btn-clear-sm">Clear</button>
     </div>
   </div>
 
-  <div class="float-stack" aria-label="Direct Messaging">
-    <a id="float-tg" class="float-btn float-tg" href="#" target="_blank" rel="noopener noreferrer" aria-label="Telegram Chat">✈</a>
-    <a id="float-wa" class="float-btn float-wa" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Chat">💬</a>
+  <div class="float-stack">
+    <a id="float-tg" class="float-btn float-tg" href="#" target="_blank" rel="noopener noreferrer" aria-label="Telegram">✈</a>
+    <a id="float-wa" class="float-btn float-wa" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">💬</a>
   </div>
 
   <nav class="bottom-nav" aria-label="Bottom Navigation">
     <button type="button" class="bnav-item active" data-bnav="home"><span class="ico">🏠</span><span>Home</span></button>
-    <button type="button" class="bnav-item" data-bnav="projects"><span class="ico">🏗️</span><span>Projects</span></button>
+    <button type="button" class="bnav-item" data-bnav="projects"><span class="ico">🏗️</span><span>Tower</span></button>
     <button type="button" class="bnav-item bnav-offers" data-bnav="offers"><span class="ico">⚡</span><span>15% Deals</span></button>
     <button type="button" class="bnav-item" data-bnav="compare"><span class="ico">⚖️</span><span>Compare</span></button>
-    <button type="button" class="bnav-item" data-bnav="more"><span class="ico">•••</span><span>More</span></button>
+    <button type="button" class="bnav-item" data-bnav="wa"><span class="ico">💬</span><span>Chat</span></button>
   </nav>
 
-  <div id="menu-overlay" class="menu-overlay" role="dialog" aria-modal="true" aria-label="Full Menu">
-    <div class="menu-head">
-      <h2>Menu</h2>
-      <button id="menu-close" class="menu-close" type="button" aria-label="Close Menu">&times;</button>
-    </div>
-    <div class="menu-section-label">Off-Plan Property Types</div>
-    <div class="tile-grid">
-      <button type="button" class="menu-tile" data-menu-cat="Apartments"><span class="tile-icon">🏢</span><span>Apartments</span></button>
-      <button type="button" class="menu-tile" data-menu-cat="Shops"><span class="tile-icon">🏪</span><span>Shops</span></button>
-      <button type="button" class="menu-tile" data-menu-cat="Special Offers"><span class="tile-icon">⚡</span><span>15% Offers</span></button>
-      <button type="button" class="menu-tile" data-menu-cat="Offices"><span class="tile-icon">💼</span><span>Offices</span></button>
-      <button type="button" class="menu-tile" data-menu-cat="Buildings"><span class="tile-icon">🏙️</span><span>Buildings</span></button>
-      <button type="button" class="menu-tile" id="menu-open-compare"><span class="tile-icon">⚖️</span><span>Compare</span></button>
-    </div>
-    <div class="menu-section-label">Direct &amp; Info</div>
-    <div class="tile-grid">
-      <a class="menu-tile" id="tile-wa" href="#" target="_blank" rel="noopener noreferrer"><span class="tile-icon">💬</span><span>WhatsApp</span></a>
-      <a class="menu-tile" id="tile-tg" href="#" target="_blank" rel="noopener noreferrer"><span class="tile-icon">✈</span><span>Telegram</span></a>
-      <a class="menu-tile" href="faq.html"><span class="tile-icon">📖</span><span class="am-text">ውል እና ማስረጃ</span></a>
-      <a class="menu-tile" href="blog-installment-apartments-addis-ababa.html"><span class="tile-icon">📰</span><span>Blog</span></a>
-      <a class="menu-tile" href="about.html"><span class="tile-icon">ℹ️</span><span>About</span></a>
-      <a class="menu-tile" href="contact.html"><span class="tile-icon">✉️</span><span>Contact</span></a>
-    </div>
-  </div>
-
-  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal" style="max-width:520px;">
-      <div class="modal-head">
-        <h3 id="modal-title">Project Details</h3>
-        <button id="modal-close" class="menu-close" type="button" style="background:rgba(255,255,255,0.1);color:#fff;">&times;</button>
-      </div>
-      <div class="modal-body" id="modal-body"></div>
-    </div>
-  </div>
-
-  <div id="compare-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+  <div id="compare-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="compare-title">Side-by-Side Comparison</h3>
-        <button id="compare-close" class="menu-close" type="button" style="background:rgba(255,255,255,0.1);color:#fff;">&times;</button>
+        <strong>Side-by-Side Comparison</strong>
+        <button id="compare-close" type="button" style="border:none;background:rgba(255,255,255,0.12);color:#fff;border-radius:8px;padding:0.25rem 0.65rem;cursor:pointer;">&times;</button>
       </div>
       <div class="modal-body" id="compare-body"></div>
     </div>
@@ -421,69 +519,94 @@
   <script>
     const SITE_CONFIG = {
       brandName: 'Amare Getachew',
-      phone: '+251937103600',
-      phoneDisplay: '+251 937 103600',
       whatsappNumber: '251937103600',
       telegramUrl: 'https://t.me/amaregetachew',
-      email: 'info@amaregetachew.com',
       ...(window.SITE_CONFIG_OVERRIDE || {})
     };
     const SUPABASE_URL = 'https://wytudirswupnjhkkzrls.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_7l-22dfmFNAfwg6OBOWYpA_ZfcEofQJ';
     const FALLBACK_LISTINGS = [
-      { id: 'sarbet-apt', project_name: 'Sarbet City Plus', developer_name: 'Verified Partner', category: 'Apartments', location: 'Sarbet', bedrooms: 1, bathrooms: 1, size_m2: 76, delivery_months: 36, down_payment_pct: 15, is_offer: true, price_display: 'Ask Price on WhatsApp', photos: [], active: true },
-      { id: 'kazanchis-shop', project_name: 'Kazanchis Commercial Shops', developer_name: 'Verified Partner', category: 'Shops', location: 'Kazanchis', bedrooms: null, bathrooms: null, size_m2: 58, delivery_months: 24, down_payment_pct: 15, is_offer: true, price_display: 'Ask Price on Telegram', photos: [], active: true }
+      { id: 'sarbet-apt', project_name: 'Sarbet City Plus', developer_name: 'Verified Partner', category: 'Apartments', location: 'Sarbet', bedrooms: 1, size_m2: 76, delivery_months: 36, down_payment_pct: 15, is_offer: true, price_display: 'Ask Price on WhatsApp', photos: [] },
+      { id: 'kazanchis-shop', project_name: 'Kazanchis Commercial Shops', developer_name: 'Verified Partner', category: 'Shops', location: 'Kazanchis', bedrooms: null, size_m2: 58, delivery_months: 24, down_payment_pct: 15, is_offer: true, price_display: 'Ask Price on Telegram', photos: [] }
+    ];
+    const FLOORS = [
+      { stage: 'Stage 1 • Foundation & Retail', units: 'Commercial Shops • From 15% Down', area: '~58 – 185 m²', title: 'Podium • Retail Shops', desc: 'Street-level commercial frontage & residential lobby • 15% down installment plan.' },
+      { stage: 'Stage 2 • Structural Core', units: '1 & 2 BR Apartments • From 15% Down', area: '~72 – 128 m²', title: 'Floor 6 • City Residences', desc: 'Balanced rental yield units with flexible milestone payments.' },
+      { stage: 'Stage 3 • Glass Facade', units: '2 & 3 BR Apartments • From 15% Down', area: '~118 – 176 m²', title: 'Floor 14 • Panorama Homes', desc: 'Open-plan living areas overlooking Addis Ababa corridors.' },
+      { stage: 'Stage 4 • Handover Ready', units: 'Sky Suites & Penthouses • 15% Down', area: '~165 – 240 m²', title: 'Floor 19 • Home A', desc: 'Sunset & night skyline views with private advisor walkthrough.' }
     ];
 
-    let allListings = FALLBACK_LISTINGS, activeCat = '', slideIdx = 0;
+    let allListings = FALLBACK_LISTINGS, activeCat = '', currentFloor = 0, mood = 'sunset', flightTimers = [];
     const compareIds = new Set();
 
-    const escapeHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     const norm = (v) => String(v ?? '').trim().toLowerCase();
     const buildWa = (msg) => `https://wa.me/${String(SITE_CONFIG.whatsappNumber).replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`;
-    const buildTg = (msg) => `${SITE_CONFIG.telegramUrl || 'https://t.me/'}${(SITE_CONFIG.telegramUrl || '').includes('?') ? '&' : '?'}text=${encodeURIComponent(msg)}`;
+    const buildTg = (msg) => `${SITE_CONFIG.telegramUrl}${(SITE_CONFIG.telegramUrl || '').includes('?') ? '&' : '?'}text=${encodeURIComponent(msg)}`;
 
-    function getSlides() {
-      const base = [
-        { badge: 'YOUR ADVISOR', title: 'Amare Getachew', sub: 'Real Estate Investment Advisor • 15% Down Payment Plans', img: 'amare-getachew.jpg' }
-      ];
-      const dyn = allListings.slice(0, 2).map((item) => ({
-        badge: `${item.down_payment_pct ?? 15}% DOWN • ${item.category || 'Apartments'}`,
-        title: item.project_name,
-        sub: `${item.location || 'Addis Ababa'} • ${item.size_m2 ? `~${item.size_m2} m²` : 'Installment Plan'}`,
-        img: (Array.isArray(item.photos) && item.photos[0]) || 'amare-getachew.jpg'
-      }));
-      return [...base, ...dyn];
-    }
+    function runFlightIntro(force = false) {
+      const overlay = document.getElementById('flight-intro');
+      const svg = document.getElementById('cinema-svg');
+      const step = document.getElementById('cinema-step');
+      const sub = document.getElementById('cinema-sub');
+      flightTimers.forEach(clearTimeout);
+      flightTimers = [];
 
-    function renderSlide() {
-      const slides = getSlides();
-      const s = slides[slideIdx % slides.length];
-      const img = document.getElementById('slide-img');
-      img.style.opacity = '0.35';
-      img.src = s.img;
-      img.onload = () => { img.style.opacity = '0.88'; };
-      document.getElementById('slide-badge').textContent = s.badge;
-      document.getElementById('slide-title').textContent = s.title;
-      document.getElementById('slide-sub').textContent = s.sub;
-      const dots = document.getElementById('slide-dots');
-      dots.innerHTML = slides.map((_, i) => `<button type="button" class="slide-dot ${i === (slideIdx % slides.length) ? 'active' : ''}" data-dot="${i}" aria-label="Slide ${i + 1}"></button>`).join('');
-      dots.querySelectorAll('[data-dot]').forEach((d) => d.addEventListener('click', () => { slideIdx = Number(d.getAttribute('data-dot')); renderSlide(); }));
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!force && (reduced || sessionStorage.getItem('ag_flight_seen') === '1')) {
+        overlay.classList.add('done');
+        return;
+      }
+
+      // Restart CSS animations cleanly on replay
+      overlay.classList.remove('done');
+      const clone = svg.cloneNode(true);
+      svg.parentNode.replaceChild(clone, svg);
+
+      step.textContent = '1 / 4 • Airplane Approaching';
+      sub.textContent = 'Flying over the corridor toward your next investment.';
+      flightTimers.push(setTimeout(() => {
+        step.textContent = '2 / 4 • Open Plot Identified';
+        sub.textContent = 'Surveyed land ready for off-plan apartments & commercial shops.';
+      }, 1250));
+      flightTimers.push(setTimeout(() => {
+        step.textContent = '3 / 4 • Building From Scratch';
+        sub.textContent = 'Podium shops, structural floors, and facade rising in sequence.';
+      }, 2250));
+      flightTimers.push(setTimeout(() => {
+        step.textContent = '4 / 4 • Opening Advisory Office';
+        sub.textContent = 'Compare 15% down payment plans with Amare Getachew.';
+      }, 3250));
+      flightTimers.push(setTimeout(() => {
+        sessionStorage.setItem('ag_flight_seen', '1');
+        overlay.classList.add('done');
+      }, 4150));
     }
 
     function applyConfig() {
-      document.querySelectorAll('[data-cfg]').forEach((el) => { const k = el.getAttribute('data-cfg'); if (SITE_CONFIG[k]) el.textContent = SITE_CONFIG[k]; });
       const msg = `Hello ${SITE_CONFIG.brandName}, I want to start investing today from 15% down payment on apartments and shops.`;
-      ['top-wa-gold','hero-wa','float-wa','tile-wa'].forEach((id) => { const el = document.getElementById(id); if (el) el.href = buildWa(msg); });
-      ['hero-tg','float-tg','tile-tg'].forEach((id) => { const el = document.getElementById(id); if (el) el.href = buildTg(msg); });
+      ['top-wa-gold','hero-wa','float-wa'].forEach((id) => { const el = document.getElementById(id); if (el) el.href = buildWa(msg); });
+      ['hero-tg','float-tg'].forEach((id) => { const el = document.getElementById(id); if (el) el.href = buildTg(msg); });
+    }
+
+    function setFloor(idx) {
+      currentFloor = Math.max(0, Math.min(3, Number(idx)));
+      const f = FLOORS[currentFloor];
+      document.getElementById('stage-label').textContent = f.stage;
+      document.getElementById('floor-units').textContent = f.units;
+      document.getElementById('floor-area').textContent = f.area;
+      document.getElementById('interior-title').textContent = f.title;
+      document.getElementById('interior-desc').textContent = `${f.desc} (${mood === 'night' ? 'Night city lights' : 'Sunset golden hour'})`;
+      document.querySelectorAll('.floor-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.floor) === currentFloor));
+      document.querySelectorAll('.floor-band').forEach((band) => band.classList.toggle('lit', Number(band.dataset.band) === currentFloor));
     }
 
     function setLang(lang) {
       const am = lang === 'am';
       document.getElementById('lang-en').classList.toggle('active', !am);
       document.getElementById('lang-am').classList.toggle('active', am);
-      document.getElementById('txt-eyebrow').textContent = am ? 'የሪል ስቴት ኢንቨስትመንት አማካሪ • አዲስ አበባ' : 'REAL ESTATE INVESTMENT ADVISOR • ADDIS ABABA';
-      document.getElementById('txt-hero-title').textContent = am ? 'አማረ ጌታቸው' : 'Amare Getachew';
+      document.getElementById('txt-eyebrow').textContent = am ? 'ኦፍ-ፕላን ታወር • ከ15% ቅድመ ክፍያ' : 'OFF-PLAN TOWER • 15% DOWN PAYMENT';
+      document.getElementById('txt-hero-title').textContent = am ? 'ኢንቨስትመንት ዛሬ ይጀምሩ' : 'Start Investment Today';
       document.getElementById('txt-stock-heading').textContent = am ? 'አፓርትመንቶች እና ሱቆች ንጽጽር (15%)' : 'Compare Apartments & Shops (15% Down)';
     }
 
@@ -507,36 +630,26 @@
       const locSel = document.getElementById('loc-filter'), bedSel = document.getElementById('bed-filter');
       const locs = [...new Set(items.map((i) => String(i.location || '').trim()).filter(Boolean))].sort();
       const beds = [...new Set(items.map((i) => i.bedrooms).filter((v) => v != null))].sort((a, b) => a - b);
-      locSel.innerHTML = '<option value="">All Locations</option>' + locs.map((l) => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
-      bedSel.innerHTML = '<option value="">All Bedrooms</option>' + beds.map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)} BR</option>`).join('');
+      locSel.innerHTML = '<option value="">All Locations</option>' + locs.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
+      bedSel.innerHTML = '<option value="">All Bedrooms</option>' + beds.map((b) => `<option value="${esc(b)}">${esc(b)} BR</option>`).join('');
     }
     function updateCompareTray() {
-      const count = compareIds.size;
-      document.getElementById('compare-tray').classList.toggle('visible', count > 0);
-      document.getElementById('compare-count').textContent = `${count} selected to compare (max 3)`;
+      document.getElementById('compare-tray').classList.toggle('visible', compareIds.size > 0);
+      document.getElementById('compare-count').textContent = `${compareIds.size} selected to compare (max 3)`;
     }
     function toggleCompare(id) {
-      const key = String(id);
-      if (compareIds.has(key)) compareIds.delete(key);
-      else { if (compareIds.size >= 3) return alert('You can compare up to 3 projects at a time.'); compareIds.add(key); }
+      const k = String(id);
+      if (compareIds.has(k)) compareIds.delete(k);
+      else { if (compareIds.size >= 3) return alert('Max 3 projects.'); compareIds.add(k); }
       updateCompareTray(); render();
     }
     function openCompareModal() {
       const items = allListings.filter((x) => compareIds.has(String(x.id)));
       if (!items.length) items.push(...allListings.slice(0, 2));
-      const cols = items.map((item) => `<th>${escapeHtml(item.project_name)}</th>`).join('');
+      const cols = items.map((i) => `<th>${esc(i.project_name)}</th>`).join('');
       const row = (label, fn) => `<tr><th>${label}</th>${items.map((i) => `<td>${fn(i)}</td>`).join('')}</tr>`;
-      document.getElementById('compare-body').innerHTML = `<div style="overflow-x:auto;"><table class="cmp-table"><thead><tr><th>Metric</th>${cols}</tr></thead><tbody>${row('Location', (i) => escapeHtml(i.location || 'Addis Ababa'))}${row('Type', (i) => escapeHtml(getCategory(i)))}${row('Down Payment', (i) => `${escapeHtml(i.down_payment_pct ?? 15)}%`)}${row('Size', (i) => i.size_m2 != null ? `~${escapeHtml(i.size_m2)} m²` : 'On request')}${row('Handover', (i) => i.delivery_months != null ? `${escapeHtml(i.delivery_months)} mo` : 'On request')}${row('Pricing', (i) => escapeHtml(i.price_display || 'Ask Price on WhatsApp'))}${row('Links', (i) => { const m = `Hello Amare, I compared ${i.project_name} (${i.down_payment_pct ?? 15}% down).`; return `<a class="btn-wa-sm" style="display:inline-block;margin-right:4px;" href="${buildWa(m)}" target="_blank" rel="noopener noreferrer">WA</a><a class="btn-tg-sm" style="display:inline-block;" href="${buildTg(m)}" target="_blank" rel="noopener noreferrer">TG</a>`; })}</tbody></table></div>`;
+      document.getElementById('compare-body').innerHTML = `<div style="overflow-x:auto;"><table class="cmp-table"><thead><tr><th>Metric</th>${cols}</tr></thead><tbody>${row('Location', (i) => esc(i.location || 'Addis Ababa'))}${row('Type', (i) => esc(getCategory(i)))}${row('Down Payment', (i) => `${esc(i.down_payment_pct ?? 15)}%`)}${row('Size', (i) => i.size_m2 != null ? `~${esc(i.size_m2)} m²` : 'On request')}${row('Links', (i) => { const m = `Hello Amare, I compared ${i.project_name} (${i.down_payment_pct ?? 15}% down).`; return `<a class="btn-wa-sm" style="display:inline-block;margin-right:4px;" href="${buildWa(m)}" target="_blank" rel="noopener noreferrer">WA</a><a class="btn-tg-sm" style="display:inline-block;" href="${buildTg(m)}" target="_blank" rel="noopener noreferrer">TG</a>`; })}</tbody></table></div>`;
       document.getElementById('compare-modal').classList.add('open');
-    }
-    function openDetail(id) {
-      const item = allListings.find((x) => String(x.id) === String(id));
-      if (!item) return;
-      const cat = getCategory(item), dp = item.down_payment_pct ?? 15, photo = getFirstPhoto(item);
-      const msg = `Hello Amare, I want the ${dp}% down payment plan for ${item.project_name} (${cat}) in ${item.location || 'Addis Ababa'}.`;
-      document.getElementById('modal-title').textContent = item.project_name;
-      document.getElementById('modal-body').innerHTML = `${photo ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(item.project_name)}" style="width:100%;height:190px;object-fit:cover;border-radius:14px;margin-bottom:0.85rem;">` : ''}<div class="spec-grid"><div class="spec-box"><strong>Category</strong>${escapeHtml(cat)}</div><div class="spec-box"><strong>Down Payment</strong>${escapeHtml(dp)}%</div><div class="spec-box"><strong>Location</strong>${escapeHtml(item.location || 'Addis Ababa')}</div><div class="spec-box"><strong>Size</strong>${item.size_m2 != null ? `~${escapeHtml(item.size_m2)} m²` : 'On request'}</div></div><p style="color:#f5d78e;font-weight:700;">${escapeHtml(item.price_display || 'Ask Price on WhatsApp')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;"><a class="btn-wa-sm" href="${buildWa(msg)}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="btn-tg-sm" href="${buildTg(msg)}" target="_blank" rel="noopener noreferrer">Telegram</a></div>`;
-      document.getElementById('detail-modal').classList.add('open');
     }
     function render() {
       const q = norm(document.getElementById('search-input').value), loc = norm(document.getElementById('loc-filter').value), bed = document.getElementById('bed-filter').value;
@@ -548,18 +661,12 @@
           && (!activeCat || (activeCat === 'Special Offers' ? Boolean(item.is_offer) : norm(cat) === norm(activeCat)));
       });
       document.getElementById('listings-status').textContent = `${filtered.length} project${filtered.length === 1 ? '' : 's'}`;
-      const grid = document.getElementById('listings-grid');
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="glass-panel" style="grid-column:1/-1;margin-top:0;text-align:center;">No projects match this filter yet. Message on WhatsApp or Telegram for 15% down payment options.</div>`;
-        return;
-      }
-      grid.innerHTML = filtered.map((item) => {
-        const cat = getCategory(item), photo = getFirstPhoto(item), dp = item.down_payment_pct ?? 15, selected = compareIds.has(String(item.id));
+      document.getElementById('listings-grid').innerHTML = filtered.map((item) => {
+        const cat = getCategory(item), photo = getFirstPhoto(item), dp = item.down_payment_pct ?? 15, sel = compareIds.has(String(item.id));
         const msg = `Hello Amare, I want the ${dp}% down payment plan for ${item.project_name} (${cat}) in ${item.location || 'Addis Ababa'}.`;
-        return `<article class="prop-card"><div class="prop-media">${photo ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(item.project_name)}" loading="lazy">` : ''}<span class="chip-loc">${escapeHtml(item.location || 'Addis Ababa')}</span><span class="chip-type">${escapeHtml(dp)}% Down • ${escapeHtml(cat)}</span></div><div class="prop-body"><div class="prop-top"><h3>${escapeHtml(item.project_name)}</h3><button type="button" class="cmp-check ${selected ? 'selected' : ''}" data-cmp="${escapeHtml(item.id)}">${selected ? '✓ Compare' : '+ Compare'}</button></div><p class="prop-meta">${[item.bedrooms != null ? `${item.bedrooms} BR` : '', item.size_m2 != null ? `~${item.size_m2} m²` : '', item.delivery_months != null ? `${item.delivery_months} mo` : ''].filter(Boolean).join(' • ')}</p><p class="prop-price">${escapeHtml(item.price_display || 'Ask Price on WhatsApp')}</p><div class="prop-actions"><a class="btn-wa-sm" href="${buildWa(msg)}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="btn-tg-sm" href="${buildTg(msg)}" target="_blank" rel="noopener noreferrer">TG</a><button type="button" class="btn-det" data-id="${escapeHtml(item.id)}">Info</button></div></div></article>`;
+        return `<article class="prop-card"><div class="prop-media">${photo ? `<img src="${esc(photo)}" alt="${esc(item.project_name)}" loading="lazy">` : ''}<span class="chip-loc">${esc(item.location || 'Addis Ababa')}</span><span class="chip-type">${esc(dp)}% Down • ${esc(cat)}</span></div><div class="prop-body"><div class="prop-top"><h3>${esc(item.project_name)}</h3><button type="button" class="cmp-check ${sel ? 'selected' : ''}" data-cmp="${esc(item.id)}">${sel ? '✓ Compare' : '+ Compare'}</button></div><p class="prop-meta">${[item.bedrooms != null ? `${item.bedrooms} BR` : '', item.size_m2 != null ? `~${item.size_m2} m²` : '', item.delivery_months != null ? `${item.delivery_months} mo` : ''].filter(Boolean).join(' • ')}</p><p class="prop-price">${esc(item.price_display || 'Ask Price on WhatsApp')}</p><div class="prop-actions"><a class="btn-wa-sm" href="${buildWa(msg)}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="btn-tg-sm" href="${buildTg(msg)}" target="_blank" rel="noopener noreferrer">TG</a><button type="button" class="btn-det" data-cmp="${esc(item.id)}">Select</button></div></div></article>`;
       }).join('');
-      grid.querySelectorAll('[data-id]').forEach((b) => b.addEventListener('click', () => openDetail(b.getAttribute('data-id'))));
-      grid.querySelectorAll('[data-cmp]').forEach((b) => b.addEventListener('click', () => toggleCompare(b.getAttribute('data-cmp'))));
+      document.querySelectorAll('[data-cmp]').forEach((b) => b.addEventListener('click', () => toggleCompare(b.dataset.cmp)));
     }
     async function fetchSupabase(withBearer) {
       const headers = { apikey: SUPABASE_ANON_KEY };
@@ -570,46 +677,42 @@
       try {
         let res = await fetchSupabase(true);
         if (res.status === 401) res = await fetchSupabase(false);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) throw new Error();
         const rows = await res.json();
         allListings = Array.isArray(rows) && rows.length ? rows : FALLBACK_LISTINGS;
       } catch (_) { allListings = FALLBACK_LISTINGS; }
-      populateFilters(allListings); render(); renderSlide();
+      populateFilters(allListings); render();
     }
-    function setCategory(cat) {
-      activeCat = cat;
-      document.querySelectorAll('.cat-pill').forEach((p) => p.classList.toggle('active', p.getAttribute('data-cat') === cat));
-      render(); document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
-    }
+
+    document.getElementById('skip-flight').addEventListener('click', () => {
+      flightTimers.forEach(clearTimeout);
+      sessionStorage.setItem('ag_flight_seen', '1');
+      document.getElementById('flight-intro').classList.add('done');
+    });
+    document.getElementById('replay-flight').addEventListener('click', () => runFlightIntro(true));
+
+    document.querySelectorAll('.floor-btn').forEach((b) => b.addEventListener('click', () => setFloor(b.dataset.floor)));
+    document.querySelectorAll('.floor-band').forEach((band) => band.addEventListener('click', () => setFloor(band.dataset.band)));
+    document.getElementById('mood-sunset').addEventListener('click', () => { mood = 'sunset'; document.getElementById('mood-sunset').classList.add('active'); document.getElementById('mood-night').classList.remove('active'); setFloor(currentFloor); });
+    document.getElementById('mood-night').addEventListener('click', () => { mood = 'night'; document.getElementById('mood-night').classList.add('active'); document.getElementById('mood-sunset').classList.remove('active'); setFloor(currentFloor); });
 
     document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
     document.getElementById('lang-am').addEventListener('click', () => setLang('am'));
-    document.querySelectorAll('.cat-pill').forEach((p) => p.addEventListener('click', () => setCategory(p.getAttribute('data-cat'))));
+    document.querySelectorAll('.cat-pill').forEach((p) => p.addEventListener('click', () => { activeCat = p.dataset.cat; document.querySelectorAll('.cat-pill').forEach((x) => x.classList.toggle('active', x === p)); render(); }));
     ['search-input','loc-filter','bed-filter'].forEach((id) => document.getElementById(id).addEventListener(id === 'search-input' ? 'input' : 'change', render));
     document.getElementById('open-compare-btn').addEventListener('click', openCompareModal);
-    document.getElementById('menu-open-compare').addEventListener('click', () => { document.getElementById('menu-overlay').classList.remove('open'); openCompareModal(); });
     document.getElementById('clear-compare-btn').addEventListener('click', () => { compareIds.clear(); updateCompareTray(); render(); });
-    const menuOverlay = document.getElementById('menu-overlay');
+    document.getElementById('compare-close').addEventListener('click', () => document.getElementById('compare-modal').classList.remove('open'));
     document.querySelectorAll('[data-bnav]').forEach((btn) => btn.addEventListener('click', () => {
-      const key = btn.getAttribute('data-bnav');
-      if (key === 'more') return menuOverlay.classList.add('open');
-      if (key === 'compare') return openCompareModal();
-      document.querySelectorAll('[data-bnav]').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      if (key === 'home') { activeCat = ''; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-      if (key === 'projects') setCategory('');
-      if (key === 'offers') setCategory('Special Offers');
+      const k = btn.dataset.bnav;
+      if (k === 'compare') return openCompareModal();
+      if (k === 'wa') return window.open(buildWa('Hello Amare, I want 15% down payment apartment/shop details.'), '_blank', 'noopener');
+      if (k === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (k === 'projects') document.getElementById('tower').scrollIntoView({ behavior: 'smooth' });
+      if (k === 'offers') { activeCat = 'Special Offers'; render(); document.getElementById('listings').scrollIntoView({ behavior: 'smooth' }); }
     }));
-    document.getElementById('menu-close').addEventListener('click', () => menuOverlay.classList.remove('open'));
-    document.querySelectorAll('[data-menu-cat]').forEach((tile) => tile.addEventListener('click', () => { menuOverlay.classList.remove('open'); setCategory(tile.getAttribute('data-menu-cat')); }));
-    const detailModal = document.getElementById('detail-modal'), compareModal = document.getElementById('compare-modal');
-    document.getElementById('modal-close').addEventListener('click', () => detailModal.classList.remove('open'));
-    detailModal.addEventListener('click', (e) => { if (e.target === detailModal) detailModal.classList.remove('open'); });
-    document.getElementById('compare-close').addEventListener('click', () => compareModal.classList.remove('open'));
-    compareModal.addEventListener('click', (e) => { if (e.target === compareModal) compareModal.classList.remove('open'); });
 
-    applyConfig(); renderSlide(); loadListings();
-    setInterval(() => { slideIdx += 1; renderSlide(); }, 4500);
+    applyConfig(); setFloor(0); runFlightIntro(false); loadListings();
   </script>
 </body>
 </html>
