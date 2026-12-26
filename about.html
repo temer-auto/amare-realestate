@@ -1,33 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Amare Getachew</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="canonical" href="https://www.amaregetachew.com/about.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <title>About Amare Getachew | Addis Ababa Real Estate Investment Advisor</title>
+  <meta name="description" content="Learn about Amare Getachew (አማረ ጌታቸው), real estate investment advisor in Addis Ababa specializing in off-plan apartments, commercial shops, 15% down plans, and PP inquiries.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Amare Getachew Real Estate">
+  <meta property="og:url" content="https://www.amaregetachew.com/about.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261226">
+  <style>
+    /* Safe fallback styles if style.css has not loaded yet */
+    :root {
+      --navy: #0a1626;
+      --gold: #dfb55c;
+      --gold-light: #f4d58d;
+      --wa: #25d366;
+      --tg: #1d9bf0;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(244, 213, 141, 0.34);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans Ethiopic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #070f1a;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { width: min(960px, 92%); margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(10, 22, 38, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 0;
+      flex-wrap: wrap;
+    }
+    .nav-links { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+    nav a { color: var(--text); text-decoration: none; font-weight: 600; }
+    nav a[aria-current="page"] { color: var(--gold-light); }
+    main { padding: 2.5rem 0 3rem; }
+    h1 { margin: 0 0 0.4rem; font-size: clamp(2rem, 4vw, 2.8rem); }
+    .am-role { margin: 0 0 1.25rem; color: var(--gold-light); font-weight: 700; }
+    .card {
+      background: rgba(13, 27, 46, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+    li { margin-bottom: 0.55rem; }
+    .cta-row { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 1.25rem; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 0.68rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .btn-wa { background: var(--wa); color: #052211; }
+    .btn-tg { background: var(--tg); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer p { margin: 0.25rem 0; }
+  </style>
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="/">Home</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </header>
-    <main>
-        <h1>About Amare</h1>
-        <p>I am a licensed real estate professional based in Addis Ababa, Ethiopia, with a passion for helping clients build long‑term wealth through property. With a deep understanding of the local market and a network of trusted developers, I specialise in luxury residential and commercial investments.</p>
-        <p>My commitment is to provide honest, personalised guidance at every step of the process – from initial consultation to final key handover.</p>
-        <h3>My Approach</h3>
-        <ul>
-            <li><strong>Transparency</strong> – Full disclosure on pricing, payment plans, and market conditions.</li>
-            <li><strong>Data‑Driven</strong> – I use market analysis to identify properties with the best return on investment.</li>
-            <li><strong>Client‑First</strong> – Your goals drive every recommendation I make.</li>
-        </ul>
-    </main>
+  <header>
+    <div class="container">
+      <nav aria-label="Primary navigation">
+        <a href="index.html">Amare Getachew</a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html" aria-current="page">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>About Amare Getachew</h1>
+    <p class="am-role am-text">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • Addis Ababa, Ethiopia</p>
+
+    <section class="card">
+      <p>
+        I am a real estate sales consultant and investment advisor based in Addis Ababa, Ethiopia,
+        focused on helping local and diaspora buyers evaluate off-plan apartments and commercial shops.
+        Working with developer allocations—including flexible installment structures from 15% down
+        payment and full-payment discount options—I guide clients from initial comparison through
+        reservation and handover.
+      </p>
+      <p>
+        My goal is straightforward, practical guidance at every stage, with clear documentation
+        checks, payment-plan comparisons, and direct coordination on availability.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>My Approach</h2>
+      <ul>
+        <li><strong>Transparency:</strong> Clear communication on pricing status (PP), installment milestones, and project terms.</li>
+        <li><strong>Data-Driven:</strong> Side-by-side comparisons across corridors, unit sizes, and payment options before you commit.</li>
+        <li><strong>Client-First:</strong> Recommendations tailored to your timeline, budget, and holding strategy.</li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" href="index.html#listings">Browse Active Projects</a>
+        <a class="btn btn-wa" href="https://wa.me/251937103600?text=Hello%20Amare%20Getachew%2C%20for%20reservation%20and%20price%20contact%20us." target="_blank" rel="noopener noreferrer">WhatsApp (PP)</a>
+        <a class="btn btn-tg" href="https://t.me/amaregetachew" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </section>
+  </main>
+
   <footer>
-    <p>&copy; 2026 Amare Getachew Haile. All rights reserved.</p>
-    <p>TIN: 0051845324 | Addis Ababa, Kirkos Sub-city, Woreda 08, Kebele 17/18, House No 005, Ethiopia</p>
-</footer>
+    <div class="container">
+      <p>&copy; 2026 Amare Getachew Haile. All rights reserved.</p>
+      <p>Email: <a href="mailto:info@amaregetachew.com" style="color:var(--gold-light);">info@amaregetachew.com</a> | Phone/WhatsApp: +251 937 103 600</p>
+      <p>TIN: 0051845324 | Addis Ababa, Kirkos Sub-city, Woreda 08, Kebele 17/18, House No 005, Ethiopia</p>
+    </div>
+  </footer>
 </body>
 </html>
