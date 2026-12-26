@@ -3,119 +3,712 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <link rel="canonical" href="https://www.amaregetachew.com/contact.html">
-  <title>Contact | Amare Getachew</title>
+  <link rel="canonical" href="https://www.amaregetachew.com/" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <title>Amare Getachew – Real Estate Investment Advisor</title>
+  <meta name="description" content="Apartments and commercial shops in Addis Ababa with Amare Getachew (አማረ ጌታቸው). Ask discount price on WhatsApp.">
+  <meta name="author" content="Amare Getachew">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230b1829'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle' fill='%23e5be67' font-family='Georgia,serif'%3EAG%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <style>
-    :root { --navy:#0a1626; --gold:#dfb55c; --gold-light:#f4d58d; --text:#f8fafc; --muted:#cbd5e1; --border:rgba(244,213,141,0.32); }
-    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:"Inter","Noto Sans Ethiopic",sans-serif; min-height:100vh; display:flex; flex-direction:column; background:#070f1a; color:var(--text); }
-    .container { width:min(920px,92%); margin:0 auto; }
-    header { border-bottom:1px solid var(--border); background:rgba(10,22,38,0.95); }
-    nav { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0.95rem 0; flex-wrap:wrap; }
-    .nav-links { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; }
-    nav a { color:var(--text); text-decoration:none; font-weight:600; }
-    nav a[aria-current="page"] { color:var(--gold-light); }
-    .lang-btn { border:1px solid var(--border); background:transparent; color:var(--gold-light); border-radius:999px; padding:0.25rem 0.65rem; font-weight:700; cursor:pointer; }
-    main { flex:1; display:flex; align-items:center; padding:2.2rem 0; }
-    .card { width:100%; max-width:640px; margin:0 auto; background:rgba(13,27,46,0.95); border:1px solid var(--border); border-bottom:4px solid var(--gold); border-radius:16px; padding:2rem; }
-    h1 { font-size:1.75rem; color:var(--gold-light); margin-bottom:0.35rem; }
-    .sub { color:var(--muted); margin-bottom:1.25rem; }
-    .touch-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.6rem; margin-bottom:1.35rem; }
-    .touch-pill { display:flex; align-items:center; gap:0.5rem; text-decoration:none; padding:0.7rem 0.85rem; border-radius:10px; border:1px solid var(--border); background:rgba(7,15,26,0.82); color:#fff; font-weight:700; font-size:0.9rem; }
-    .touch-pill img { width:20px; height:20px; object-fit:contain; background:#fff; border-radius:4px; padding:1px; }
-    .follow-title { font-size:0.95rem; font-weight:700; color:var(--gold-light); margin-bottom:0.55rem; }
-    .social-row { display:flex; gap:0.55rem; flex-wrap:wrap; margin-bottom:1.35rem; }
-    .social-link { width:44px; height:44px; border-radius:10px; border:1px solid var(--border); background:rgba(7,15,26,0.85); display:grid; place-items:center; text-decoration:none; }
-    .social-link img { width:22px; height:22px; object-fit:contain; }
-    .back-btn { display:inline-block; text-decoration:none; padding:0.7rem 1.15rem; border-radius:10px; background:linear-gradient(135deg,var(--gold-light),var(--gold)); color:var(--navy); font-weight:800; font-size:0.9rem; }
-    footer { border-top:1px solid var(--border); background:rgba(10,22,38,0.95); color:var(--muted); padding:1.2rem 0; text-align:center; font-size:0.86rem; }
-    @media (max-width:600px) { .touch-grid { grid-template-columns:1fr; } }
+    :root {
+      --navy: #0a1626;
+      --gold: #dfb55c;
+      --gold-light: #f4d58d;
+      --wa: #25d366;
+      --call: #eab308;
+      --tg: #1d9bf0;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(244, 213, 141, 0.32);
+    }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans Ethiopic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #070f1a;
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 4.5rem;
+    }
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    /* Top-right glowing WhatsApp */
+    .wa-glow-top-right {
+      position: fixed;
+      top: max(0.85rem, env(safe-area-inset-top));
+      right: max(0.95rem, env(safe-area-inset-right));
+      z-index: 95;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      padding: 0.42rem 0.85rem 0.42rem 0.48rem;
+      border-radius: 999px;
+      background: rgba(8, 22, 36, 0.95);
+      border: 1.5px solid var(--wa);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      box-shadow: 0 0 18px rgba(37, 211, 102, 0.65);
+      animation: waPulse 2.4s ease-in-out infinite;
+    }
+    .wa-glow-top-right img { width: 26px; height: 26px; border-radius: 999px; background: #fff; padding: 2px; object-fit: contain; }
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 0 16px rgba(37, 211, 102, 0.5); }
+      50% { box-shadow: 0 0 28px rgba(37, 211, 102, 0.92); }
+    }
+
+    /* Hero */
+    .sky-hero {
+      position: relative;
+      min-height: 495px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background: #0b192c;
+    }
+    .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0.38; }
+    .hero-scrim {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(7, 15, 26, 0.88) 0%, rgba(10, 22, 38, 0.68) 55%, rgba(7, 15, 26, 0.96) 100%);
+    }
+    .topbar { position: relative; z-index: 5; padding: 0.9rem 0; padding-right: clamp(9rem, 20vw, 15rem); }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: #fff; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid var(--gold-light);
+      display: grid; place-items: center; font-family: "Playfair Display", Georgia, serif; font-weight: 800;
+      color: var(--gold-light); background: rgba(7, 15, 26, 0.75);
+    }
+    .brand-title { font-weight: 800; font-size: 0.92rem; }
+    .brand-sub { font-size: 0.72rem; color: var(--gold-light); }
+    .nav-right { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 0.85rem; font-size: 0.88rem; font-weight: 600; }
+    .nav-links a { color: #f1f5f9; text-decoration: none; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .lang-toggle {
+      display: inline-flex; align-items: center; gap: 0.2rem;
+      background: rgba(7, 15, 26, 0.75); border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px; padding: 0.2rem 0.55rem;
+    }
+    .lang-toggle button { border: none; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; font-size: 0.78rem; }
+    .lang-toggle button.active { color: var(--gold-light); }
+    .btn-explore {
+      text-decoration: none; padding: 0.52rem 1rem; border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); font-weight: 800; font-size: 0.8rem;
+    }
+
+    .hero-grid {
+      position: relative; z-index: 4; display: grid; grid-template-columns: 1.35fr 0.65fr;
+      gap: 1.1rem; align-items: center; padding: 1rem 0 2.1rem;
+    }
+    .hero-copy h1 { margin: 0; font-size: clamp(2rem, 4.3vw, 3rem); font-weight: 800; line-height: 1.1; }
+    .hero-am { margin: 0.4rem 0 0.3rem; color: var(--gold-light); font-weight: 700; }
+    .hero-sub { margin: 0; color: #e2e8f0; max-width: 58ch; }
+    .advisor-frame {
+      background: rgba(10, 22, 38, 0.88); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0.7rem; display: grid; grid-template-columns: 84px 1fr; gap: 0.75rem; align-items: center;
+    }
+    .advisor-frame img { width: 84px; height: 84px; border-radius: 10px; object-fit: cover; }
+    .advisor-frame strong { display: block; }
+    .advisor-frame span { display: block; font-size: 0.8rem; color: var(--gold-light); }
+    .advisor-frame small { display: block; font-size: 0.75rem; color: var(--muted); }
+
+    .search-bar {
+      grid-column: 1 / -1; display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 0.5rem;
+      padding: 0.5rem; border-radius: 12px; background: rgba(9, 20, 35, 0.86); border: 1px solid var(--border);
+    }
+    .search-bar input, .search-bar select {
+      width: 100%; padding: 0.68rem 0.8rem; border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.09); color: #fff; outline: none;
+    }
+    .search-bar option { background: #0d1f36; color: #fff; }
+    .btn-search {
+      border: none; border-radius: 8px; padding: 0.68rem 1.25rem;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); font-weight: 800; cursor: pointer;
+    }
+
+    /* Controls & Cards */
+    .controls-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin: 1.2rem 0 0.6rem; }
+    .cat-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .cat-pill {
+      border: 1px solid var(--border); background: rgba(15, 33, 55, 0.78); color: #e2e8f0;
+      border-radius: 999px; padding: 0.44rem 0.9rem; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .cat-pill.active { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); border-color: transparent; }
+    .chat-strip { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .btn-wa, .btn-call, .btn-tg, .btn-sync {
+      text-decoration: none; padding: 0.52rem 0.85rem; border-radius: 9px;
+      font-weight: 800; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 0.38rem; cursor: pointer;
+      transition: box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .btn-wa { background: var(--wa); color: #052211; }
+    .btn-call { background: linear-gradient(135deg, var(--gold-light), var(--call)); color: var(--navy); }
+    .btn-tg { background: var(--tg); color: #fff; }
+    .btn-sync { border: 1px solid var(--border); background: rgba(15, 33, 55, 0.85); color: var(--gold-light); }
+    .btn-wa img, .btn-tg img { width: 17px; height: 17px; border-radius: 999px; background: #fff; padding: 1px; object-fit: contain; }
+    .btn-wa:hover, .btn-wa:focus-visible { box-shadow: 0 0 22px rgba(37, 211, 102, 0.95); }
+    .btn-call:hover, .btn-call:focus-visible { box-shadow: 0 0 22px rgba(234, 179, 8, 0.95); }
+
+    .status-bar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.85rem; font-size: 0.84rem; color: var(--muted); }
+    .status-actions { display: flex; gap: 0.45rem; }
+    .btn-reset { border: 1px solid var(--border); background: transparent; color: var(--gold-light); border-radius: 8px; padding: 0.3rem 0.68rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .btn-reset.active { background: rgba(223, 181, 92, 0.22); }
+
+    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; align-items: stretch; }
+    .prop-card {
+      background: rgba(13, 27, 46, 0.94); border: 1px solid rgba(244, 213, 141, 0.25);
+      border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .prop-card:hover, .prop-card:focus-within, .prop-card.highlighted, .prop-card.expanded {
+      border-color: var(--gold-light); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(223, 181, 92, 0.28);
+    }
+    .prop-card:hover .btn-wa, .prop-card.highlighted .btn-wa, .prop-card.expanded .btn-wa { box-shadow: 0 0 18px rgba(37, 211, 102, 0.85); }
+    .prop-card:hover .btn-call, .prop-card.highlighted .btn-call, .prop-card.expanded .btn-call { box-shadow: 0 0 18px rgba(234, 179, 8, 0.85); }
+    .prop-media { position: relative; height: 162px; background: #10243d; display: flex; align-items: flex-end; padding: 0.6rem; }
+    .prop-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .prop-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6, 13, 24, 0.85), transparent 55%); }
+    .chip { position: relative; z-index: 2; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(9, 19, 33, 0.88); border: 1px solid var(--border); color: var(--gold-light); }
+    .prop-body { padding: 0.88rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+    .prop-top { display: flex; justify-content: space-between; gap: 0.45rem; align-items: flex-start; }
+    .prop-body h3 { margin: 0; font-size: 1rem; line-height: 1.25; }
+    .card-tools { display: flex; gap: 0.3rem; flex-shrink: 0; }
+    .cmp-btn { border: 1px solid var(--border); background: rgba(255, 255, 255, 0.06); color: var(--muted); border-radius: 7px; padding: 0.2rem 0.5rem; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .cmp-btn.active { background: rgba(223, 181, 92, 0.24); color: var(--gold-light); }
+    .spec-strip { display: flex; flex-wrap: wrap; gap: 0.35rem; font-size: 0.76rem; }
+    .spec-tag { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(244, 213, 141, 0.2); border-radius: 7px; padding: 0.16rem 0.46rem; }
+    .prop-price { margin: 0; font-size: 0.84rem; font-weight: 700; color: var(--gold-light); }
+    .card-details { display: none; margin-top: 0.25rem; padding: 0.6rem; border-radius: 10px; background: rgba(7, 15, 26, 0.82); border: 1px solid rgba(244, 213, 141, 0.28); font-size: 0.78rem; }
+    .prop-card.expanded .card-details { display: block; }
+    .card-details-row { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.18rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+    .card-details-row:last-child { border-bottom: none; }
+    .card-details-row span { color: var(--muted); }
+    .card-details-row strong { color: var(--gold-light); text-align: right; }
+    .prop-actions { margin-top: auto; padding-top: 0.45rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+
+    /* Get in Touch & Follow Us */
+    .social-section {
+      margin-top: 2rem; background: rgba(13, 27, 46, 0.94); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.35rem; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.25rem; align-items: center;
+    }
+    .social-section h2 { margin: 0 0 0.55rem; font-size: 1.15rem; color: var(--gold-light); }
+    .touch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+    .touch-pill {
+      display: flex; align-items: center; gap: 0.45rem; text-decoration: none;
+      padding: 0.55rem 0.75rem; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(7, 15, 26, 0.8); color: #fff; font-weight: 700; font-size: 0.84rem;
+    }
+    .touch-pill img { width: 18px; height: 18px; border-radius: 4px; background: #fff; padding: 1px; object-fit: contain; flex-shrink: 0; }
+    .follow-title { font-size: 0.95rem; font-weight: 700; color: var(--gold-light); margin-bottom: 0.5rem; }
+    .social-png-row { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+    .social-png-link {
+      width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(7, 15, 26, 0.85); display: grid; place-items: center; text-decoration: none;
+    }
+    .social-png-link:hover { border-color: var(--gold-light); }
+    .social-png-link img { width: 22px; height: 22px; object-fit: contain; }
+
+    /* Compare Modal */
+    .compare-tray {
+      position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 50;
+      width: min(520px, 92%); background: #0e223b; border: 1px solid var(--gold);
+      border-radius: 12px; padding: 0.6rem 0.85rem; display: none; align-items: center; justify-content: space-between;
+    }
+    .compare-tray.visible { display: flex; }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(5, 11, 20, 0.84);
+      display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: min(780px, 100%); max-height: 86vh; overflow-y: auto; background: #0e2138; border: 1px solid var(--border); border-radius: 16px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 0.95rem 1.15rem; border-bottom: 1px solid var(--border); }
+    .modal-body { padding: 1.15rem; }
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .cmp-table th, .cmp-table td { padding: 0.55rem; border-bottom: 1px solid var(--border); text-align: left; }
+    .cmp-table th { color: var(--gold-light); }
+
+    footer { margin-top: 1.5rem; border-top: 1px solid var(--border); padding: 1.3rem 0; color: var(--muted); font-size: 0.86rem; text-align: center; }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .topbar { padding-right: 0; }
+      .hero-grid, .social-section, .touch-grid, .search-bar { grid-template-columns: 1fr; }
+      .wa-glow-top-right span { display: none; }
+      .wa-glow-top-right { padding: 0.35rem; }
+      .wa-glow-top-right img { width: 34px; height: 34px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <nav>
-        <a href="index.html" id="c-brand">Amare Getachew</a>
-        <div class="nav-links">
-          <a href="index.html" id="c-home">Home</a>
-          <a href="about.html" id="c-about">About</a>
-          <a href="contact.html" aria-current="page" id="c-contact">Contact</a>
-          <button type="button" class="lang-btn" id="c-lang">አማ</button>
-        </div>
-      </nav>
+  <a id="wa-glow-top" class="wa-glow-top-right" href="#" target="_blank" rel="noopener noreferrer">
+    <img class="png-wa" src="" alt="WhatsApp">
+    <span id="txt-wa-top">Ask Discount Price</span>
+  </a>
+
+  <section class="sky-hero" id="top">
+    <div class="hero-bg">
+      <img id="hero-bg-img" src="sky-view-kazanchis.png" alt="Kazanchis apartment and commercial tower 3D render">
     </div>
-  </header>
-  <main>
-    <div class="container">
-      <div class="card">
-        <h1 id="c-title">Get in Touch</h1>
-        <p class="sub" id="c-sub">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ</p>
+    <div class="hero-scrim"></div>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#top">
+          <div class="brand-mark">AG</div>
+          <div>
+            <div class="brand-title">Amare Getachew</div>
+            <div class="brand-sub" id="txt-role">Investment Advisor</div>
+          </div>
+        </a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary">
+            <a href="#top">Home</a>
+            <a href="#listings">Buy</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="#compare-modal" id="nav-compare">Compare</a>
+          </nav>
+          <div class="lang-toggle">
+            <button type="button" id="lang-en" class="active">EN</button>
+            <span>/</span>
+            <button type="button" id="lang-am">አማ</button>
+          </div>
+          <a class="btn-explore" href="#listings" id="txt-explore">Explore</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1 id="txt-title">Own Your Dream Property</h1>
+        <p class="hero-am">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ</p>
+        <p class="hero-sub" id="txt-sub">Kazanchis apartment and commercial gated compound. Ask discount price on WhatsApp.</p>
+      </div>
+      <div class="advisor-frame">
+        <img id="advisor-ai-img" src="" alt="Advisor">
+        <div>
+          <strong>አማረ ጌታቸው</strong>
+          <span>ሲኒየር የሽያጭ አማካሪ</span>
+          <small id="txt-advisor-note">Kazanchis &amp; Addis Ababa</small>
+        </div>
+      </div>
+      <form class="search-bar" id="search-form">
+        <input id="q-input" type="search" placeholder="Search Kazanchis, Sarbet, Ayat...">
+        <select id="loc-filter"><option value="">Location</option></select>
+        <select id="cat-select">
+          <option value="">Apartments &amp; Shops</option>
+          <option value="Apartments">Apartments</option>
+          <option value="Shops">Shops</option>
+        </select>
+        <button type="submit" class="btn-search" id="txt-search">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="controls-row">
+      <div class="cat-pills" id="cat-pills">
+        <button type="button" class="cat-pill active" data-cat="">All</button>
+        <button type="button" class="cat-pill" data-cat="Apartments">Apartments</button>
+        <button type="button" class="cat-pill" data-cat="Shops">Shops</button>
+      </div>
+      <div class="chat-strip">
+        <button type="button" id="sync-btn" class="btn-sync">↻ Sync</button>
+        <a id="hero-wa" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer"><img class="png-wa" src="" alt="WhatsApp"><span class="lbl-wa">WhatsApp</span></a>
+        <a id="hero-call" class="btn-call" href="tel:+251937103600">📞 <span class="lbl-call">Call</span></a>
+        <a id="hero-tg" class="btn-tg" href="#" target="_blank" rel="noopener noreferrer"><img class="png-tg" src="" alt="Telegram"><span class="lbl-tg">Telegram</span></a>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="feed-status">Syncing live projects...</span>
+      <div class="status-actions">
+        <button type="button" id="toggle-all-btn" class="btn-reset">Show All</button>
+        <button type="button" id="reset-filters" class="btn-reset">Reset</button>
+      </div>
+    </div>
+
+    <section id="listings"><div id="listings-grid" class="listings-grid"></div></section>
+
+    <section class="social-section" id="contact-section">
+      <div>
+        <h2 id="txt-touch">Get in Touch</h2>
         <div class="touch-grid">
-          <a class="touch-pill" href="https://wa.me/251937103600?text=Hello%20Amare%20Getachew%2C%20please%20share%20discount%20price." target="_blank" rel="noopener noreferrer"><img class="ico-wa" src="" alt="WhatsApp"><span class="t-wa">WhatsApp</span></a>
-          <a class="touch-pill" href="https://t.me/amaregetachew" target="_blank" rel="noopener noreferrer"><img class="ico-tg" src="" alt="Telegram"><span class="t-tg">Telegram</span></a>
+          <a id="soc-wa" class="touch-pill" href="#" target="_blank" rel="noopener noreferrer"><img class="png-wa" src="" alt="WhatsApp"><span class="lbl-wa">WhatsApp</span></a>
+          <a id="soc-tg" class="touch-pill" href="#" target="_blank" rel="noopener noreferrer"><img class="png-tg" src="" alt="Telegram"><span class="lbl-tg">Telegram</span></a>
           <a class="touch-pill" href="tel:+251937103600">📞 +251 937 103 600</a>
           <a class="touch-pill" href="mailto:info@amaregetachew.com">✉ info@amaregetachew.com</a>
         </div>
-        <div class="follow-title" id="c-follow">Follow us on</div>
-        <div class="social-row">
-          <a class="social-link" data-social="telegram" href="https://t.me/amaregetachew" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img class="ico-tg" src="" alt="Telegram"></a>
-          <a class="social-link" data-social="whatsapp" href="https://wa.me/251937103600" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img class="ico-wa" src="" alt="WhatsApp"></a>
-          <a class="social-link" data-social="instagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img class="ico-ig" src="" alt="Instagram"></a>
-          <a class="social-link" data-social="tiktok" href="#" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img class="ico-tt" src="" alt="TikTok"></a>
-          <a class="social-link" data-social="youtube" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img class="ico-yt" src="" alt="YouTube"></a>
-          <a class="social-link" data-social="linkedin" href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img class="ico-li" src="" alt="LinkedIn"></a>
-          <a class="social-link" data-social="facebook" href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img class="ico-fb" src="" alt="Facebook"></a>
-        </div>
-        <a class="back-btn" href="index.html#listings" id="c-back">Back to Projects</a>
       </div>
-    </div>
+      <div>
+        <div class="follow-title" id="txt-follow">Follow us on</div>
+        <div class="social-png-row">
+          <a class="social-png-link" href="https://t.me/amaregetachew" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img class="png-tg" src="" alt="Telegram"></a>
+          <a class="social-png-link" href="https://wa.me/251937103600" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img class="png-wa" src="" alt="WhatsApp"></a>
+          <a class="social-png-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img class="png-ig" src="" alt="Instagram"></a>
+          <a class="social-png-link" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img class="png-tt" src="" alt="TikTok"></a>
+          <a class="social-png-link" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img class="png-yt" src="" alt="YouTube"></a>
+          <a class="social-png-link" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img class="png-li" src="" alt="LinkedIn"></a>
+          <a class="social-png-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img class="png-fb" src="" alt="Facebook"></a>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer><div class="container" id="c-footer">&copy; 2026 አማረ ጌታቸው</div></footer>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 አማረ ጌታቸው • <a href="about.html" style="color:var(--gold-light);">About</a> • <a href="contact.html" style="color:var(--gold-light);">Contact</a>
+    </div>
+  </footer>
+
+  <div id="compare-tray" class="compare-tray">
+    <span id="compare-count" style="color:var(--gold-light);font-weight:700;font-size:0.84rem;">0 selected</span>
+    <div style="display:flex;gap:0.45rem;">
+      <button type="button" id="open-compare" class="btn-search" style="padding:0.42rem 0.85rem;font-size:0.8rem;">Compare</button>
+      <button type="button" id="clear-compare" style="border:1px solid var(--border);background:transparent;color:#fff;border-radius:7px;padding:0.42rem 0.65rem;cursor:pointer;">Clear</button>
+    </div>
+  </div>
+
+  <div id="compare-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="modal-title">Comparison</strong>
+        <button id="close-compare" type="button" style="border:none;background:rgba(255,255,255,0.12);color:#fff;border-radius:8px;padding:0.25rem 0.65rem;cursor:pointer;">&times;</button>
+      </div>
+      <div class="modal-body" id="compare-body"></div>
+    </div>
+  </div>
+
   <script>
-    const PNGS = {
-      wa:'assets/icons/whatsapp.png',
-      tg:'assets/icons/telegram.png',
-      ig:'assets/icons/instagram.png',
-      tt:'assets/icons/tiktok.png',
-      yt:'assets/icons/youtube.png',
-      li:'assets/icons/linkedin.png',
-      fb:'assets/icons/facebook.png'
+    const WHATSAPP_NUMBER = '251937103600';
+    const KAZANCHIS_IMG = 'sky-view-kazanchis.png';
+    const SUPABASE_URL = 'https://wytudirswupnjhkkzrls.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_7l-22dfmFNAfwg6OBOWYpA_ZfcEofQJ';
+    const SUPABASE_TABLE = 'properties';
+
+    const FALLBACK_ICON = (label, bg) =>
+      `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='${encodeURIComponent(bg)}'/%3E%3Ctext x='20' y='26' font-size='15' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E${label}%3C/text%3E%3C/svg%3E`;
+
+    const PNG_URLS = {
+      wa: ['assets/icons/whatsapp.png', FALLBACK_ICON('WA', '#16a34a')],
+      tg: ['assets/icons/telegram.png', FALLBACK_ICON('TG', '#0284c7')],
+      ig: ['assets/icons/instagram.png', FALLBACK_ICON('IG', '#db2777')],
+      tt: ['assets/icons/tiktok.png', FALLBACK_ICON('TT', '#111827')],
+      yt: ['assets/icons/youtube.png', FALLBACK_ICON('YT', '#dc2626')],
+      li: ['assets/icons/linkedin.png', FALLBACK_ICON('IN', '#2563eb')],
+      fb: ['assets/icons/facebook.png', FALLBACK_ICON('FB', '#1d4ed8')]
     };
-    const SOCIALS = {
-      telegram:'https://t.me/amaregetachew',
-      whatsapp:'https://wa.me/251937103600',
-      instagram:'#',
-      tiktok:'#',
-      youtube:'#',
-      linkedin:'#',
-      facebook:'#'
+
+    const AI_ADVISOR_IMG = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3Crect width="200" height="200" rx="20" fill="%230f2540"/%3E%3Ccircle cx="100" cy="74" r="34" fill="%23f4d58d" fill-opacity="0.35"/%3E%3Cpath d="M44 176c10-36 32-56 56-56s46 20 56 56" fill="%23dfb55c" fill-opacity="0.3"/%3E%3C/svg%3E';
+
+    const I18N = {
+      en: {
+        role: 'Investment Advisor', explore: 'Explore', title: 'Own Your Dream Property',
+        sub: 'Kazanchis apartment and commercial gated compound. Ask discount price on WhatsApp.',
+        advisorNote: 'Kazanchis & Addis Ababa', searchPh: 'Search Kazanchis, Sarbet, Ayat...', searchBtn: 'Search',
+        waTop: 'Ask Discount Price', wa: 'WhatsApp', call: 'Call', tg: 'Telegram',
+        touch: 'Get in Touch', follow: 'Follow us on', askPrice: 'Ask discount price on WhatsApp',
+        details: 'Details', close: 'Close', cmp: 'Compare', added: 'Added',
+        catApt: 'Apartments', catShop: 'Shops', allPill: 'All',
+        catAll: 'Apartments & Shops', locAll: 'Location', sync: 'Syncing live projects...',
+        modalTitle: 'Comparison', openCmp: 'Compare', clearCmp: 'Clear',
+        cmpHeaders: ['Project', 'Location', 'Category', 'Rooms', 'Size', 'Pricing']
+      },
+      am: {
+        role: 'ሲኒየር የሽያጭ አማካሪ', explore: 'ይመልከቱ', title: 'የህልምዎን ንብረት ይኑሩዎት',
+        sub: 'የካዛንቺስ አፓርታማ እና የንግድ ግቢ። የቅናሽ ዋጋ በዋትስአፕ ይጠይቁ።',
+        advisorNote: 'ካዛንቺስ እና አዲስ አበባ', searchPh: 'ካዛንቺስ፣ ሳርቤት፣ አያት ይፈልጉ...', searchBtn: 'ፈልግ',
+        waTop: 'የቅናሽ ዋጋ ይጠይቁ', wa: 'ዋትስአፕ', call: 'ይደውሉ', tg: 'ቴሌግራም',
+        touch: 'ያግኙን', follow: 'ይከተሉን በ', askPrice: 'የቅናሽ ዋጋ በዋትስአፕ ይጠይቁ',
+        details: 'ዝርዝር', close: 'ዝጋ', cmp: 'አወዳድር', added: 'ተጨምሯል',
+        catApt: 'አፓርታማ', catShop: 'ሱቆች', allPill: 'ሁሉም',
+        catAll: 'አፓርታማ እና ሱቆች', locAll: 'አካባቢ', sync: 'ፕሮጀክቶች በመመሳሰል ላይ...',
+        modalTitle: 'ማነጻጸሪያ', openCmp: 'አወዳድር', clearCmp: 'አጽዳ',
+        cmpHeaders: ['ፕሮጀክት', 'አካባቢ', 'ምድብ', 'ክፍሎች', 'ስፋት', 'ዋጋ']
+      }
     };
-    Object.entries(PNGS).forEach(([k,s]) => document.querySelectorAll(`.ico-${k}`).forEach((i) => { i.src = s; i.onerror = () => { i.style.display = 'none'; }; }));
-    document.querySelectorAll('.social-link[data-social]').forEach((el) => {
-      const url = SOCIALS[el.dataset.social];
-      if (!url || url === '#') el.style.display = 'none';
-      else el.href = url;
+
+    let listings = [
+      { id: '1', project_name: 'Kazanchis Residence & Compound', location: 'Kazanchis', category: 'Apartments', bedrooms: 2, bathrooms: 2, size_m2: 112, amenities: 'Gated compound, elevators, generator', photos: [KAZANCHIS_IMG] }
+    ];
+    let activeCat = '';
+    let showAll = false;
+    let lang = 'en';
+    const expanded = new Set();
+    const compareIds = new Set();
+    const statusEl = document.getElementById('feed-status');
+
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    const norm = (v) => String(v ?? '').trim().toLowerCase();
+    const waUrl = (msg) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    const getItemKey = (item, i) => String(item.id ?? item.slug ?? item.project_name ?? i);
+
+    const heroImg = document.getElementById('hero-bg-img');
+    if (heroImg) {
+      heroImg.addEventListener('error', () => {
+        heroImg.src = AI_ADVISOR_IMG;
+        heroImg.style.opacity = '0.16';
+      }, { once: true });
+    }
+
+    document.getElementById('advisor-ai-img').src = AI_ADVISOR_IMG;
+    const baseMsg = 'Hello Amare Getachew, please share discount price and availability.';
+    ['wa-glow-top', 'hero-wa', 'soc-wa'].forEach((id) => { const el = document.getElementById(id); if (el) el.href = waUrl(baseMsg); });
+    ['hero-tg', 'soc-tg'].forEach((id) => { const el = document.getElementById(id); if (el) el.href = 'https://t.me/amaregetachew'; });
+
+    function setPngs() {
+      Object.entries(PNG_URLS).forEach(([k, [primary, fallback]]) => {
+        document.querySelectorAll(`.png-${k}`).forEach((img) => {
+          img.src = primary;
+          img.onerror = () => { if (img.src !== fallback) img.src = fallback; };
+        });
+      });
+    }
+    setPngs();
+
+    function normalizeCat(raw, beds) {
+      const c = norm(raw);
+      if (c.includes('shop') || c.includes('commercial') || c.includes('retail')) return 'Shops';
+      if (c.includes('apart') || beds != null) return 'Apartments';
+      return 'Apartments';
+    }
+
+    function updateCompareTray() {
+      const tray = document.getElementById('compare-tray');
+      document.getElementById('compare-count').textContent = `${compareIds.size} ${lang === 'am' ? 'ተመርጠዋል' : 'selected'}`;
+      tray.classList.toggle('visible', compareIds.size > 0);
+    }
+
+    function openCompareModal() {
+      const t = I18N[lang];
+      const h = t.cmpHeaders;
+      const items = listings.filter((item, idx) => compareIds.has(getItemKey(item, idx)));
+      if (!items.length) return;
+      const cell = (fn) => items.map((it) => `<td>${esc(fn(it))}</td>`).join('');
+      document.getElementById('compare-body').innerHTML = `
+        <table class="cmp-table">
+          <tr><th>${h[0]}</th>${cell((i) => i.project_name)}</tr>
+          <tr><th>${h[1]}</th>${cell((i) => i.location)}</tr>
+          <tr><th>${h[2]}</th>${cell((i) => i.category === 'Shops' ? t.catShop : t.catApt)}</tr>
+          <tr><th>${h[3]}</th>${cell((i) => `${i.bedrooms ? `${i.bedrooms} ${lang === 'am' ? 'መኝታ' : 'BR'}` : (lang === 'am' ? 'ሱቅ' : 'Shop')} • ${i.bathrooms ? `${i.bathrooms} ${lang === 'am' ? 'መታጠቢያ' : 'Bath'}` : (lang === 'am' ? 'በግቢው' : 'On-site')}`)}</tr>
+          <tr><th>${h[4]}</th>${cell((i) => i.size_m2 ? `${i.size_m2} m²` : 'PP')}</tr>
+          <tr><th>${h[5]}</th>${cell(() => t.askPrice)}</tr>
+        </table>`;
+      document.getElementById('compare-modal').classList.add('open');
+    }
+
+    function renderGrid() {
+      const t = I18N[lang];
+      const q = norm(document.getElementById('q-input').value);
+      const loc = norm(document.getElementById('loc-filter').value);
+      const filtered = listings.filter((item) => {
+        if (q && !norm([item.project_name, item.location, item.category, item.amenities].join(' ')).includes(q)) return false;
+        if (loc && norm(item.location) !== loc) return false;
+        if (activeCat && item.category !== activeCat) return false;
+        return true;
+      });
+      const rows = showAll ? filtered : filtered.slice(0, 6);
+      const grid = document.getElementById('listings-grid');
+      const toggleBtn = document.getElementById('toggle-all-btn');
+      if (toggleBtn) {
+        toggleBtn.textContent = showAll ? (lang === 'am' ? 'ዋና እይታ' : 'Front View') : (lang === 'am' ? `ሁሉም (${listings.length})` : `Show All (${listings.length})`);
+        toggleBtn.classList.toggle('active', showAll);
+      }
+
+      if (!rows.length) {
+        grid.innerHTML = `<p style="color:var(--muted);">${lang === 'am' ? 'ምንም ፕሮጀክት አልተገኘም።' : 'No matching projects found.'}</p>`;
+        return;
+      }
+
+      grid.innerHTML = rows.map((item, i) => {
+        const key = getItemKey(item, i);
+        const photo = (Array.isArray(item.photos) && item.photos[0]) || KAZANCHIS_IMG;
+        const beds = item.bedrooms ? `🛏️ ${esc(item.bedrooms)} ${lang === 'am' ? 'መኝታ' : 'BR'}` : `🏢 ${lang === 'am' ? 'ሱቅ' : 'Shop'}`;
+        const baths = item.bathrooms ? `🚿 ${esc(item.bathrooms)} ${lang === 'am' ? 'መታጠቢያ' : 'Bath'}` : `🚿 ${lang === 'am' ? 'በግቢው' : 'On-site'}`;
+        const size = item.size_m2 ? `📐 ${esc(item.size_m2)} m²` : '📐 PP';
+        const open = expanded.has(key) ? ' expanded' : '';
+        const checked = compareIds.has(key) ? ' active' : '';
+        const msg = `Hello Amare Getachew, ask discount price for ${item.project_name} (${item.location}).`;
+        return `
+          <article class="prop-card${open}" data-key="${esc(key)}">
+            <div class="prop-media">
+              <img src="${esc(photo)}" alt="${esc(item.project_name)}" loading="lazy" onerror="this.src='${KAZANCHIS_IMG}'">
+              <span class="chip">${esc(item.category === 'Shops' ? t.catShop : t.catApt)}</span>
+            </div>
+            <div class="prop-body">
+              <div class="prop-top">
+                <h3>${esc(item.project_name)}</h3>
+                <div class="card-tools">
+                  <button type="button" class="cmp-btn detail-btn" data-key="${esc(key)}">${expanded.has(key) ? t.close : t.details}</button>
+                  <button type="button" class="cmp-btn compare-btn${checked}" data-key="${esc(key)}">${compareIds.has(key) ? t.added : t.cmp}</button>
+                </div>
+              </div>
+              <div class="spec-strip">
+                <span class="spec-tag">📍 ${esc(item.location)}</span>
+                <span class="spec-tag">${beds}</span>
+                <span class="spec-tag">${baths}</span>
+                <span class="spec-tag">${size}</span>
+              </div>
+              <p class="prop-price">${t.askPrice}</p>
+              <div class="card-details">
+                <div class="card-details-row"><span>${t.locAll}</span><strong>${esc(item.location)}</strong></div>
+                <div class="card-details-row"><span>${lang === 'am' ? 'አገልግሎቶች' : 'Amenities'}</span><strong>${esc(item.amenities || (lang === 'am' ? 'የተጠበቀ ግቢ' : 'Gated compound'))}</strong></div>
+              </div>
+              <div class="prop-actions">
+                <a class="btn-wa" href="${waUrl(msg)}" target="_blank" rel="noopener noreferrer"><img class="png-wa" src="" alt="WhatsApp"><span>${t.wa}</span></a>
+                <a class="btn-call" href="tel:+251937103600">📞 ${t.call}</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      setPngs();
+      grid.querySelectorAll('.prop-card').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a,button')) return;
+          const k = card.dataset.key;
+          grid.querySelectorAll('.prop-card.highlighted').forEach((el) => el.classList.remove('highlighted'));
+          card.classList.add('highlighted');
+          if (expanded.has(k)) expanded.delete(k); else expanded.add(k);
+          card.classList.toggle('expanded', expanded.has(k));
+        });
+      });
+      grid.querySelectorAll('.detail-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const k = btn.dataset.key;
+          if (expanded.has(k)) expanded.delete(k); else expanded.add(k);
+          renderGrid();
+        });
+      });
+      grid.querySelectorAll('.compare-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const k = btn.dataset.key;
+          if (compareIds.has(k)) compareIds.delete(k);
+          else if (compareIds.size < 4) compareIds.add(k);
+          updateCompareTray();
+          renderGrid();
+        });
+      });
+      if (statusEl) {
+        statusEl.textContent = lang === 'am'
+          ? `ከ${filtered.length} ንቁ ፕሮጀክቶች ${rows.length} እየታዩ ነው`
+          : `Showing ${rows.length} of ${filtered.length} active projects`;
+      }
+    }
+
+    function applyLanguage() {
+      const t = I18N[lang];
+      document.documentElement.lang = lang === 'am' ? 'am' : 'en';
+      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('lang-am').classList.toggle('active', lang === 'am');
+      document.getElementById('txt-role').textContent = t.role;
+      document.getElementById('txt-explore').textContent = t.explore;
+      document.getElementById('txt-title').textContent = t.title;
+      document.getElementById('txt-sub').textContent = t.sub;
+      document.getElementById('txt-advisor-note').textContent = t.advisorNote;
+      document.getElementById('q-input').placeholder = t.searchPh;
+      document.getElementById('txt-search').textContent = t.searchBtn;
+      document.getElementById('txt-wa-top').textContent = t.waTop;
+      document.getElementById('txt-touch').textContent = t.touch;
+      document.getElementById('txt-follow').textContent = t.follow;
+      document.getElementById('modal-title').textContent = t.modalTitle;
+      document.getElementById('open-compare').textContent = t.openCmp;
+      document.getElementById('clear-compare').textContent = t.clearCmp;
+      document.querySelectorAll('.lbl-wa').forEach((el) => { el.textContent = t.wa; });
+      document.querySelectorAll('.lbl-call').forEach((el) => { el.textContent = t.call; });
+      document.querySelectorAll('.lbl-tg').forEach((el) => { el.textContent = t.tg; });
+      document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => {
+        const c = p.dataset.cat;
+        p.textContent = c === 'Apartments' ? t.catApt : c === 'Shops' ? t.catShop : t.allPill;
+      });
+      const sel = document.getElementById('cat-select');
+      const cur = sel.value;
+      sel.innerHTML = `<option value="">${t.catAll}</option><option value="Apartments">${t.catApt}</option><option value="Shops">${t.catShop}</option>`;
+      sel.value = cur;
+      const locEl = document.getElementById('loc-filter');
+      if (locEl && locEl.options.length) locEl.options[0].textContent = t.locAll;
+      updateCompareTray();
+      renderGrid();
+    }
+
+    document.getElementById('lang-en').addEventListener('click', () => { lang = 'en'; applyLanguage(); });
+    document.getElementById('lang-am').addEventListener('click', () => { lang = 'am'; applyLanguage(); });
+    document.getElementById('open-compare').addEventListener('click', openCompareModal);
+    document.getElementById('nav-compare').addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!compareIds.size && listings.length) compareIds.add(getItemKey(listings[0], 0));
+      updateCompareTray();
+      openCompareModal();
     });
-    let am = false;
-    document.getElementById('c-lang').addEventListener('click', () => {
-      am = !am;
-      document.documentElement.lang = am ? 'am' : 'en';
-      document.getElementById('c-lang').textContent = am ? 'EN' : 'አማ';
-      document.getElementById('c-brand').textContent = am ? 'አማረ ጌታቸው' : 'Amare Getachew';
-      document.getElementById('c-home').textContent = am ? 'መነሻ' : 'Home';
-      document.getElementById('c-about').textContent = am ? 'ስለ እኔ' : 'About';
-      document.getElementById('c-contact').textContent = am ? 'ያግኙን' : 'Contact';
-      document.getElementById('c-title').textContent = am ? 'ያግኙን' : 'Get in Touch';
-      document.getElementById('c-follow').textContent = am ? 'ይከተሉን በ' : 'Follow us on';
-      document.getElementById('c-back').textContent = am ? 'ወደ ፕሮጀክቶች ይመለሱ' : 'Back to Projects';
-      document.getElementById('c-footer').textContent = am ? '© 2026 አማረ ጌታቸው' : '© 2026 አማረ ጌታቸው';
-      document.querySelector('.t-wa').textContent = am ? 'ዋትስአፕ' : 'WhatsApp';
-      document.querySelector('.t-tg').textContent = am ? 'ቴሌግራም' : 'Telegram';
+    document.getElementById('close-compare').addEventListener('click', () => document.getElementById('compare-modal').classList.remove('open'));
+    document.getElementById('compare-modal').addEventListener('click', (e) => { if (e.target.id === 'compare-modal') e.currentTarget.classList.remove('open'); });
+    document.getElementById('clear-compare').addEventListener('click', () => { compareIds.clear(); updateCompareTray(); renderGrid(); });
+
+    document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.addEventListener('click', () => {
+      document.querySelectorAll('#cat-pills .cat-pill').forEach((x) => x.classList.remove('active'));
+      p.classList.add('active');
+      activeCat = p.dataset.cat || '';
+      document.getElementById('cat-select').value = activeCat;
+      renderGrid();
+    }));
+    document.getElementById('search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      activeCat = document.getElementById('cat-select').value;
+      renderGrid();
+      document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
     });
+    document.getElementById('q-input').addEventListener('input', renderGrid);
+    document.getElementById('loc-filter').addEventListener('change', renderGrid);
+    document.getElementById('cat-select').addEventListener('change', (e) => { activeCat = e.target.value; renderGrid(); });
+    document.getElementById('toggle-all-btn').addEventListener('click', () => { showAll = !showAll; renderGrid(); });
+    document.getElementById('reset-filters').addEventListener('click', () => {
+      activeCat = ''; showAll = false; expanded.clear();
+      ['q-input', 'loc-filter', 'cat-select'].forEach((id) => { document.getElementById(id).value = ''; });
+      document.querySelectorAll('#cat-pills .cat-pill').forEach((x) => x.classList.toggle('active', x.dataset.cat === ''));
+      renderGrid();
+    });
+
+    async function loadSupabase() {
+      if (statusEl) statusEl.textContent = I18N[lang].sync;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*&order=created_at.desc`, {
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, Accept: 'application/json' },
+          cache: 'no-store'
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length) {
+            listings = data.filter((r) => r.active !== false && r.is_active !== false).map((r, i) => ({
+              ...r,
+              id: r.id ?? i,
+              project_name: r.project_name || r.title || 'Property',
+              location: r.location || r.area || 'Addis Ababa',
+              category: normalizeCat(r.category || r.property_type, r.bedrooms ?? r.beds ?? null),
+              photos: Array.isArray(r.photos) ? r.photos : (r.image_url ? [r.image_url] : [])
+            }));
+          }
+        }
+      } catch (_) {}
+      const locs = [...new Set(listings.map((i) => String(i.location || '').trim()).filter(Boolean))].sort();
+      const locEl = document.getElementById('loc-filter');
+      const prev = locEl.value;
+      locEl.innerHTML = `<option value="">${I18N[lang].locAll}</option>` + locs.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
+      if (locs.includes(prev)) locEl.value = prev;
+      renderGrid();
+    }
+
+    document.getElementById('sync-btn').addEventListener('click', loadSupabase);
+    applyLanguage();
+    loadSupabase();
   </script>
 </body>
 </html>
