@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="canonical" href="https://www.amaregetachew.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <title>Amare Getachew – Real Estate Investment Advisor | Kazanchis 15% Down, 20% Standard &amp; Up to 30% Off</title>
-  <meta name="description" content="Own and compare off-plan apartments and commercial shops in Addis Ababa with Amare Getachew (አማረ ጌታቸው). Kazanchis from 15% down, other projects 20% down, up to 30% off for 100% payment.">
+  <title>Amare Getachew – Real Estate Investment Advisor</title>
+  <meta name="description" content="Explore apartments and commercial shops in Addis Ababa with Amare Getachew (አማረ ጌታቸው). Ask discount price on WhatsApp.">
   <meta name="author" content="Amare Getachew">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Amare Getachew Real Estate">
   <meta property="og:url" content="https://www.amaregetachew.com/">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230b1829'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='%23e5be67' font-family='Georgia,serif'>AG</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230b1829'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle' fill='%23e5be67' font-family='Georgia,serif'%3EAG%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -20,7 +20,6 @@
       --navy: #0a1626;
       --gold: #dfb55c;
       --gold-light: #f4d58d;
-      --gold-dark: #b38934;
       --wa: #25d366;
       --call: #eab308;
       --tg: #1d9bf0;
@@ -38,13 +37,11 @@
       line-height: 1.55;
       padding-bottom: 5.5rem;
     }
-    a, button, select, input, .spot-card, .prop-card, .cat-pill, .cmp-btn {
-      touch-action: manipulation;
-    }
+    a, button, select, input, .spot-card, .prop-card, .cat-pill, .cmp-btn { touch-action: manipulation; }
     .am-text { font-family: "Noto Sans Ethiopic", "Inter", sans-serif; }
     .container { width: min(1160px, 92%); margin: 0 auto; }
 
-    /* Glowing Top-Right WhatsApp Button (Mobile & Desktop) */
+    /* Glowing Top-Right WhatsApp Button */
     .wa-glow-top-right {
       position: fixed;
       top: max(0.85rem, env(safe-area-inset-top));
@@ -54,46 +51,37 @@
       align-items: center;
       gap: 0.5rem;
       text-decoration: none;
-      padding: 0.45rem 0.82rem 0.45rem 0.5rem;
+      padding: 0.45rem 0.85rem 0.45rem 0.5rem;
       border-radius: 999px;
-      background: rgba(8, 22, 36, 0.92);
+      background: rgba(8, 22, 36, 0.94);
       border: 1.5px solid #25d366;
       color: #ffffff;
       font-weight: 800;
       font-size: 0.78rem;
-      letter-spacing: 0.02em;
       backdrop-filter: blur(10px);
-      box-shadow: 0 0 18px rgba(37, 211, 102, 0.55), 0 10px 26px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 0 18px rgba(37, 211, 102, 0.6), 0 10px 26px rgba(0, 0, 0, 0.55);
       animation: waPulse 2.4s ease-in-out infinite;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .wa-glow-top-right:hover, .wa-glow-top-right:focus-visible {
       transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 0 30px rgba(37, 211, 102, 0.92), 0 14px 30px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 0 30px rgba(37, 211, 102, 0.95), 0 14px 30px rgba(0, 0, 0, 0.65);
     }
-    .wa-glow-top-right img {
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      object-fit: cover;
-      background: #25d366;
-      padding: 2px;
-      display: block;
-    }
+    .wa-glow-top-right img { width: 28px; height: 28px; border-radius: 999px; object-fit: contain; background: #fff; padding: 2px; display: block; }
     @keyframes waPulse {
-      0%, 100% { box-shadow: 0 0 16px rgba(37, 211, 102, 0.48), 0 10px 24px rgba(0, 0, 0, 0.5); }
-      50% { box-shadow: 0 0 28px rgba(37, 211, 102, 0.88), 0 12px 28px rgba(0, 0, 0, 0.6); }
+      0%, 100% { box-shadow: 0 0 16px rgba(37, 211, 102, 0.5), 0 10px 24px rgba(0, 0, 0, 0.5); }
+      50% { box-shadow: 0 0 30px rgba(37, 211, 102, 0.9), 0 12px 28px rgba(0, 0, 0, 0.6); }
     }
 
-    /* Skyhaven-style Hero with AI Placeholder Portrait */
+    /* Hero */
     .sky-hero {
       position: relative;
-      min-height: 610px;
+      min-height: 560px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
-      background: linear-gradient(180deg, #0b192c 0%, #10253f 52%, #070f1a 100%);
+      background: linear-gradient(180deg, #0b192c 0%, #10253f 55%, #070f1a 100%);
     }
     .agent-backdrop {
       position: absolute;
@@ -101,50 +89,36 @@
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
-      transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.06);
+      transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.05);
       transition: transform 0.35s ease-out;
     }
-    .agent-backdrop img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 25%;
-      filter: saturate(1.08) contrast(1.06);
-      animation: agentDrift 18s ease-in-out infinite alternate;
-    }
-    @keyframes agentDrift {
-      0% { transform: scale(1.02) translateX(-1.2%); }
-      100% { transform: scale(1.1) translateX(1.2%); }
-    }
+    .agent-backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; opacity: 0.72; }
     .sky-scrim {
       position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background:
-        linear-gradient(180deg, rgba(7, 15, 26, 0.86) 0%, rgba(10, 22, 38, 0.58) 44%, rgba(7, 15, 26, 0.95) 100%),
-        radial-gradient(circle at 50% 35%, rgba(223, 181, 92, 0.14), transparent 60%);
+      background: linear-gradient(180deg, rgba(7, 15, 26, 0.86) 0%, rgba(10, 22, 38, 0.62) 48%, rgba(7, 15, 26, 0.96) 100%);
     }
 
-    /* Top Bar */
-    .topbar { position: relative; z-index: 5; padding: 0.95rem 0; padding-right: clamp(7.5rem, 18vw, 13.5rem); }
+    .topbar { position: relative; z-index: 5; padding: 0.95rem 0; padding-right: clamp(8.5rem, 19vw, 14.5rem); }
     .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
     .brand-wrap { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #fff; }
     .brand-mark {
       width: 40px; height: 40px; border-radius: 10px;
       border: 1.5px solid var(--gold-light); display: grid; place-items: center;
       font-family: "Playfair Display", Georgia, serif; font-weight: 700; color: var(--gold-light);
-      background: rgba(7, 15, 26, 0.65);
+      background: rgba(7, 15, 26, 0.7);
     }
     .brand-title { font-weight: 800; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1; }
     .brand-sub { font-size: 0.72rem; color: var(--gold-light); letter-spacing: 0.12em; text-transform: uppercase; }
     .nav-right { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
     .nav-links { display: flex; gap: 0.9rem; font-size: 0.9rem; font-weight: 500; }
-    .nav-links a { color: #f1f5f9; text-decoration: none; padding: 0.25rem 0.15rem; }
-    .nav-links a:hover, .nav-links a:focus-visible { color: var(--gold-light); }
+    .nav-links a { color: #f1f5f9; text-decoration: none; }
+    .nav-links a:hover { color: var(--gold-light); }
     .lang-toggle {
       display: inline-flex; align-items: center; gap: 0.2rem;
-      background: rgba(7, 15, 26, 0.65); border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(7, 15, 26, 0.7); border: 1px solid rgba(255,255,255,0.22);
       border-radius: 999px; padding: 0.22rem 0.55rem; font-size: 0.78rem; font-weight: 700;
     }
     .lang-toggle button { border: none; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; font-size: 0.78rem; }
@@ -153,29 +127,17 @@
       text-decoration: none; padding: 0.58rem 1.15rem; border-radius: 8px;
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
       color: var(--navy); font-weight: 800; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
-      box-shadow: 0 8px 22px rgba(223, 181, 92, 0.3);
     }
 
-    /* Center Hero Copy + Frosted Search Bar */
-    .hero-center { position: relative; z-index: 4; text-align: center; padding: 1.4rem 0 1.3rem; }
-    .promo-ribbon {
-      display: inline-block; margin-bottom: 0.65rem; padding: 0.28rem 0.9rem; border-radius: 999px;
-      background: rgba(9, 20, 35, 0.82); border: 1px solid var(--gold-light);
-      color: var(--gold-light); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase;
-    }
-    .hero-center h1 {
-      margin: 0; font-size: clamp(2.2rem, 5.8vw, 3.9rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.02em;
-      text-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-    }
-    .hero-am { margin: 0.5rem auto 0.25rem; color: var(--gold-light); font-weight: 700; font-size: 1rem; }
-    .hero-sub {
-      margin: 0 auto 1.2rem; max-width: 66ch; color: #e2e8f0; font-size: 1rem;
-      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
-    }
+    .hero-center { position: relative; z-index: 4; text-align: center; padding: 1.5rem 0 1.4rem; }
+    .hero-center h1 { margin: 0; font-size: clamp(2.2rem, 5.8vw, 3.8rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.02em; }
+    .hero-am { margin: 0.55rem auto 0.35rem; color: var(--gold-light); font-weight: 700; font-size: 1rem; }
+    .hero-sub { margin: 0 auto 1.25rem; max-width: 64ch; color: #e2e8f0; font-size: 1rem; }
+
     .search-bar {
-      width: min(900px, 100%); margin: 0 auto; display: grid; grid-template-columns: 1.35fr 1fr 1fr auto; gap: 0.55rem;
-      padding: 0.55rem; border-radius: 12px; background: rgba(9, 20, 35, 0.78); backdrop-filter: blur(14px);
-      border: 1px solid var(--border); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      width: min(880px, 100%); margin: 0 auto; display: grid; grid-template-columns: 1.35fr 1fr 1fr auto; gap: 0.55rem;
+      padding: 0.55rem; border-radius: 12px; background: rgba(9, 20, 35, 0.82); backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
     }
     .search-bar select, .search-bar input {
       width: 100%; padding: 0.72rem 0.85rem; border-radius: 8px;
@@ -188,33 +150,32 @@
       background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); font-weight: 800; font-size: 0.92rem; cursor: pointer;
     }
 
-    /* Single Centered Spotlight Card */
-    .spotlight-wrap { position: relative; z-index: 6; margin-top: -3.2rem; padding-bottom: 1.25rem; }
-    .spotlight-grid { display: grid; grid-template-columns: minmax(280px, 540px); justify-content: center; gap: 0.9rem; }
+    /* Spotlight */
+    .spotlight-wrap { position: relative; z-index: 6; margin-top: -3.1rem; padding-bottom: 1.25rem; }
+    .spotlight-grid { display: grid; grid-template-columns: minmax(280px, 560px); justify-content: center; }
     .spot-card {
       position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(244, 213, 141, 0.45);
-      background: #0d1e34; aspect-ratio: 16 / 10.5; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
-      cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #0d1e34; aspect-ratio: 16 / 10; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5); cursor: pointer;
     }
     .spot-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .spot-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(6, 13, 24, 0.94) 0%, rgba(6, 13, 24, 0.16) 65%, transparent 100%);
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 0.9rem; gap: 0.25rem;
+      background: linear-gradient(to top, rgba(6, 13, 24, 0.94) 0%, rgba(6, 13, 24, 0.18) 65%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 0.95rem; gap: 0.25rem;
     }
-    .spot-overlay strong { font-size: 1.02rem; color: #fff; }
-    .spot-overlay span { font-size: 0.82rem; color: var(--gold-light); font-weight: 700; }
+    .spot-overlay strong { font-size: 1.05rem; color: #fff; }
+    .spot-overlay span { font-size: 0.84rem; color: var(--gold-light); font-weight: 700; }
 
-    /* Quick Category Filter & Direct Chat Strip */
+    /* Controls */
     .controls-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin: 1.15rem 0 0.55rem; }
-    .cat-pills { display: flex; gap: 0.45rem; overflow-x: auto; scrollbar-width: none; }
-    .cat-pills::-webkit-scrollbar { display: none; }
+    .cat-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
     .cat-pill {
-      flex: 0 0 auto; border: 1px solid var(--border); background: rgba(15, 33, 55, 0.75);
-      color: #e2e8f0; border-radius: 999px; padding: 0.46rem 0.92rem; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--border); background: rgba(15, 33, 55, 0.78); color: #e2e8f0;
+      border-radius: 999px; padding: 0.46rem 0.95rem; font-size: 0.84rem; font-weight: 600; cursor: pointer;
     }
     .cat-pill.active { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); border-color: transparent; }
     .chat-strip { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
     .btn-wa, .btn-call, .btn-tg, .btn-sync {
       text-decoration: none; padding: 0.58rem 0.92rem; border-radius: 9px;
       font-weight: 800; font-size: 0.84rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.42rem; cursor: pointer;
@@ -224,159 +185,90 @@
     .btn-call { background: linear-gradient(135deg, var(--gold-light), var(--call)); color: var(--navy); }
     .btn-tg { background: var(--tg); color: #fff; }
     .btn-sync { border: 1px solid var(--border); background: rgba(15, 33, 55, 0.85); color: var(--gold-light); }
-    .btn-wa img, .btn-tg img { width: 18px; height: 18px; border-radius: 999px; object-fit: cover; background: #fff; padding: 1px; }
+    .btn-wa img, .btn-tg img { width: 18px; height: 18px; border-radius: 999px; object-fit: contain; background: #fff; padding: 1px; }
 
-    .btn-wa:hover, .btn-wa:focus-visible, .btn-wa:active {
-      box-shadow: 0 0 24px rgba(37, 211, 102, 0.95);
-      filter: brightness(1.06);
-    }
-    .btn-call:hover, .btn-call:focus-visible, .btn-call:active {
-      box-shadow: 0 0 24px rgba(234, 179, 8, 0.95);
-      filter: brightness(1.06);
-    }
+    .btn-wa:hover, .btn-wa:focus-visible, .btn-wa:active { box-shadow: 0 0 24px rgba(37, 211, 102, 0.95); filter: brightness(1.06); }
+    .btn-call:hover, .btn-call:focus-visible, .btn-call:active { box-shadow: 0 0 24px rgba(234, 179, 8, 0.95); filter: brightness(1.06); }
 
-    .status-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
-      margin-bottom: 0.85rem; font-size: 0.84rem; color: var(--muted);
-    }
+    .status-bar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.85rem; font-size: 0.84rem; color: var(--muted); }
     .status-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-    .btn-reset {
-      border: 1px solid var(--border); background: transparent; color: var(--gold-light);
-      border-radius: 8px; padding: 0.3rem 0.7rem; font-size: 0.8rem; font-weight: 700; cursor: pointer;
-    }
+    .btn-reset { border: 1px solid var(--border); background: transparent; color: var(--gold-light); border-radius: 8px; padding: 0.3rem 0.7rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
     .btn-reset.active { background: rgba(223, 181, 92, 0.2); }
 
-    .btn-explore:active, .btn-search:active, .btn-wa:active, .btn-call:active, .btn-tg:active, .cat-pill:active, .btn-sync:active, .btn-reset:active, .wa-glow-top-right:active {
-      transform: scale(0.97);
-    }
-
-    /* Cursor-Reactive Dynamic Cards */
-    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.05rem; perspective: 1000px; align-items: start; }
-    .prop-card, .spot-card {
-      --rx: 0deg;
-      --ry: 0deg;
-      --mx: 50%;
-      --my: 50%;
-      position: relative;
-      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+    /* Cards */
+    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.05rem; align-items: start; }
+    .prop-card {
+      position: relative; background: rgba(13, 27, 46, 0.92); border: 1px solid rgba(244, 213, 141, 0.24);
+      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
       transition: transform 0.16s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .prop-card {
-      background: rgba(13, 27, 46, 0.92);
-      border: 1px solid rgba(244, 213, 141, 0.24);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-    }
-    .prop-card::before, .spot-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-      background: radial-gradient(320px circle at var(--mx) var(--my), rgba(244, 213, 141, 0.24), transparent 65%);
-    }
-    .prop-card:hover, .prop-card:focus-within, .prop-card.highlighted, .prop-card.expanded, .spot-card:hover, .spot-card:focus-visible, .spot-card.selected {
+    .prop-card:hover, .prop-card:focus-within, .prop-card.highlighted, .prop-card.expanded {
       border-color: var(--gold-light);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68), 0 0 26px rgba(223, 181, 92, 0.36);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.65), 0 0 24px rgba(223, 181, 92, 0.34);
     }
-    .prop-card:hover::before, .prop-card.highlighted::before, .prop-card.expanded::before, .spot-card:hover::before { opacity: 1; }
-
-    .prop-card:hover .prop-actions .btn-wa,
-    .prop-card.highlighted .prop-actions .btn-wa,
-    .prop-card.expanded .prop-actions .btn-wa,
-    .prop-card:focus-within .prop-actions .btn-wa {
-      box-shadow: 0 0 20px rgba(37, 211, 102, 0.85);
+    .prop-card:hover .prop-actions .btn-wa, .prop-card.highlighted .prop-actions .btn-wa, .prop-card.expanded .prop-actions .btn-wa, .prop-card:focus-within .prop-actions .btn-wa {
+      box-shadow: 0 0 22px rgba(37, 211, 102, 0.9);
     }
-    .prop-card:hover .prop-actions .btn-call,
-    .prop-card.highlighted .prop-actions .btn-call,
-    .prop-card.expanded .prop-actions .btn-call,
-    .prop-card:focus-within .prop-actions .btn-call {
-      box-shadow: 0 0 20px rgba(234, 179, 8, 0.85);
+    .prop-card:hover .prop-actions .btn-call, .prop-card.highlighted .prop-actions .btn-call, .prop-card.expanded .prop-actions .btn-call, .prop-card:focus-within .prop-actions .btn-call {
+      box-shadow: 0 0 22px rgba(234, 179, 8, 0.9);
     }
 
-    .prop-media { position: relative; height: 180px; background: #10243d; display: flex; align-items: flex-end; gap: 0.4rem; padding: 0.75rem; flex-wrap: wrap; }
+    .prop-media { position: relative; height: 185px; background: #10243d; display: flex; align-items: flex-end; gap: 0.4rem; padding: 0.75rem; flex-wrap: wrap; }
     .prop-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .prop-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,13,24,0.88), transparent 55%); }
     .chip { position: relative; z-index: 2; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.24rem 0.58rem; border-radius: 999px; background: rgba(9,19,33,0.86); border: 1px solid var(--border); color: var(--gold-light); }
-    .prop-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; position: relative; z-index: 4; }
+    .prop-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
     .prop-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
     .prop-body h3 { margin: 0; font-size: 1.08rem; }
     .card-tools { display: flex; gap: 0.35rem; flex-shrink: 0; }
     .cmp-btn { border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--muted); border-radius: 8px; padding: 0.25rem 0.55rem; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
     .cmp-btn.active { background: rgba(223,181,92,0.24); color: var(--gold-light); }
-
     .spec-strip { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.8rem; color: #f1f5f9; }
-    .spec-tag {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(244, 213, 141, 0.22);
-      border-radius: 8px;
-      padding: 0.22rem 0.52rem;
-    }
+    .spec-tag { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(244, 213, 141, 0.22); border-radius: 8px; padding: 0.22rem 0.52rem; }
     .prop-meta { margin: 0; font-size: 0.84rem; color: var(--muted); }
     .prop-price { margin: 0.1rem 0 0; font-weight: 700; color: var(--gold-light); font-size: 0.88rem; }
 
-    /* In-card expanded details drawer */
     .card-details {
-      display: none;
-      margin-top: 0.35rem;
-      padding: 0.75rem;
-      border-radius: 12px;
-      background: rgba(7, 15, 26, 0.78);
-      border: 1px solid rgba(244, 213, 141, 0.32);
-      font-size: 0.82rem;
-      color: #e2e8f0;
+      display: none; margin-top: 0.35rem; padding: 0.75rem; border-radius: 12px;
+      background: rgba(7, 15, 26, 0.78); border: 1px solid rgba(244, 213, 141, 0.32); font-size: 0.82rem; color: #e2e8f0;
     }
     .prop-card.expanded .card-details { display: block; }
     .card-details-row { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.25rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
     .card-details-row:last-child { border-bottom: none; }
     .card-details-row span { color: var(--muted); }
     .card-details-row strong { color: var(--gold-light); text-align: right; }
-
     .prop-actions { margin-top: auto; padding-top: 0.55rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 
-    /* Contact & Social Media Section (PNG Icons) */
+    /* Get In Touch & Follow Us */
     .social-section {
       margin-top: 2.25rem;
       background: rgba(13, 27, 46, 0.94);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 1.5rem;
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1.25rem;
       align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
     }
-    .social-section h2 { margin: 0 0 0.25rem; font-size: 1.22rem; color: var(--gold-light); }
-    .social-section p { margin: 0; color: var(--muted); font-size: 0.92rem; }
-    .social-links { display: flex; gap: 0.55rem; flex-wrap: wrap; }
-    .social-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      text-decoration: none;
-      padding: 0.55rem 0.92rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(7, 15, 26, 0.78);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.84rem;
+    .social-section h2 { margin: 0 0 0.45rem; font-size: 1.22rem; color: var(--gold-light); }
+    .touch-list { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .touch-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none;
+      padding: 0.55rem 0.92rem; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(7, 15, 26, 0.78); color: #fff; font-weight: 700; font-size: 0.85rem;
     }
-    .social-pill img {
-      width: 18px;
-      height: 18px;
-      border-radius: 4px;
-      object-fit: contain;
-      background: #fff;
-      padding: 1px;
+    .touch-pill img { width: 18px; height: 18px; border-radius: 4px; object-fit: contain; background: #fff; padding: 1px; }
+    .follow-box { display: flex; flex-direction: column; gap: 0.5rem; }
+    .follow-title { font-size: 0.92rem; font-weight: 700; color: var(--gold-light); }
+    .social-png-row { display: flex; gap: 0.55rem; flex-wrap: wrap; align-items: center; }
+    .social-png-link {
+      width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(7, 15, 26, 0.82); display: grid; place-items: center; text-decoration: none;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .social-pill:hover { border-color: var(--gold-light); color: var(--gold-light); }
+    .social-png-link:hover { transform: translateY(-2px); border-color: var(--gold-light); }
+    .social-png-link img { width: 22px; height: 22px; object-fit: contain; display: block; }
 
     /* Compare Modal */
     .compare-tray { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 50; width: min(540px, 92%); background: #0e223b; border: 1px solid var(--gold); border-radius: 14px; padding: 0.65rem 0.9rem; display: none; align-items: center; justify-content: space-between; gap: 0.75rem; }
@@ -390,20 +282,14 @@
     .cmp-table th, .cmp-table td { padding: 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
     .cmp-table th { color: var(--gold-light); white-space: nowrap; }
 
-    footer.site-footer {
-      margin-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      padding: 1.5rem 0;
-      color: var(--muted);
-      font-size: 0.88rem;
-      text-align: center;
-    }
+    footer.site-footer { margin-top: 1.5rem; border-top: 1px solid var(--border); padding: 1.5rem 0; color: var(--muted); font-size: 0.88rem; text-align: center; }
 
     @media (max-width: 820px) {
       .nav-links { display: none; }
       .topbar { padding-right: 0; }
       .search-bar { grid-template-columns: 1fr; }
       .spotlight-grid { grid-template-columns: 1fr; }
+      .social-section { grid-template-columns: 1fr; }
       .wa-glow-top-right span { display: none; }
       .wa-glow-top-right { padding: 0.35rem; }
       .wa-glow-top-right img { width: 34px; height: 34px; }
@@ -411,14 +297,14 @@
   </style>
 </head>
 <body>
-  <a id="wa-glow-top" class="wa-glow-top-right" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp for reservation and price">
-    <img id="wa-top-png" src="" alt="WhatsApp logo">
-    <span>Reservation &amp; Price</span>
+  <a id="wa-glow-top" class="wa-glow-top-right" href="#" target="_blank" rel="noopener noreferrer" aria-label="Ask discount price on WhatsApp">
+    <img class="png-wa" src="" alt="WhatsApp">
+    <span>Ask Discount Price</span>
   </a>
 
   <section class="sky-hero" id="top">
     <div class="agent-backdrop" id="agent-backdrop">
-      <img id="agent-photo" src="" alt="AI Real Estate Advisor Placeholder">
+      <img id="agent-photo" src="" alt="AI Real Estate Advisor">
     </div>
     <div class="sky-scrim"></div>
 
@@ -450,28 +336,25 @@
     </header>
 
     <div class="container hero-center">
-      <div class="promo-ribbon" id="txt-ribbon">Kazanchis from 15% Down • Other Projects 20% Down • Up to 30% Off (100% Pay)</div>
       <h1 id="txt-title">Own Your Dream Property</h1>
-      <p class="hero-am am-text" id="txt-am">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • ካዛንቺስ ከ15% • ሌሎች 20% • እስከ 30% ቅናሽ</p>
+      <p class="hero-am am-text" id="txt-am">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ</p>
       <p class="hero-sub">
-        <strong>Kazanchis</strong> starts from <strong>15% down payment</strong>; all other off-plan apartments &amp; commercial shops start from <strong>20% down payment</strong>, with <strong>up to 30% discount for 100% payment</strong>.
+        Kazanchis apartment and commercial gated compound. Ask discount price on WhatsApp.
       </p>
 
       <form class="search-bar" role="search" id="search-form">
-        <input id="q-input" type="search" placeholder="Search project, Kazanchis, Sarbet, Ayat, 2BR..." aria-label="Search projects">
+        <input id="q-input" type="search" placeholder="Search Kazanchis, Sarbet, Ayat..." aria-label="Search projects">
         <select id="loc-filter" aria-label="Location"><option value="">Location</option></select>
         <select id="cat-select" aria-label="Category">
           <option value="">Apartments &amp; Shops</option>
           <option value="Apartments">Apartments</option>
-          <option value="Shops">Commercial Shops</option>
-          <option value="Special Offers">Kazanchis 15% / Offers</option>
-          <option value="Full Payment">Up to 30% Off (100% Pay)</option>
+          <option value="Shops">Shops</option>
         </select>
         <button type="submit" id="search-btn" class="btn-search">Search</button>
       </form>
     </div>
 
-    <div style="height:3.6rem;"></div>
+    <div style="height:3.4rem;"></div>
   </section>
 
   <main class="container">
@@ -484,18 +367,16 @@
         <button type="button" class="cat-pill active" data-cat="">All</button>
         <button type="button" class="cat-pill" data-cat="Apartments">Apartments</button>
         <button type="button" class="cat-pill" data-cat="Shops">Shops</button>
-        <button type="button" class="cat-pill" data-cat="Special Offers">15% Kazanchis / Offers</button>
-        <button type="button" class="cat-pill" data-cat="Full Payment">Up to 30% (100% Pay)</button>
       </div>
       <div class="chat-strip">
         <button type="button" id="sync-btn" class="btn-sync">↻ Sync</button>
         <a id="hero-wa" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer">
-          <img class="wa-png" src="" alt="">
+          <img class="png-wa" src="" alt="WhatsApp">
           <span>WhatsApp</span>
         </a>
         <a id="hero-call" class="btn-call" href="tel:+251937103600">📞 Call</a>
         <a id="hero-tg" class="btn-tg" href="#" target="_blank" rel="noopener noreferrer">
-          <img class="tg-png" src="" alt="">
+          <img class="png-tg" src="" alt="Telegram">
           <span>Telegram</span>
         </a>
       </div>
@@ -513,21 +394,26 @@
       <div id="listings-grid" class="listings-grid"></div>
     </section>
 
-    <section class="social-section" id="contact-section" aria-label="Contact Us and Social Media">
+    <section class="social-section" id="contact-section" aria-label="Get in Touch">
       <div>
-        <h2>Contact Us &amp; Social Media</h2>
-        <p>For reservation and price contact us — connect on Telegram, WhatsApp, Call, or your social channels.</p>
+        <h2>Get in Touch</h2>
+        <div class="touch-list">
+          <a id="soc-wa" class="touch-pill" href="#" target="_blank" rel="noopener noreferrer"><img class="png-wa" src="" alt="WhatsApp"><span>WhatsApp</span></a>
+          <a id="soc-tg" class="touch-pill" href="#" target="_blank" rel="noopener noreferrer"><img class="png-tg" src="" alt="Telegram"><span>Telegram</span></a>
+          <a class="touch-pill" href="tel:+251937103600">📞 +251 937 103 600</a>
+          <a class="touch-pill" href="mailto:info@amaregetachew.com">✉ info@amaregetachew.com</a>
+        </div>
       </div>
-      <div class="social-links">
-        <a id="soc-tg" class="social-pill" href="#" target="_blank" rel="noopener noreferrer"><img class="tg-png" src="" alt=""><span>Telegram</span></a>
-        <a id="soc-wa" class="social-pill" href="#" target="_blank" rel="noopener noreferrer"><img class="wa-png" src="" alt=""><span>WhatsApp</span></a>
-        <a id="soc-ig" class="social-pill" href="#" target="_blank" rel="noopener noreferrer"><img class="ig-png" src="" alt=""><span>Instagram</span></a>
-        <a id="soc-tt" class="social-pill" href="#" target="_blank" rel="noopener noreferrer"><img class="tt-png" src="" alt=""><span>TikTok</span></a>
-        <a id="soc-yt" class="social-pill" href="#" target="_blank" rel="noopener noreferrer"><img class="yt-png" src="" alt=""><span>YouTube</span></a>
-        <a id="soc-li" class="social-pill" href="#" target="_blank" rel="noopener noreferrer"><img class="li-png" src="" alt=""><span>LinkedIn</span></a>
-        <a id="soc-fb" class="social-pill" href="#" target="_blank" rel="noopener noreferrer"><img class="fb-png" src="" alt=""><span>Facebook</span></a>
-        <a class="social-pill" href="tel:+251937103600">📞 +251 937 103 600</a>
-        <a class="social-pill" href="mailto:info@amaregetachew.com">✉ Email</a>
+
+      <div class="follow-box">
+        <div class="follow-title">Follow us on</div>
+        <div class="social-png-row">
+          <a id="soc-ig" class="social-png-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img class="png-ig" src="" alt="Instagram"></a>
+          <a id="soc-tt" class="social-png-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img class="png-tt" src="" alt="TikTok"></a>
+          <a id="soc-yt" class="social-png-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img class="png-yt" src="" alt="YouTube"></a>
+          <a id="soc-li" class="social-png-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img class="png-li" src="" alt="LinkedIn"></a>
+          <a id="soc-fb" class="social-png-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img class="png-fb" src="" alt="Facebook"></a>
+        </div>
       </div>
     </section>
   </main>
@@ -559,6 +445,18 @@
   <script>
     const WHATSAPP_NUMBER = '251937103600';
     const PHONE_NUMBER = '+251937103600';
+
+    // Replace these with your hosted PNG URLs when ready
+    const PNG_URLS = {
+      wa: 'https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg',
+      tg: 'https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg',
+      ig: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png',
+      tt: 'https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg',
+      yt: 'https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg',
+      li: 'https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png',
+      fb: 'https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png'
+    };
+
     const SOCIAL_URLS = {
       telegram: 'https://t.me/amaregetachew',
       instagram: '#',
@@ -573,38 +471,26 @@
     const SUPABASE_TABLE = 'properties';
     const FRONT_PAGE_LIMIT = 6;
 
-    // PNG-style icon placeholders (replace with your own PNG URLs anytime)
-    const ICONS = {
-      wa: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="%2325d366"/><path fill="%23fff" d="M46 18a19.5 19.5 0 0 0-30.4 23.5L13 51l9.7-2.5A19.5 19.5 0 0 0 46 18zm-14 30a16 16 0 0 1-8.2-2.2l-.6-.4-5.8 1.5 1.5-5.6-.4-.6A16 16 0 1 1 32 48z"/></svg>',
-      tg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="%231d9bf0"/><path fill="%23fff" d="M47 19 15 31.3c-2.2.9-2.2 2.1-.4 2.7l8.2 2.6 19-12c.9-.6 1.7-.3 1 .3L27.4 36.7l-.6 8.8c.9 0 1.3-.4 1.8-.9l4.3-4.2 8.9 6.6c1.6.9 2.8.4 3.2-1.5L51.9 22c.5-2-.8-2.9-2.2-2.3z"/></svg>',
-      ig: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="%23e1306c"/><rect x="16" y="16" width="32" height="32" rx="9" fill="none" stroke="%23fff" stroke-width="4"/><circle cx="32" cy="32" r="7" fill="none" stroke="%23fff" stroke-width="4"/><circle cx="43" cy="21" r="2.5" fill="%23fff"/></svg>',
-      tt: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="%23111827"/><path fill="%2325f4ee" d="M38 16h6a10 10 0 0 0 6 7v6a16 16 0 0 1-6-1.4V40a12 12 0 1 1-12-12v6a6 6 0 1 0 6 6V16z"/></svg>',
-      yt: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="12" width="56" height="40" rx="12" fill="%23ef4444"/><polygon points="27,22 43,32 27,42" fill="%23fff"/></svg>',
-      li: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="12" fill="%230a66c2"/><rect x="16" y="25" width="7" height="23" fill="%23fff"/><circle cx="19.5" cy="18" r="3.8" fill="%23fff"/><path fill="%23fff" d="M29 25h6.7v3.2h.1c1-1.8 3.3-3.7 6.8-3.7 7.3 0 8.6 4.8 8.6 11V48h-7V36.8c0-2.7-.1-6.1-3.7-6.1-3.7 0-4.3 2.9-4.3 5.9V48h-7V25z"/></svg>',
-      fb: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="%231877f2"/><path fill="%23fff" d="M37 54V35h6.3l1-7.4H37v-4.7c0-2.1.6-3.6 3.7-3.6H45v-6.6c-.7-.1-3-.3-5.7-.3-5.7 0-9.6 3.5-9.6 9.9v5.6H23V35h6.7v19H37z"/></svg>'
-    };
-
-    const AI_ADVISOR_IMG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%230b192c"/><stop offset="55%" stop-color="%23153254"/><stop offset="100%" stop-color="%23091322"/></linearGradient><radialGradient id="glow" cx="50%" cy="42%" r="45%"><stop offset="0%" stop-color="%23dfb55c" stop-opacity="0.35"/><stop offset="100%" stop-color="%230b192c" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="700" fill="url(%23bg)"/><rect width="1200" height="700" fill="url(%23glow)"/><circle cx="600" cy="255" r="105" fill="%23e5be67" fill-opacity="0.22" stroke="%23f4d58d" stroke-opacity="0.55" stroke-width="3"/><path d="M415 620c18-122 92-192 185-192s167 70 185 192" fill="%23f4d58d" fill-opacity="0.16" stroke="%23f4d58d" stroke-opacity="0.45" stroke-width="3"/><text x="600" y="665" text-anchor="middle" fill="%23f4d58d" font-family="Inter,sans-serif" font-size="24" font-weight="700" letter-spacing="4">AI ADVISOR PLACEHOLDER</text></svg>';
+    const AI_ADVISOR_IMG = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"%3E%3Cdefs%3E%3ClinearGradient id="bg" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0%25" stop-color="%230b192c"/%3E%3Cstop offset="55%25" stop-color="%23153254"/%3E%3Cstop offset="100%25" stop-color="%23091322"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="1200" height="700" fill="url(%23bg)"/%3E%3Ccircle cx="600" cy="255" r="105" fill="%23e5be67" fill-opacity="0.22" stroke="%23f4d58d" stroke-width="3"/%3E%3Cpath d="M415 620c18-122 92-192 185-192s167 70 185 192" fill="%23f4d58d" fill-opacity="0.16" stroke="%23f4d58d" stroke-width="3"/%3E%3C/svg%3E';
 
     function aiPropertyImg(title, loc) {
-      const safeTitle = String(title || 'Off-Plan Project').slice(0, 34).replace(/[<>&"]/g, '');
-      const safeLoc = String(loc || 'Addis Ababa').slice(0, 26).replace(/[<>&"]/g, '');
-      return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%230d2138"/><stop offset="100%" stop-color="%231d3f66"/></linearGradient></defs><rect width="800" height="500" fill="url(%23g)"/><rect x="190" y="100" width="170" height="330" rx="10" fill="%23f4d58d" fill-opacity="0.18" stroke="%23f4d58d" stroke-opacity="0.5" stroke-width="2"/><rect x="385" y="65" width="225" height="365" rx="10" fill="%23dfb55c" fill-opacity="0.22" stroke="%23f4d58d" stroke-opacity="0.6" stroke-width="2"/><text x="400" y="468" text-anchor="middle" fill="%23f8fafc" font-family="Inter,sans-serif" font-size="24" font-weight="700">${safeTitle} • ${safeLoc}</text></svg>`;
+      const safeTitle = encodeURIComponent(String(title || 'Property').slice(0, 28));
+      const safeLoc = encodeURIComponent(String(loc || 'Addis Ababa').slice(0, 22));
+      return `data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0%25" stop-color="%230d2138"/%3E%3Cstop offset="100%25" stop-color="%231f426b"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="800" height="500" fill="url(%23g)"/%3E%3Crect x="170" y="95" width="180" height="330" rx="12" fill="%23f4d58d" fill-opacity="0.16" stroke="%23f4d58d" stroke-opacity="0.5" stroke-width="2"/%3E%3Crect x="375" y="65" width="250" height="360" rx="12" fill="%23dfb55c" fill-opacity="0.2" stroke="%23f4d58d" stroke-opacity="0.6" stroke-width="2"/%3E%3Ctext x="400" y="468" text-anchor="middle" fill="%23f8fafc" font-family="Inter,sans-serif" font-size="22" font-weight="700"%3E${safeTitle} • ${safeLoc}%3C/text%3E%3C/svg%3E`;
     }
 
     const FALLBACK = [
       {
         id: 'demo-1',
-        project_name: 'Kazanchis Prime Residence',
+        project_name: 'Kazanchis Residence & Compound',
         location: 'Kazanchis',
         category: 'Apartments',
         bedrooms: 2,
         bathrooms: 2,
         size_m2: 112,
-        is_offer: true,
         price_display: 'PP',
-        amenities: 'Elevators, backup generator, parking, 24/7 security',
-        written_info: 'Kazanchis starts from 15% down payment; up to 30% discount for 100% payment.',
+        amenities: 'Gated compound, elevators, backup generator, parking, 24/7 security',
+        written_info: 'Ask discount price on WhatsApp.',
         photos: []
       }
     ];
@@ -619,117 +505,57 @@
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     const norm = (v) => String(v ?? '').trim().toLowerCase();
     const waUrl = (msg) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-    const tgUrl = (msg) => SOCIAL_URLS.telegram && SOCIAL_URLS.telegram !== '#'
-      ? `${SOCIAL_URLS.telegram}?text=${encodeURIComponent(msg)}`
-      : '#';
+    const tgUrl = (msg) => SOCIAL_URLS.telegram && SOCIAL_URLS.telegram !== '#' ? `${SOCIAL_URLS.telegram}?text=${encodeURIComponent(msg)}` : '#';
     const telUrl = () => `tel:${PHONE_NUMBER}`;
-    const scrollToId = (id) => {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
+    const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-    // Hydrate PNG icons & AI advisor placeholder
+    function setPngs() {
+      const map = { wa: PNG_URLS.wa, tg: PNG_URLS.tg, ig: PNG_URLS.ig, tt: PNG_URLS.tt, yt: PNG_URLS.yt, li: PNG_URLS.li, fb: PNG_URLS.fb };
+      Object.entries(map).forEach(([k, src]) => {
+        document.querySelectorAll(`.png-${k}`).forEach((img) => {
+          img.src = src;
+          img.onerror = () => { img.style.display = 'none'; };
+        });
+      });
+    }
+    setPngs();
+
     document.getElementById('agent-photo').src = AI_ADVISOR_IMG;
-    document.getElementById('wa-top-png').src = ICONS.wa;
-    document.querySelectorAll('.wa-png').forEach((img) => { img.src = ICONS.wa; });
-    document.querySelectorAll('.tg-png').forEach((img) => { img.src = ICONS.tg; });
-    document.querySelectorAll('.ig-png').forEach((img) => { img.src = ICONS.ig; });
-    document.querySelectorAll('.tt-png').forEach((img) => { img.src = ICONS.tt; });
-    document.querySelectorAll('.yt-png').forEach((img) => { img.src = ICONS.yt; });
-    document.querySelectorAll('.li-png').forEach((img) => { img.src = ICONS.li; });
-    document.querySelectorAll('.fb-png').forEach((img) => { img.src = ICONS.fb; });
 
-    const baseMsg = 'Hello Amare Getachew, for reservation and price contact us — Kazanchis 15% down / other projects 20% down / up to 30% discount for 100% payment.';
+    const baseMsg = 'Hello Amare Getachew, please share discount price and availability.';
     document.getElementById('wa-glow-top').href = waUrl(baseMsg);
     document.getElementById('hero-wa').href = waUrl(baseMsg);
     document.getElementById('hero-call').href = telUrl();
     document.getElementById('hero-tg').href = tgUrl(baseMsg);
-    document.getElementById('soc-tg').href = tgUrl(baseMsg);
     document.getElementById('soc-wa').href = waUrl(baseMsg);
+    document.getElementById('soc-tg').href = tgUrl(baseMsg);
     document.getElementById('soc-ig').href = SOCIAL_URLS.instagram;
     document.getElementById('soc-tt').href = SOCIAL_URLS.tiktok;
     document.getElementById('soc-yt').href = SOCIAL_URLS.youtube;
     document.getElementById('soc-li').href = SOCIAL_URLS.linkedin;
     document.getElementById('soc-fb').href = SOCIAL_URLS.facebook;
 
-    function isKazanchis(item) {
-      return norm(item?.location).includes('kazanch') || norm(item?.project_name).includes('kazanch');
-    }
-
-    function getDownPaymentPct(item) {
-      return isKazanchis(item) ? 15 : 20;
-    }
-
-    function getDiscountPct(item) {
-      const raw = Number(item?.full_payment_discount_pct);
-      if (!Number.isFinite(raw) || raw <= 0) return 30;
-      return Math.min(raw, 30);
-    }
-
-    function getBathrooms(item) {
-      if (item?.bathrooms != null && item.bathrooms !== '') return Number(item.bathrooms);
-      if (item?.bedrooms != null && item.bedrooms !== '') return Math.max(1, Number(item.bedrooms));
-      return null;
+    function normalizeCategory(rawCat, bedrooms) {
+      const c = norm(rawCat);
+      if (c.includes('shop') || c.includes('retail') || c.includes('commercial')) return 'Shops';
+      if (c.includes('apart') || bedrooms != null) return 'Apartments';
+      return 'Apartments';
     }
 
     function normalizeRow(row, i) {
-      const photos = Array.isArray(row.photos)
-        ? row.photos
-        : (typeof row.image_url === 'string' && row.image_url ? [row.image_url] : []);
+      const photos = Array.isArray(row.photos) ? row.photos : (typeof row.image_url === 'string' && row.image_url ? [row.image_url] : []);
+      const bedrooms = row.bedrooms ?? row.beds ?? null;
       return {
         ...row,
         id: row.id ?? row.slug ?? `row-${i}`,
-        project_name: row.project_name || row.title || row.name || 'Off-Plan Project',
+        project_name: row.project_name || row.title || row.name || 'Property',
         location: row.location || row.area || row.corridor || 'Addis Ababa',
-        category: row.category || row.property_type || 'Apartments',
-        bedrooms: row.bedrooms ?? row.beds ?? null,
-        bathrooms: row.bathrooms ?? row.baths ?? null,
+        category: normalizeCategory(row.category || row.property_type, bedrooms),
+        bedrooms,
+        bathrooms: row.bathrooms ?? row.baths ?? (bedrooms ? Math.max(1, Number(bedrooms)) : null),
         size_m2: row.size_m2 ?? row.area_m2 ?? null,
         photos
       };
-    }
-
-    const backdrop = document.getElementById('agent-backdrop');
-    window.addEventListener('pointermove', (e) => {
-      if (!backdrop) return;
-      const x = (e.clientX / window.innerWidth - 0.5) * -14;
-      const y = (e.clientY / window.innerHeight - 0.5) * -10;
-      backdrop.style.setProperty('--px', `${x.toFixed(1)}px`);
-      backdrop.style.setProperty('--py', `${y.toFixed(1)}px`);
-    }, { passive: true });
-
-    function bindDynamicCards(container) {
-      if (!container) return;
-      container.querySelectorAll('.prop-card, .spot-card').forEach((card) => {
-        card.addEventListener('pointermove', (e) => {
-          const r = card.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width;
-          const py = (e.clientY - r.top) / r.height;
-          const ry = (px - 0.5) * 7;
-          const rx = (0.5 - py) * 7;
-          card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-          card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-          card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
-          card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
-        });
-        card.addEventListener('pointerleave', () => {
-          card.style.setProperty('--rx', '0deg');
-          card.style.setProperty('--ry', '0deg');
-          card.style.setProperty('--mx', '50%');
-          card.style.setProperty('--my', '50%');
-        });
-        card.addEventListener('click', (e) => {
-          if (e.target.closest('a, button')) return;
-          const key = card.dataset.key;
-          container.querySelectorAll('.prop-card.highlighted').forEach((el) => el.classList.remove('highlighted'));
-          card.classList.add('highlighted');
-          if (key) {
-            if (expandedKeys.has(key)) expandedKeys.delete(key);
-            else expandedKeys.add(key);
-            card.classList.toggle('expanded', expandedKeys.has(key));
-          }
-        });
-      });
     }
 
     function getPhoto(item) {
@@ -745,39 +571,16 @@
       return String(item.id ?? item.slug ?? item.project_name ?? idx);
     }
 
-    function getWrittenInfo(item) {
-      return [item.amenities, item.written_info, item.payment_summary]
-        .map((v) => String(v || '').trim())
-        .filter(Boolean)
-        .join(' • ');
-    }
-
-    function matchesFilter(item, catOverride) {
+    function matchesFilter(item) {
       const qVal = norm(document.getElementById('q-input')?.value);
       const locVal = norm(document.getElementById('loc-filter')?.value);
-      const catVal = catOverride !== undefined ? catOverride : activeCat;
-
       if (qVal) {
-        const hay = norm([
-          item.project_name,
-          item.location,
-          item.category,
-          item.amenities,
-          item.written_info,
-          item.payment_summary,
-          item.bedrooms ? `${item.bedrooms}br` : ''
-        ].join(' '));
+        const hay = norm([item.project_name, item.location, item.category, item.amenities, item.written_info, item.bedrooms ? `${item.bedrooms}br` : ''].join(' '));
         if (!hay.includes(qVal)) return false;
       }
-
       if (locVal && norm(item.location) !== locVal) return false;
-      if (!catVal) return true;
-      const c = norm(item.category);
-      if (catVal === 'Apartments') return c.includes('apart') || item.bedrooms != null;
-      if (catVal === 'Shops') return c.includes('shop') || c.includes('retail') || c.includes('commercial');
-      if (catVal === 'Special Offers') return isKazanchis(item) || Boolean(item.is_offer);
-      if (catVal === 'Full Payment') return getDiscountPct(item) >= 25;
-      return true;
+      if (!activeCat) return true;
+      return item.category === activeCat;
     }
 
     function curateFrontPage(rows) {
@@ -790,51 +593,51 @@
       const curated = [];
       for (const item of rows) {
         const locKey = norm(item.location) || norm(item.project_name);
-        if (!seenLoc.has(locKey)) {
-          seenLoc.add(locKey);
-          curated.push(item);
-        }
+        if (!seenLoc.has(locKey)) { seenLoc.add(locKey); curated.push(item); }
         if (curated.length >= FRONT_PAGE_LIMIT) break;
       }
       return { visible: curated, totalFiltered: rows.length, capped: rows.length > curated.length };
     }
 
+    function bindCardInteractions(container) {
+      if (!container) return;
+      container.querySelectorAll('.prop-card').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a, button')) return;
+          const key = card.dataset.key;
+          container.querySelectorAll('.prop-card.highlighted').forEach((el) => el.classList.remove('highlighted'));
+          card.classList.add('highlighted');
+          if (key) {
+            if (expandedKeys.has(key)) expandedKeys.delete(key);
+            else expandedKeys.add(key);
+            card.classList.toggle('expanded', expandedKeys.has(key));
+          }
+        });
+      });
+    }
+
     function renderSpotlight() {
       const grid = document.getElementById('spotlight-grid');
       if (!grid || !listings.length) return;
-      const item = listings.find((i) => isKazanchis(i)) || listings.find((i) => i.is_offer) || listings[0];
-      const photo = getPhoto(item);
-      const down = getDownPaymentPct(item);
-      const disc = getDiscountPct(item);
-      const msg = `Hello Amare Getachew, for reservation and price contact us — ${item.project_name || 'this featured project'} (${item.location || 'Addis Ababa'}).`;
-
+      const item = listings[0];
+      const msg = `Hello Amare Getachew, ask discount price for ${item.project_name} (${item.location}).`;
       grid.innerHTML = `
-        <div class="spot-card featured" tabindex="0" data-loc="${esc(item.location || '')}">
-          <img src="${esc(photo)}" alt="${esc(item.project_name || '')}" loading="lazy">
+        <div class="spot-card" tabindex="0">
+          <img src="${esc(getPhoto(item))}" alt="${esc(item.project_name)}" loading="lazy">
           <div class="spot-overlay">
-            <strong>${esc(item.project_name || 'Featured Project')}</strong>
-            <span>${esc(item.location || 'Addis Ababa')} • ${down}% Down • Up to ${disc}% Off • For reservation &amp; price contact us</span>
+            <strong>${esc(item.project_name)}</strong>
+            <span>${esc(item.location)} • Ask discount price on WhatsApp</span>
           </div>
         </div>
       `;
-
       const card = grid.querySelector('.spot-card');
-      const activate = () => {
-        card.classList.add('selected');
-        window.open(waUrl(msg), '_blank', 'noopener,noreferrer');
-      };
+      const activate = () => window.open(waUrl(msg), '_blank', 'noopener,noreferrer');
       card.addEventListener('click', activate);
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          activate();
-        }
-      });
-      bindDynamicCards(grid);
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
     }
 
     function renderGrid() {
-      const filtered = listings.filter((i) => matchesFilter(i));
+      const filtered = listings.filter(matchesFilter);
       const { visible: rows, totalFiltered, capped } = curateFrontPage(filtered);
       const grid = document.getElementById('listings-grid');
       const toggleBtn = document.getElementById('toggle-all-btn');
@@ -845,67 +648,59 @@
       }
 
       if (!rows.length) {
-        grid.innerHTML = '<p style="color:var(--muted);">No matching projects found. Tap Reset Filters to view all active properties.</p>';
+        grid.innerHTML = '<p style="color:var(--muted);">No matching projects found. Tap Reset Filters.</p>';
         return;
       }
 
       grid.innerHTML = rows.map((item, idx) => {
         const key = getItemKey(item, idx);
-        const photo = getPhoto(item);
         const bedsLabel = item.bedrooms ? `🛏️ ${esc(item.bedrooms)} BR` : '🏢 Shop';
-        const baths = getBathrooms(item);
-        const bathLabel = baths ? `🚿 ${esc(baths)} Bath` : '🚿 On-site';
+        const bathLabel = item.bathrooms ? `🚿 ${esc(item.bathrooms)} Bath` : '🚿 On-site';
         const sizeLabel = item.size_m2 ? `📐 ${esc(item.size_m2)} m²` : '📐 PP';
-        const down = getDownPaymentPct(item);
-        const disc = getDiscountPct(item);
-        const checked = compareIds.has(key) ? ' active' : '';
         const isOpen = expandedKeys.has(key) ? ' expanded' : '';
-        const infoText = getWrittenInfo(item);
-        const msg = `Hello Amare Getachew, for reservation and price contact us — ${item.project_name || 'this project'} (${item.location || 'Addis Ababa'}).`;
+        const checked = compareIds.has(key) ? ' active' : '';
+        const msg = `Hello Amare Getachew, ask discount price for ${item.project_name} (${item.location}).`;
 
         return `
           <article class="prop-card${isOpen}" data-key="${esc(key)}">
             <div class="prop-media">
-              <img src="${esc(photo)}" alt="${esc(item.project_name || '')}" loading="lazy">
-              <span class="chip">${esc(item.category || 'Property')}</span>
-              <span class="chip">${down}% Down</span>
-              <span class="chip">Up to ${disc}% Off</span>
+              <img src="${esc(getPhoto(item))}" alt="${esc(item.project_name)}" loading="lazy">
+              <span class="chip">${esc(item.category)}</span>
             </div>
             <div class="prop-body">
               <div class="prop-top">
-                <h3>${esc(item.project_name || 'Project')}</h3>
+                <h3>${esc(item.project_name)}</h3>
                 <div class="card-tools">
                   <button type="button" class="cmp-btn detail-btn" data-key="${esc(key)}">${expandedKeys.has(key) ? 'Close' : 'Details'}</button>
                   <button type="button" class="cmp-btn${checked}" data-key="${esc(key)}">${compareIds.has(key) ? 'Added' : 'Compare'}</button>
                 </div>
               </div>
               <div class="spec-strip">
-                <span class="spec-tag">📍 ${esc(item.location || 'Addis Ababa')}</span>
+                <span class="spec-tag">📍 ${esc(item.location)}</span>
                 <span class="spec-tag">${bedsLabel}</span>
                 <span class="spec-tag">${bathLabel}</span>
                 <span class="spec-tag">${sizeLabel}</span>
               </div>
-              ${infoText ? `<p class="prop-meta">${esc(infoText)}</p>` : ''}
-              <p class="prop-price">Price: ${esc(item.price_display || 'PP')} • For reservation and price contact us</p>
+              <p class="prop-price">Ask discount price on WhatsApp</p>
 
               <div class="card-details">
-                <div class="card-details-row"><span>Location</span><strong>${esc(item.location || 'Addis Ababa')}</strong></div>
-                <div class="card-details-row"><span>Category</span><strong>${esc(item.category || 'Property')}</strong></div>
-                <div class="card-details-row"><span>Rooms</span><strong>${item.bedrooms ? `🛏️ ${esc(item.bedrooms)} BR` : '🏢 Shop'} • ${bathLabel}</strong></div>
+                <div class="card-details-row"><span>Location</span><strong>${esc(item.location)}</strong></div>
+                <div class="card-details-row"><span>Category</span><strong>${esc(item.category)}</strong></div>
+                <div class="card-details-row"><span>Rooms</span><strong>${bedsLabel} • ${bathLabel}</strong></div>
                 <div class="card-details-row"><span>Floor Size</span><strong>${sizeLabel}</strong></div>
-                <div class="card-details-row"><span>Down Payment</span><strong>${down}% (${isKazanchis(item) ? 'Kazanchis' : 'Standard'})</strong></div>
-                <div class="card-details-row"><span>100% Payment</span><strong>Up to ${disc}% Off</strong></div>
-                <div class="card-details-row"><span>Amenities</span><strong>${esc(item.amenities || 'On inquiry')}</strong></div>
+                <div class="card-details-row"><span>Amenities</span><strong>${esc(item.amenities || 'Gated compound')}</strong></div>
               </div>
 
               <div class="prop-actions">
-                <a class="btn-wa" href="${waUrl(msg)}" target="_blank" rel="noopener noreferrer"><img src="${ICONS.wa}" alt=""><span>WhatsApp</span></a>
+                <a class="btn-wa" href="${waUrl(msg)}" target="_blank" rel="noopener noreferrer"><img class="png-wa" src="" alt="WhatsApp"><span>WhatsApp</span></a>
                 <a class="btn-call" href="${telUrl()}">📞 Call</a>
               </div>
             </div>
           </article>
         `;
       }).join('');
+
+      setPngs();
 
       grid.querySelectorAll('.detail-btn').forEach((btn) => {
         btn.addEventListener('click', (e) => {
@@ -928,11 +723,11 @@
         });
       });
 
-      bindDynamicCards(grid);
+      bindCardInteractions(grid);
 
       if (statusEl && listings.length > 1) {
         statusEl.textContent = capped
-          ? `Showing ${rows.length} corridor picks on front page (${totalFiltered} active total — tap Show All to expand)`
+          ? `Showing ${rows.length} of ${totalFiltered} active projects`
           : `Showing ${rows.length} of ${totalFiltered} active projects`;
       }
     }
@@ -947,49 +742,29 @@
     function openCompareModal() {
       const items = listings.filter((item, idx) => compareIds.has(getItemKey(item, idx)));
       const body = document.getElementById('compare-body');
-      const title = document.getElementById('modal-title');
       if (!items.length || !body) return;
-      if (title) title.textContent = 'Side-by-Side Comparison';
       const cell = (fn) => items.map((it) => `<td>${esc(fn(it))}</td>`).join('');
       body.innerHTML = `
         <table class="cmp-table">
-          <tr><th>Feature</th>${cell((i) => i.project_name || '-')}</tr>
-          <tr><th>Location</th>${cell((i) => i.location || '-')}</tr>
-          <tr><th>Category</th>${cell((i) => i.category || '-')}</tr>
-          <tr><th>Rooms</th>${cell((i) => `${i.bedrooms ? `🛏️ ${i.bedrooms} BR` : '🏢 Shop'} • ${getBathrooms(i) ? `🚿 ${getBathrooms(i)} Bath` : 'On-site'}`)}</tr>
-          <tr><th>Size</th>${cell((i) => i.size_m2 ? `📐 ${i.size_m2} m²` : 'PP')}</tr>
-          <tr><th>Down Payment</th>${cell((i) => `${getDownPaymentPct(i)}%`)}</tr>
-          <tr><th>100% Pay Discount</th>${cell((i) => `Up to ${getDiscountPct(i)}%`)}</tr>
-          <tr><th>Amenities</th>${cell((i) => i.amenities || '-')}</tr>
-          <tr><th>Project Notes</th>${cell((i) => i.written_info || i.payment_summary || '-')}</tr>
+          <tr><th>Feature</th>${cell((i) => i.project_name)}</tr>
+          <tr><th>Location</th>${cell((i) => i.location)}</tr>
+          <tr><th>Category</th>${cell((i) => i.category)}</tr>
+          <tr><th>Rooms</th>${cell((i) => `${i.bedrooms ? `${i.bedrooms} BR` : 'Shop'} • ${i.bathrooms ? `${i.bathrooms} Bath` : 'On-site'}`)}</tr>
+          <tr><th>Size</th>${cell((i) => i.size_m2 ? `${i.size_m2} m²` : 'PP')}</tr>
+          <tr><th>Pricing</th>${cell(() => 'Ask discount price on WhatsApp')}</tr>
+          <tr><th>Amenities</th>${cell((i) => i.amenities || 'Gated compound')}</tr>
         </table>
       `;
       document.getElementById('compare-modal').classList.add('open');
     }
 
-    document.getElementById('nav-home')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    document.getElementById('nav-buy')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      scrollToId('listings');
-    });
-    document.getElementById('top-explore')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      scrollToId('listings');
-    });
-
+    document.getElementById('nav-home')?.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.getElementById('nav-buy')?.addEventListener('click', (e) => { e.preventDefault(); scrollToId('listings'); });
+    document.getElementById('top-explore')?.addEventListener('click', (e) => { e.preventDefault(); scrollToId('listings'); });
     document.getElementById('open-compare')?.addEventListener('click', openCompareModal);
-    document.getElementById('nav-compare')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (!compareIds.size) compareIds.add(getItemKey(listings[0], 0));
-      openCompareModal();
-    });
+    document.getElementById('nav-compare')?.addEventListener('click', (e) => { e.preventDefault(); if (!compareIds.size) compareIds.add(getItemKey(listings[0], 0)); openCompareModal(); });
     document.getElementById('close-compare')?.addEventListener('click', () => document.getElementById('compare-modal').classList.remove('open'));
-    document.getElementById('compare-modal')?.addEventListener('click', (e) => {
-      if (e.target.id === 'compare-modal') e.currentTarget.classList.remove('open');
-    });
+    document.getElementById('compare-modal')?.addEventListener('click', (e) => { if (e.target.id === 'compare-modal') e.currentTarget.classList.remove('open'); });
     document.getElementById('clear-compare')?.addEventListener('click', () => { compareIds.clear(); updateCompareTray(); renderGrid(); });
 
     document.querySelectorAll('#cat-pills .cat-pill').forEach((pill) => {
@@ -1022,21 +797,10 @@
       renderGrid();
     });
 
-    document.getElementById('toggle-all-btn')?.addEventListener('click', () => {
-      showAllProjects = !showAllProjects;
-      renderGrid();
-    });
-
+    document.getElementById('toggle-all-btn')?.addEventListener('click', () => { showAllProjects = !showAllProjects; renderGrid(); });
     document.getElementById('reset-filters')?.addEventListener('click', () => {
-      activeCat = '';
-      showAllProjects = false;
-      expandedKeys.clear();
-      const q = document.getElementById('q-input');
-      const loc = document.getElementById('loc-filter');
-      const cat = document.getElementById('cat-select');
-      if (q) q.value = '';
-      if (loc) loc.value = '';
-      if (cat) cat.value = '';
+      activeCat = ''; showAllProjects = false; expandedKeys.clear();
+      ['q-input', 'loc-filter', 'cat-select'].forEach((id) => { const el = document.getElementById(id); if (el) el.value = ''; });
       document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.classList.toggle('active', (p.dataset.cat || '') === ''));
       renderGrid();
     });
@@ -1045,13 +809,7 @@
       lang = next;
       document.getElementById('lang-en')?.classList.toggle('active', lang === 'en');
       document.getElementById('lang-am')?.classList.toggle('active', lang === 'am');
-      if (lang === 'am') {
-        document.getElementById('txt-ribbon').textContent = 'ካዛንቺስ 15% • ሌሎች 20% • እስከ 30% ቅናሽ';
-        document.getElementById('txt-title').textContent = 'የህልምዎን ንብረት ይኑሩዎት';
-      } else {
-        document.getElementById('txt-ribbon').textContent = 'Kazanchis from 15% Down • Other Projects 20% Down • Up to 30% Off (100% Pay)';
-        document.getElementById('txt-title').textContent = 'Own Your Dream Property';
-      }
+      document.getElementById('txt-title').textContent = lang === 'am' ? 'የህልምዎን ንብረት ይኑሩዎት' : 'Own Your Dream Property';
     }
     document.getElementById('lang-en')?.addEventListener('click', () => setLang('en'));
     document.getElementById('lang-am')?.addEventListener('click', () => setLang('am'));
@@ -1062,8 +820,7 @@
       if (statusEl) statusEl.textContent = 'Syncing live projects...';
       const endpoints = [
         `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*&order=created_at.desc`,
-        `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*`,
-        `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?active=eq.true&select=*`
+        `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*`
       ];
       const headerSets = [
         { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, Accept: 'application/json' },
@@ -1071,18 +828,14 @@
       ];
 
       let rows = null;
-      let lastStatus = '';
       for (const url of endpoints) {
         for (const headers of headerSets) {
           try {
             const res = await fetch(url, { headers, cache: 'no-store' });
-            lastStatus = String(res.status);
             if (res.ok) {
               const data = await res.json();
               if (Array.isArray(data) && data.length) {
-                rows = data
-                  .filter((r) => r.active !== false && r.is_active !== false)
-                  .map(normalizeRow);
+                rows = data.filter((r) => r.active !== false && r.is_active !== false).map(normalizeRow);
                 if (rows.length) break;
               }
             }
@@ -1095,14 +848,10 @@
 
       if (rows && rows.length) {
         listings = rows;
-        if (statusEl) statusEl.textContent = `Synced ${rows.length} live projects from Supabase`;
+        if (statusEl) statusEl.textContent = `Synced ${rows.length} active projects`;
       } else {
         listings = FALLBACK.map(normalizeRow);
-        if (statusEl) {
-          statusEl.textContent = lastStatus
-            ? `Showing AI preview (Supabase returned ${lastStatus} / empty RLS — check anon SELECT policy)`
-            : 'Showing AI preview (offline)';
-        }
+        if (statusEl) statusEl.textContent = 'Showing AI preview';
       }
 
       const locs = [...new Set(listings.map((i) => String(i.location || '').trim()).filter(Boolean))].sort();
@@ -1117,7 +866,6 @@
     }
 
     document.getElementById('sync-btn')?.addEventListener('click', loadSupabase);
-
     renderSpotlight();
     renderGrid();
     loadSupabase();
