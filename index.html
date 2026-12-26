@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="canonical" href="https://www.amaregetachew.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <title>Amare Getachew – Real Estate Investment Advisor | 15% Down Payment</title>
-  <meta name="description" content="Own and compare off-plan apartments and commercial shops in Addis Ababa from 15% down payment with Amare Getachew.">
+  <title>Amare Getachew – Real Estate Investment Advisor | 15% Down &amp; Up to 35% Off (100% Pay)</title>
+  <meta name="description" content="Own and compare off-plan apartments and commercial shops in Addis Ababa from 15% down payment or up to 35% discount for 100% payment with Amare Getachew.">
   <meta name="author" content="Amare Getachew">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Amare Getachew Real Estate">
@@ -18,7 +18,6 @@
   <style>
     :root {
       --navy: #0a1626;
-      --navy-glass: rgba(11, 24, 42, 0.72);
       --gold: #dfb55c;
       --gold-light: #f4d58d;
       --gold-dark: #b38934;
@@ -81,37 +80,17 @@
     }
 
     /* Top Bar */
-    .topbar {
-      position: relative;
-      z-index: 5;
-      padding: 0.95rem 0;
-    }
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.8rem;
-      flex-wrap: wrap;
-    }
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      text-decoration: none;
-      color: #fff;
-    }
+    .topbar { position: relative; z-index: 5; padding: 0.95rem 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
+    .brand-wrap { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #fff; }
     .brand-mark {
-      width: 40px; height: 40px;
-      border-radius: 10px;
-      border: 1.5px solid var(--gold-light);
-      display: grid; place-items: center;
-      font-family: "Playfair Display", Georgia, serif;
-      font-weight: 700; color: var(--gold-light);
+      width: 40px; height: 40px; border-radius: 10px;
+      border: 1.5px solid var(--gold-light); display: grid; place-items: center;
+      font-family: "Playfair Display", Georgia, serif; font-weight: 700; color: var(--gold-light);
       background: rgba(7, 15, 26, 0.65);
     }
     .brand-title { font-weight: 800; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1; }
     .brand-sub { font-size: 0.72rem; color: var(--gold-light); letter-spacing: 0.12em; text-transform: uppercase; }
-
     .nav-right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
     .nav-links { display: flex; gap: 1rem; font-size: 0.9rem; font-weight: 500; }
     .nav-links a { color: #f1f5f9; text-decoration: none; }
@@ -124,126 +103,62 @@
     .lang-toggle button { border: none; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; font-size: 0.78rem; }
     .lang-toggle button.active { color: var(--gold-light); }
     .btn-explore {
-      text-decoration: none;
-      padding: 0.58rem 1.15rem;
-      border-radius: 8px;
+      text-decoration: none; padding: 0.58rem 1.15rem; border-radius: 8px;
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: var(--navy);
-      font-weight: 800;
-      font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      color: var(--navy); font-weight: 800; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
       box-shadow: 0 8px 22px rgba(223, 181, 92, 0.3);
     }
 
     /* Center Hero Copy + Frosted Search Bar */
-    .hero-center {
-      position: relative;
-      z-index: 4;
-      text-align: center;
-      padding: 1.5rem 0 1.4rem;
+    .hero-center { position: relative; z-index: 4; text-align: center; padding: 1.5rem 0 1.4rem; }
+    .promo-ribbon {
+      display: inline-block; margin-bottom: 0.65rem; padding: 0.28rem 0.85rem; border-radius: 999px;
+      background: rgba(9, 20, 35, 0.82); border: 1px solid var(--gold-light);
+      color: var(--gold-light); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
     }
     .hero-center h1 {
-      margin: 0;
-      font-size: clamp(2.25rem, 6vw, 4rem);
-      font-weight: 800;
-      line-height: 1.06;
-      letter-spacing: -0.02em;
+      margin: 0; font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.02em;
       text-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
-    .hero-am {
-      margin: 0.5rem auto 0.25rem;
-      color: var(--gold-light);
-      font-weight: 700;
-      font-size: 1rem;
-    }
+    .hero-am { margin: 0.5rem auto 0.25rem; color: var(--gold-light); font-weight: 700; font-size: 1rem; }
     .hero-sub {
-      margin: 0 auto 1.25rem;
-      max-width: 56ch;
-      color: #e2e8f0;
-      font-size: 1rem;
+      margin: 0 auto 1.25rem; max-width: 62ch; color: #e2e8f0; font-size: 1rem;
       text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
     }
     .search-bar {
-      width: min(760px, 100%);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.1fr 1fr auto;
-      gap: 0.55rem;
-      padding: 0.55rem;
-      border-radius: 12px;
-      background: rgba(9, 20, 35, 0.72);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      width: min(780px, 100%); margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr auto; gap: 0.55rem;
+      padding: 0.55rem; border-radius: 12px; background: rgba(9, 20, 35, 0.72); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
     .search-bar select, .search-bar input {
-      width: 100%;
-      padding: 0.72rem 0.85rem;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      font-size: 0.92rem;
-      outline: none;
+      width: 100%; padding: 0.72rem 0.85rem; border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 0.92rem; outline: none;
     }
     .search-bar option { background: #0d1f36; color: #fff; }
     .btn-search {
-      border: none;
-      border-radius: 8px;
-      padding: 0.72rem 1.4rem;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: var(--navy);
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
+      border: none; border-radius: 8px; padding: 0.72rem 1.4rem;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); font-weight: 800; font-size: 0.92rem; cursor: pointer;
     }
 
-    /* 3-Card Overlapping Spotlight Row (Center Card Featured) */
-    .spotlight-wrap {
-      position: relative;
-      z-index: 6;
-      margin-top: -3.2rem;
-      padding-bottom: 1.25rem;
-    }
-    .spotlight-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.9rem;
-      align-items: center;
-    }
+    /* 3-Card Overlapping Spotlight Row */
+    .spotlight-wrap { position: relative; z-index: 6; margin-top: -3.2rem; padding-bottom: 1.25rem; }
+    .spotlight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; align-items: center; }
     .spot-card {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(244, 213, 141, 0.45);
-      background: #0d1e34;
-      aspect-ratio: 16 / 10.5;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
-      cursor: pointer;
-      transition: transform 0.28s ease;
+      position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(244, 213, 141, 0.45);
+      background: #0d1e34; aspect-ratio: 16 / 10.5; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5); cursor: pointer; transition: transform 0.28s ease;
     }
-    .spot-card.featured {
-      transform: scale(1.05);
-      z-index: 2;
-      border-color: var(--gold-light);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
-    }
+    .spot-card.featured { transform: scale(1.05); z-index: 2; border-color: var(--gold-light); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65); }
     .spot-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .spot-overlay {
       position: absolute; inset: 0;
       background: linear-gradient(to top, rgba(6, 13, 24, 0.92) 0%, rgba(6, 13, 24, 0.12) 60%, transparent 100%);
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 0.85rem;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 0.85rem;
     }
     .spot-overlay strong { font-size: 0.98rem; color: #fff; }
-    .spot-overlay span { font-size: 0.82rem; color: var(--gold-light); font-weight: 700; }
+    .spot-overlay span { font-size: 0.8rem; color: var(--gold-light); font-weight: 700; }
 
     /* Quick Category Filter & Direct Chat Strip */
-    .controls-row {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 0.75rem; flex-wrap: wrap; margin: 1.15rem 0 0.95rem;
-    }
+    .controls-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin: 1.15rem 0 0.95rem; }
     .cat-pills { display: flex; gap: 0.45rem; overflow-x: auto; scrollbar-width: none; }
     .cat-pills::-webkit-scrollbar { display: none; }
     .cat-pill {
@@ -261,11 +176,8 @@
 
     /* Full Supabase Comparison Grid */
     .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
-    .prop-card {
-      background: rgba(13, 27, 46, 0.85); border: 1px solid rgba(244, 213, 141, 0.24);
-      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
-    }
-    .prop-media { position: relative; height: 175px; background: #10243d; display: flex; align-items: flex-end; gap: 0.4rem; padding: 0.75rem; }
+    .prop-card { background: rgba(13, 27, 46, 0.85); border: 1px solid rgba(244, 213, 141, 0.24); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .prop-media { position: relative; height: 175px; background: #10243d; display: flex; align-items: flex-end; gap: 0.4rem; padding: 0.75rem; flex-wrap: wrap; }
     .prop-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .prop-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,13,24,0.88), transparent 55%); }
     .chip { position: relative; z-index: 2; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.24rem 0.58rem; border-radius: 999px; background: rgba(9,19,33,0.85); border: 1px solid var(--border); color: var(--gold-light); }
@@ -332,17 +244,19 @@
     </header>
 
     <div class="container hero-center">
+      <div class="promo-ribbon" id="txt-ribbon">15% Down Payment • Up to 35% Discount for 100% Payment</div>
       <h1 id="txt-title">Own Your Dream Property</h1>
-      <p class="hero-am am-text">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • ከ15% ቅድመ ክፍያ</p>
-      <p class="hero-sub">Start investing today from <strong>15% down payment</strong> on off-plan apartments and commercial shops in Addis Ababa.</p>
+      <p class="hero-am am-text" id="txt-am">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • ከ15% ቅድመ ክፍያ • እስከ 35% ቅናሽ ለ100% ክፍያ</p>
+      <p class="hero-sub">Start investing today from <strong>15% down payment</strong> on off-plan apartments &amp; commercial shops, or unlock <strong>up to 35% discount for 100% payment</strong>.</p>
 
       <div class="search-bar" role="search">
         <select id="loc-filter" aria-label="Location"><option value="">Location</option></select>
         <select id="cat-select" aria-label="Category">
-          <option value="">Apartments &amp; Shops (15%)</option>
+          <option value="">Apartments &amp; Shops (15% / 35%)</option>
           <option value="Apartments">Apartments</option>
           <option value="Shops">Commercial Shops</option>
-          <option value="Special Offers">15% Special Offers</option>
+          <option value="Special Offers">15% Offers</option>
+          <option value="Full Payment">Up to 35% Off (100% Pay)</option>
         </select>
         <button type="button" id="search-btn" class="btn-search">Search</button>
       </div>
@@ -362,6 +276,7 @@
         <button type="button" class="cat-pill" data-cat="Apartments">Apartments</button>
         <button type="button" class="cat-pill" data-cat="Shops">Shops</button>
         <button type="button" class="cat-pill" data-cat="Special Offers">15% Offers</button>
+        <button type="button" class="cat-pill" data-cat="Full Payment">Up to 35% (100% Pay)</button>
       </div>
       <div class="chat-strip">
         <a id="hero-wa" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
@@ -398,9 +313,9 @@
     const SUPABASE_URL = 'https://wytudirswupnjhkkzrls.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_7l-22dfmFNAfwg6OBOWYpA_ZfcEofQJ';
     const FALLBACK = [
-      { id: '1', project_name: 'Luxury Villa / Residence', location: 'Sarbet', category: 'Apartments', bedrooms: 3, size_m2: 165, down_payment_pct: 15, is_offer: true, price_display: 'From 15% Down • Ask Price', photos: [] },
-      { id: '2', project_name: 'Kazanchis Commercial Shops', location: 'Kazanchis', category: 'Shops', bedrooms: null, size_m2: 64, down_payment_pct: 15, is_offer: true, price_display: 'From 15% Down • Ask Price', photos: [] },
-      { id: '3', project_name: 'Megenagna Sky Units', location: 'Megenagna', category: 'Apartments', bedrooms: 2, size_m2: 118, down_payment_pct: 15, is_offer: false, price_display: 'From 15% Down • Ask Price', photos: [] }
+      { id: '1', project_name: 'Luxury Villa / Residence', location: 'Sarbet', category: 'Apartments', bedrooms: 3, size_m2: 165, down_payment_pct: 15, full_payment_discount_pct: 35, is_offer: true, price_display: '15% Down • Up to 35% Off (100% Pay)', photos: [] },
+      { id: '2', project_name: 'Kazanchis Commercial Shops', location: 'Kazanchis', category: 'Shops', bedrooms: null, size_m2: 64, down_payment_pct: 15, full_payment_discount_pct: 35, is_offer: true, price_display: '15% Down • Up to 35% Off (100% Pay)', photos: [] },
+      { id: '3', project_name: 'Megenagna Sky Units', location: 'Megenagna', category: 'Apartments', bedrooms: 2, size_m2: 118, down_payment_pct: 15, full_payment_discount_pct: 35, is_offer: false, price_display: '15% Down • Up to 35% Off (100% Pay)', photos: [] }
     ];
 
     let listings = FALLBACK, activeCat = '';
@@ -411,11 +326,10 @@
     const waUrl = (msg) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     const tgUrl = (msg) => `${TELEGRAM_URL}?text=${encodeURIComponent(msg)}`;
 
-    const baseMsg = 'Hello Amare Getachew, I want to start investing today from 15% down payment on apartments and shops.';
+    const baseMsg = 'Hello Amare Getachew, I want details on 15% down payment AND up to 35% discount for 100% payment.';
     document.getElementById('hero-wa').href = waUrl(baseMsg);
     document.getElementById('hero-tg').href = tgUrl(baseMsg);
 
-    // Subtle pointer parallax on the agent portrait backdrop
     const backdrop = document.getElementById('agent-backdrop');
     window.addEventListener('pointermove', (e) => {
       const x = (e.clientX / window.innerWidth - 0.5) * -14;
@@ -429,113 +343,3 @@
         const p = item.photos[0];
         if (typeof p === 'string' && /^https?:\/\//i.test(p)) return p;
         if (p && typeof p.url === 'string' && /^https?:\/\//i.test(p.url)) return p.url;
-      }
-      return 'amare-getachew.jpg';
-    }
-
-    function renderSpotlight() {
-      const top3 = listings.slice(0, 3);
-      document.getElementById('spotlight-grid').innerHTML = top3.map((item, idx) => `
-        <article class="spot-card ${idx === 1 ? 'featured' : ''}" data-cmp="${esc(item.id)}">
-          <img src="${esc(getPhoto(item))}" alt="${esc(item.project_name)}" onerror="this.src='amare-getachew.jpg'">
-          <div class="spot-overlay">
-            <strong>${esc(item.project_name)}</strong>
-            <span>${esc(item.location || 'Addis Ababa')} • ${esc(item.down_payment_pct ?? 15)}% Down</span>
-          </div>
-        </article>
-      `).join('');
-      document.querySelectorAll('.spot-card').forEach((c) => c.addEventListener('click', () => toggleCompare(c.dataset.cmp)));
-    }
-
-    function renderGrid() {
-      const loc = norm(document.getElementById('loc-filter').value);
-      const filtered = listings.filter((item) =>
-        (!loc || norm(item.location) === loc) &&
-        (!activeCat || (activeCat === 'Special Offers' ? Boolean(item.is_offer) : norm(item.category) === norm(activeCat)))
-      );
-      document.getElementById('listings-grid').innerHTML = filtered.map((item) => {
-        const dp = item.down_payment_pct ?? 15;
-        const msg = `Hello Amare, I want the ${dp}% down plan for ${item.project_name} in ${item.location || 'Addis Ababa'}.`;
-        const sel = compareIds.has(String(item.id));
-        return `<article class="prop-card">
-          <div class="prop-media">
-            <img src="${esc(getPhoto(item))}" alt="${esc(item.project_name)}" loading="lazy" onerror="this.style.opacity='0.2'">
-            <span class="chip">${esc(item.location || 'Addis Ababa')}</span>
-            <span class="chip">${esc(dp)}% Down</span>
-          </div>
-          <div class="prop-body">
-            <div class="prop-top">
-              <h3>${esc(item.project_name)}</h3>
-              <button type="button" class="cmp-btn ${sel ? 'active' : ''}" data-cmp="${esc(item.id)}">${sel ? '✓ Compare' : '+ Compare'}</button>
-            </div>
-            <p class="prop-meta">${[item.category || 'Off-Plan', item.bedrooms ? `${item.bedrooms} BR` : '', item.size_m2 ? `~${item.size_m2} m²` : ''].filter(Boolean).join(' • ')}</p>
-            <p class="prop-price">${esc(item.price_display || 'Ask Price on WhatsApp')}</p>
-            <div class="prop-actions">
-              <a style="background:var(--wa);color:#052211;" href="${waUrl(msg)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              <a style="background:var(--tg);color:#fff;" href="${tgUrl(msg)}" target="_blank" rel="noopener noreferrer">Telegram</a>
-            </div>
-          </div>
-        </article>`;
-      }).join('');
-      document.querySelectorAll('.prop-card [data-cmp]').forEach((b) => b.addEventListener('click', () => toggleCompare(b.dataset.cmp)));
-    }
-
-    function toggleCompare(id) {
-      const k = String(id);
-      if (compareIds.has(k)) compareIds.delete(k);
-      else { if (compareIds.size >= 3) return alert('Max 3 projects.'); compareIds.add(k); }
-      document.getElementById('compare-tray').classList.toggle('visible', compareIds.size > 0);
-      document.getElementById('compare-count').textContent = `${compareIds.size} selected to compare`;
-      renderGrid();
-    }
-
-    function openCompare() {
-      const items = listings.filter((x) => compareIds.has(String(x.id)));
-      const cols = (items.length ? items : listings.slice(0, 2));
-      document.getElementById('compare-body').innerHTML = `<div style="overflow-x:auto;"><table class="cmp-table"><thead><tr><th>Metric</th>${cols.map((i) => `<th>${esc(i.project_name)}</th>`).join('')}</tr></thead><tbody><tr><th>Location</th>${cols.map((i) => `<td>${esc(i.location || 'Addis Ababa')}</td>`).join('')}</tr><tr><th>Category</th>${cols.map((i) => `<td>${esc(i.category || 'Off-Plan')}</td>`).join('')}</tr><tr><th>Down Payment</th>${cols.map((i) => `<td>${esc(i.down_payment_pct ?? 15)}%</td>`).join('')}</tr><tr><th>Size</th>${cols.map((i) => `<td>${i.size_m2 ? `~${esc(i.size_m2)} m²` : 'On request'}</td>`).join('')}</tr></tbody></table></div>`;
-      document.getElementById('compare-modal').classList.add('open');
-    }
-
-    async function loadSupabase() {
-      try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/properties?active=eq.true&select=id,project_name,category,location,bedrooms,size_m2,down_payment_pct,is_offer,price_display,photos&order=id.desc`, {
-          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
-        });
-        if (res.ok) {
-          const rows = await res.json();
-          if (Array.isArray(rows) && rows.length) listings = rows;
-        }
-      } catch (_) {}
-      const locs = [...new Set(listings.map((i) => String(i.location || '').trim()).filter(Boolean))].sort();
-      document.getElementById('loc-filter').innerHTML = '<option value="">Location</option>' + locs.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
-      renderSpotlight();
-      renderGrid();
-    }
-
-    document.getElementById('lang-en').addEventListener('click', () => {
-      document.getElementById('lang-en').classList.add('active');
-      document.getElementById('lang-am').classList.remove('active');
-      document.getElementById('txt-title').textContent = 'Own Your Dream Property';
-    });
-    document.getElementById('lang-am').addEventListener('click', () => {
-      document.getElementById('lang-am').classList.add('active');
-      document.getElementById('lang-en').classList.remove('active');
-      document.getElementById('txt-title').textContent = 'የህልም ንብረትዎን ባለቤት ይሁኑ';
-    });
-    document.getElementById('cat-select').addEventListener('change', (e) => { activeCat = e.target.value; renderGrid(); });
-    document.getElementById('loc-filter').addEventListener('change', renderGrid);
-    document.getElementById('search-btn').addEventListener('click', () => { renderGrid(); document.getElementById('listings').scrollIntoView({ behavior: 'smooth' }); });
-    document.querySelectorAll('.cat-pill').forEach((p) => p.addEventListener('click', () => {
-      activeCat = p.dataset.cat;
-      document.querySelectorAll('.cat-pill').forEach((x) => x.classList.toggle('active', x === p));
-      renderGrid();
-    }));
-    document.getElementById('nav-compare').addEventListener('click', (e) => { e.preventDefault(); openCompare(); });
-    document.getElementById('open-compare').addEventListener('click', openCompare);
-    document.getElementById('clear-compare').addEventListener('click', () => { compareIds.clear(); document.getElementById('compare-tray').classList.remove('visible'); renderGrid(); });
-    document.getElementById('close-compare').addEventListener('click', () => document.getElementById('compare-modal').classList.remove('open'));
-
-    loadSupabase();
-  </script>
-</body>
-</html>
