@@ -272,6 +272,7 @@
             <a href="#listings">Buy</a>
             <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
+            <a href="faq.html">FAQ</a>
             <a href="#compare-modal" id="nav-compare">Compare</a>
           </nav>
           <div class="lang-toggle">
@@ -363,7 +364,7 @@
 
   <footer>
     <div class="container">
-      &copy; 2026 አማረ ጌታቸው • <a href="about.html" style="color:var(--gold-light);">About</a> • <a href="contact.html" style="color:var(--gold-light);">Contact</a>
+      &copy; 2026 አማረ ጌታቸው • <a href="about.html" style="color:var(--gold-light);">About</a> • <a href="contact.html" style="color:var(--gold-light);">Contact</a> • <a href="faq.html" style="color:var(--gold-light);">FAQ</a>
     </div>
   </footer>
 
@@ -496,8 +497,7 @@
           <tr><th>${h[0]}</th>${cell((i) => i.project_name)}</tr>
           <tr><th>${h[1]}</th>${cell((i) => i.location)}</tr>
           <tr><th>${h[2]}</th>${cell((i) => i.category === 'Shops' ? t.catShop : t.catApt)}</tr>
-          <tr><th>${h[3]}</th>${cell((i) => `${i.bedrooms ? `${i.bedrooms} ${lang === 'am' ? 'መኝታ' : 'BR'}` : (lang === 'am' ? 'ሱቅ' : 'Shop')} • ${i.bathrooms ? `${i.bathrooms} ${lang === 'am' ? 'መታጠቢያ' : 'Bath'}` : (lang === 'am' ? 'በግቢው' : 'On-site')}`)}</tr>
-          <tr><th>${h[4]}</th>${cell((i) => i.size_m2 ? `${i.size_m2} m²` : 'PP')}</tr>
+          <tr><th>${h[3]}</th>${cell((i) => `${i.bedrooms ? `${i.bedrooms} ${lang === 'am' ? 'መኝታ' : 'BR'}` : (lang === 'am' ? 'ሱቅ' : 'Shop')} • ${i.bathrooms ? `${i.bathrooms} ${lang === 'am' ? 'መታጠቢያ' : 'Bath'}` : (lang === 'am' ? 'በግቢው' : 'On-site')}`)}</tr> <tr><th>${h[4]}</th>${cell((i) => i.size_m2 ? `${i.size_m2} m²` : 'PP')}</tr>
           <tr><th>${h[5]}</th>${cell(() => t.askPrice)}</tr>
         </table>`;
       document.getElementById('compare-modal').classList.add('open');
@@ -534,181 +534,4 @@
         const size = item.size_m2 ? `📐 ${esc(item.size_m2)} m²` : '📐 PP';
         const open = expanded.has(key) ? ' expanded' : '';
         const checked = compareIds.has(key) ? ' active' : '';
-        const msg = `Hello Amare Getachew, ask discount price for ${item.project_name} (${item.location}).`;
-        return `
-          <article class="prop-card${open}" data-key="${esc(key)}">
-            <div class="prop-media">
-              <img src="${esc(photo)}" alt="${esc(item.project_name)}" loading="lazy" onerror="this.src='${KAZANCHIS_IMG}'">
-              <span class="chip">${esc(item.category === 'Shops' ? t.catShop : t.catApt)}</span>
-            </div>
-            <div class="prop-body">
-              <div class="prop-top">
-                <h3>${esc(item.project_name)}</h3>
-                <div class="card-tools">
-                  <button type="button" class="cmp-btn detail-btn" data-key="${esc(key)}">${expanded.has(key) ? t.close : t.details}</button>
-                  <button type="button" class="cmp-btn compare-btn${checked}" data-key="${esc(key)}">${compareIds.has(key) ? t.added : t.cmp}</button>
-                </div>
-              </div>
-              <div class="spec-strip">
-                <span class="spec-tag">📍 ${esc(item.location)}</span>
-                <span class="spec-tag">${beds}</span>
-                <span class="spec-tag">${baths}</span>
-                <span class="spec-tag">${size}</span>
-              </div>
-              <p class="prop-price">${t.askPrice}</p>
-              <div class="card-details">
-                <div class="card-details-row"><span>${t.locAll}</span><strong>${esc(item.location)}</strong></div>
-                <div class="card-details-row"><span>${lang === 'am' ? 'አገልግሎቶች' : 'Amenities'}</span><strong>${esc(item.amenities || (lang === 'am' ? 'የተጠበቀ ግቢ' : 'Gated compound'))}</strong></div>
-              </div>
-              <div class="prop-actions">
-                <a class="btn-wa" href="${waUrl(msg)}" target="_blank" rel="noopener noreferrer"><img class="png-wa" src="" alt="WhatsApp"><span>${t.wa}</span></a>
-                <a class="btn-call" href="tel:+251937103600">📞 ${t.call}</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      setPngs();
-      grid.querySelectorAll('.prop-card').forEach((card) => {
-        card.addEventListener('click', (e) => {
-          if (e.target.closest('a,button')) return;
-          const k = card.dataset.key;
-          grid.querySelectorAll('.prop-card.highlighted').forEach((el) => el.classList.remove('highlighted'));
-          card.classList.add('highlighted');
-          if (expanded.has(k)) expanded.delete(k); else expanded.add(k);
-          card.classList.toggle('expanded', expanded.has(k));
-        });
-      });
-      grid.querySelectorAll('.detail-btn').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const k = btn.dataset.key;
-          if (expanded.has(k)) expanded.delete(k); else expanded.add(k);
-          renderGrid();
-        });
-      });
-      grid.querySelectorAll('.compare-btn').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const k = btn.dataset.key;
-          if (compareIds.has(k)) compareIds.delete(k);
-          else if (compareIds.size < 4) compareIds.add(k);
-          updateCompareTray();
-          renderGrid();
-        });
-      });
-      if (statusEl) {
-        statusEl.textContent = lang === 'am'
-          ? `ከ${filtered.length} ንቁ ፕሮጀክቶች ${rows.length} እየታዩ ነው`
-          : `Showing ${rows.length} of ${filtered.length} active projects`;
-      }
-    }
-
-    function applyLanguage() {
-      const t = I18N[lang];
-      document.documentElement.lang = lang === 'am' ? 'am' : 'en';
-      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
-      document.getElementById('lang-am').classList.toggle('active', lang === 'am');
-      document.getElementById('txt-role').textContent = t.role;
-      document.getElementById('txt-explore').textContent = t.explore;
-      document.getElementById('txt-title').textContent = t.title;
-      document.getElementById('txt-sub').textContent = t.sub;
-      document.getElementById('txt-advisor-note').textContent = t.advisorNote;
-      document.getElementById('q-input').placeholder = t.searchPh;
-      document.getElementById('txt-search').textContent = t.searchBtn;
-      document.getElementById('txt-wa-top').textContent = t.waTop;
-      document.getElementById('txt-touch').textContent = t.touch;
-      document.getElementById('txt-follow').textContent = t.follow;
-      document.getElementById('modal-title').textContent = t.modalTitle;
-      document.getElementById('open-compare').textContent = t.openCmp;
-      document.getElementById('clear-compare').textContent = t.clearCmp;
-      document.querySelectorAll('.lbl-wa').forEach((el) => { el.textContent = t.wa; });
-      document.querySelectorAll('.lbl-call').forEach((el) => { el.textContent = t.call; });
-      document.querySelectorAll('.lbl-tg').forEach((el) => { el.textContent = t.tg; });
-      document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => {
-        const c = p.dataset.cat;
-        p.textContent = c === 'Apartments' ? t.catApt : c === 'Shops' ? t.catShop : t.allPill;
-      });
-      const sel = document.getElementById('cat-select');
-      const cur = sel.value;
-      sel.innerHTML = `<option value="">${t.catAll}</option><option value="Apartments">${t.catApt}</option><option value="Shops">${t.catShop}</option>`;
-      sel.value = cur;
-      const locEl = document.getElementById('loc-filter');
-      if (locEl && locEl.options.length) locEl.options[0].textContent = t.locAll;
-      updateCompareTray();
-      renderGrid();
-    }
-
-    document.getElementById('lang-en').addEventListener('click', () => { lang = 'en'; applyLanguage(); });
-    document.getElementById('lang-am').addEventListener('click', () => { lang = 'am'; applyLanguage(); });
-    document.getElementById('open-compare').addEventListener('click', openCompareModal);
-    document.getElementById('nav-compare').addEventListener('click', (e) => {
-      e.preventDefault();
-      if (!compareIds.size && listings.length) compareIds.add(getItemKey(listings[0], 0));
-      updateCompareTray();
-      openCompareModal();
-    });
-    document.getElementById('close-compare').addEventListener('click', () => document.getElementById('compare-modal').classList.remove('open'));
-    document.getElementById('compare-modal').addEventListener('click', (e) => { if (e.target.id === 'compare-modal') e.currentTarget.classList.remove('open'); });
-    document.getElementById('clear-compare').addEventListener('click', () => { compareIds.clear(); updateCompareTray(); renderGrid(); });
-
-    document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.addEventListener('click', () => {
-      document.querySelectorAll('#cat-pills .cat-pill').forEach((x) => x.classList.remove('active'));
-      p.classList.add('active');
-      activeCat = p.dataset.cat || '';
-      document.getElementById('cat-select').value = activeCat;
-      renderGrid();
-    }));
-    document.getElementById('search-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      activeCat = document.getElementById('cat-select').value;
-      renderGrid();
-      document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
-    });
-    document.getElementById('q-input').addEventListener('input', renderGrid);
-    document.getElementById('loc-filter').addEventListener('change', renderGrid);
-    document.getElementById('cat-select').addEventListener('change', (e) => { activeCat = e.target.value; renderGrid(); });
-    document.getElementById('toggle-all-btn').addEventListener('click', () => { showAll = !showAll; renderGrid(); });
-    document.getElementById('reset-filters').addEventListener('click', () => {
-      activeCat = ''; showAll = false; expanded.clear();
-      ['q-input', 'loc-filter', 'cat-select'].forEach((id) => { document.getElementById(id).value = ''; });
-      document.querySelectorAll('#cat-pills .cat-pill').forEach((x) => x.classList.toggle('active', x.dataset.cat === ''));
-      renderGrid();
-    });
-
-    async function loadSupabase() {
-      if (statusEl) statusEl.textContent = I18N[lang].sync;
-      try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*&order=created_at.desc`, {
-          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, Accept: 'application/json' },
-          cache: 'no-store'
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length) {
-            listings = data.filter((r) => r.active !== false && r.is_active !== false).map((r, i) => ({
-              ...r,
-              id: r.id ?? i,
-              project_name: r.project_name || r.title || 'Property',
-              location: r.location || r.area || 'Addis Ababa',
-              category: normalizeCat(r.category || r.property_type, r.bedrooms ?? r.beds ?? null),
-              photos: Array.isArray(r.photos) ? r.photos : (r.image_url ? [r.image_url] : [])
-            }));
-          }
-        }
-      } catch (_) {}
-      const locs = [...new Set(listings.map((i) => String(i.location || '').trim()).filter(Boolean))].sort();
-      const locEl = document.getElementById('loc-filter');
-      const prev = locEl.value;
-      locEl.innerHTML = `<option value="">${I18N[lang].locAll}</option>` + locs.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
-      if (locs.includes(prev)) locEl.value = prev;
-      renderGrid();
-    }
-
-    document.getElementById('sync-btn').addEventListener('click', loadSupabase);
-    applyLanguage();
-    loadSupabase();
-  </script>
-</body>
-</html>
+        const
