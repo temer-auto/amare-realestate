@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="canonical" href="https://www.amaregetachew.com/contact.html">
   <title>Contact Amare Getachew | Addis Ababa Real Estate Investment Advisor</title>
-  <meta name="description" content="Contact Amare Getachew (አማረ ጌታቸው) on Telegram, phone, WhatsApp, or email for off-plan apartments, commercial shops, reservation, and PP pricing.">
+  <meta name="description" content="Contact Amare Getachew (አማረ ጌታቸው) on Telegram, phone, WhatsApp, or email for off-plan apartments, commercial shops, reservation, and price inquiries.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -47,9 +47,29 @@
       padding: 0.95rem 0;
       flex-wrap: wrap;
     }
+    .brand-link { color: var(--text); text-decoration: none; font-weight: 800; }
+    .nav-right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
     .nav-links { display: flex; gap: 1.1rem; flex-wrap: wrap; }
     nav a { color: var(--text); text-decoration: none; font-weight: 600; }
     nav a[aria-current="page"] { color: var(--gold-light); }
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: rgba(7, 15, 26, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+    }
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+    .lang-toggle button.active { color: var(--gold-light); }
     main {
       flex: 1;
       display: flex;
@@ -124,11 +144,19 @@
   <header>
     <div class="container">
       <nav aria-label="Primary navigation">
-        <a href="index.html">Amare Getachew</a>
-        <div class="nav-links">
-          <a href="index.html">Home</a>
-          <a href="about.html">About</a>
-          <a href="contact.html" aria-current="page">Contact</a>
+        <a class="brand-link" href="index.html">Amare Getachew</a>
+        <div class="nav-right">
+          <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html" aria-current="page">Contact</a>
+            <a href="faq.html">FAQ</a>
+          </div>
+          <div class="lang-toggle">
+            <button type="button" id="lang-en" class="active">EN</button>
+            <span>/</span>
+            <button type="button" id="lang-am">አማ</button>
+          </div>
         </div>
       </nav>
     </div>
@@ -137,34 +165,34 @@
   <main>
     <div class="container">
       <div class="contact-card">
-        <h1>Get In Touch</h1>
-        <p class="role">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • Kazanchis 15% / Others 20% / Up to 30% Off</p>
+        <h1 id="c-title">Get In Touch</h1>
+        <p class="role" id="c-role">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • Kazanchis &amp; Addis Ababa</p>
 
         <div class="method">
-          <strong>Primary Social Channel</strong>
+          <strong id="lbl-tg-channel">Telegram</strong>
           <a href="https://t.me/amaregetachew" target="_blank" rel="noopener noreferrer">t.me/amaregetachew</a>
         </div>
 
         <div class="method">
-          <strong>Phone / Keypad Call</strong>
+          <strong id="lbl-phone">Phone / Keypad Call</strong>
           <a href="tel:+251937103600">+251 937 103 600</a>
         </div>
 
         <div class="method">
-          <strong>Email Address</strong>
+          <strong id="lbl-email">Email Address</strong>
           <a href="mailto:info@amaregetachew.com">info@amaregetachew.com</a>
         </div>
 
         <div class="method">
-          <strong>Registered Enterprise Location</strong>
-          Addis Ababa, Kirkos Sub-city, Woreda 08, Kebele 17/18, House No 005, Ethiopia
+          <strong id="lbl-location">Office &amp; Enterprise Location</strong>
+          <span id="val-location">Addis Ababa, Kirkos Sub-city, Woreda 08, Kebele 17/18, House No 005, Ethiopia</span>
         </div>
 
         <div class="cta-row">
-          <a class="btn btn-tg" href="https://t.me/amaregetachew" target="_blank" rel="noopener noreferrer">✈ Telegram</a>
-          <a class="btn btn-call" href="tel:+251937103600">📞 Call</a>
-          <a class="btn btn-wa" href="https://wa.me/251937103600?text=Hello%20Amare%20Getachew%2C%20for%20reservation%20and%20price%20contact%20us." target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
-          <a class="btn btn-gold" href="index.html#listings">Back to Active Projects</a>
+          <a class="btn btn-tg" id="btn-tg" href="https://t.me/amaregetachew" target="_blank" rel="noopener noreferrer">✈ Telegram</a>
+          <a class="btn btn-call" id="btn-call" href="tel:+251937103600">📞 Call</a>
+          <a class="btn btn-wa" id="btn-wa" href="https://wa.me/251937103600?text=Hello%20Amare%20Getachew%2C%20I%20would%20like%20to%20start%20a%20price%20%26%20inquiries%20chat." target="_blank" rel="noopener noreferrer">💬 Price &amp; Inquiries Chat</a>
+          <a class="btn btn-gold" id="btn-back" href="index.html#listings">Back to Active Projects</a>
         </div>
       </div>
     </div>
@@ -172,10 +200,61 @@
 
   <footer>
     <div class="container">
-      <p><strong>Amare Getachew Haile</strong> • TIN: 0051845324</p>
-      <p>Addis Ababa, Kirkos Sub-city, Woreda 08, Kebele 17/18, House No 005, Ethiopia</p>
-      <p>&copy; 2026 Amare Getachew Haile. All rights reserved.</p>
+      <p>&copy; 2026 አማረ ጌታቸው • <a href="index.html" style="color:var(--gold-light);">Home</a> • <a href="about.html" style="color:var(--gold-light);">About</a> • <a href="contact.html" style="color:var(--gold-light);">Contact</a> • <a href="faq.html" style="color:var(--gold-light);">FAQ</a></p>
+      <p>Email: <a href="mailto:info@amaregetachew.com" style="color:var(--gold-light);">info@amaregetachew.com</a> | Phone/WhatsApp: +251 937 103 600</p>
     </div>
   </footer>
+
+  <script>
+    const CONTACT_COPY = {
+      en: {
+        title: 'Get In Touch',
+        role: 'አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • Kazanchis & Addis Ababa',
+        tgChannel: 'Telegram',
+        phone: 'Phone / Keypad Call',
+        email: 'Email Address',
+        location: 'Office & Enterprise Location',
+        locationVal: 'Addis Ababa, Kirkos Sub-city, Woreda 08, Kebele 17/18, House No 005, Ethiopia',
+        tg: '✈ Telegram',
+        call: '📞 Call',
+        wa: '💬 Price & Inquiries Chat',
+        back: 'Back to Active Projects'
+      },
+      am: {
+        title: 'ያግኙን',
+        role: 'አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • ካዛንቺስ እና አዲስ አበባ',
+        tgChannel: 'ቴሌግራም',
+        phone: 'ስልክ / ጥሪ',
+        email: 'ኢሜይል አድራሻ',
+        location: 'የቢሮ እና የድርጅት አድራሻ',
+        locationVal: 'አዲስ አበባ፣ ቂርቆስ ክፍለ ከተማ፣ ወረዳ 08፣ ቀበሌ 17/18፣ ቤት ቁጥር 005፣ ኢትዮጵያ',
+        tg: '✈ ቴሌግራም',
+        call: '📞 ይደውሉ',
+        wa: '💬 የዋጋ እና ጥያቄ ውይይት',
+        back: 'ወደ ንቁ ፕሮጀክቶች ይመለሱ'
+      }
+    };
+
+    function setContactLang(lang) {
+      const c = CONTACT_COPY[lang] || CONTACT_COPY.en;
+      document.documentElement.lang = lang === 'am' ? 'am' : 'en';
+      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('lang-am').classList.toggle('active', lang === 'am');
+      document.getElementById('c-title').textContent = c.title;
+      document.getElementById('c-role').textContent = c.role;
+      document.getElementById('lbl-tg-channel').textContent = c.tgChannel;
+      document.getElementById('lbl-phone').textContent = c.phone;
+      document.getElementById('lbl-email').textContent = c.email;
+      document.getElementById('lbl-location').textContent = c.location;
+      document.getElementById('val-location').textContent = c.locationVal;
+      document.getElementById('btn-tg').textContent = c.tg;
+      document.getElementById('btn-call').textContent = c.call;
+      document.getElementById('btn-wa').textContent = c.wa;
+      document.getElementById('btn-back').textContent = c.back;
+    }
+
+    document.getElementById('lang-en').addEventListener('click', () => setContactLang('en'));
+    document.getElementById('lang-am').addEventListener('click', () => setContactLang('am'));
+  </script>
 </body>
 </html>
