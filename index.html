@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="canonical" href="https://www.amaregetachew.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <title>Amare Getachew – Real Estate Investment Advisor | 15% Down &amp; Up to 35% Off (100% Pay)</title>
-  <meta name="description" content="Own and compare off-plan apartments and commercial shops in Addis Ababa from 15% down payment or up to 35% discount for 100% payment with Amare Getachew.">
+  <title>Amare Getachew – Real Estate Investment Advisor | Kazanchis 15% Down, 20% Standard &amp; Up to 30% Off</title>
+  <meta name="description" content="Own and compare off-plan apartments and commercial shops in Addis Ababa with Amare Getachew (አማረ ጌታቸው). Kazanchis from 15% down, other projects 20% down, up to 30% off for 100% payment.">
   <meta name="author" content="Amare Getachew">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Amare Getachew Real Estate">
@@ -22,6 +22,7 @@
       --gold-light: #f4d58d;
       --gold-dark: #b38934;
       --wa: #25d366;
+      --call: #eab308;
       --tg: #1d9bf0;
       --text: #f8fafc;
       --muted: #cbd5e1;
@@ -34,43 +35,54 @@
       font-family: "Inter", "Noto Sans Ethiopic", -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text);
       background: #070f1a;
-      line-height: 1.5;
-      padding-bottom: 4.5rem;
+      line-height: 1.55;
+      padding-bottom: 5.5rem;
     }
     a, button, select, input, .spot-card, .prop-card, .cat-pill, .cmp-btn {
       touch-action: manipulation;
     }
     .am-text { font-family: "Noto Sans Ethiopic", "Inter", sans-serif; }
-    .container { width: min(1140px, 92%); margin: 0 auto; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
 
-    /* Left-side WhatsApp Popup (For price and reservation) */
-    .wa-float-left {
+    /* Glowing Top-Right WhatsApp Button (Mobile & Desktop) */
+    .wa-glow-top-right {
       position: fixed;
-      left: 0.85rem;
-      bottom: 1.1rem;
-      z-index: 80;
+      top: max(0.85rem, env(safe-area-inset-top));
+      right: max(0.95rem, env(safe-area-inset-right));
+      z-index: 95;
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
       text-decoration: none;
-      background: linear-gradient(135deg, #25d366, #16a34a);
-      color: #041b0d;
-      font-weight: 800;
-      font-size: 0.84rem;
-      padding: 0.65rem 0.95rem;
+      padding: 0.45rem 0.82rem 0.45rem 0.5rem;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(37, 211, 102, 0.35);
+      background: rgba(8, 22, 36, 0.92);
+      border: 1.5px solid #25d366;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 18px rgba(37, 211, 102, 0.55), 0 10px 26px rgba(0, 0, 0, 0.55);
+      animation: waPulse 2.4s ease-in-out infinite;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .wa-float-left:hover, .wa-float-left:focus-visible {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65), 0 0 26px rgba(37, 211, 102, 0.55);
+    .wa-glow-top-right:hover, .wa-glow-top-right:focus-visible {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 0 28px rgba(37, 211, 102, 0.85), 0 14px 30px rgba(0, 0, 0, 0.65);
     }
-    .wa-badge {
-      width: 28px; height: 28px; border-radius: 999px;
-      background: #052211; color: #25d366;
-      display: grid; place-items: center; font-size: 1rem; flex: 0 0 auto;
+    .wa-glow-top-right img {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      object-fit: cover;
+      background: #25d366;
+      padding: 2px;
+      display: block;
+    }
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 0 16px rgba(37, 211, 102, 0.48), 0 10px 24px rgba(0, 0, 0, 0.5); }
+      50% { box-shadow: 0 0 28px rgba(37, 211, 102, 0.88), 0 12px 28px rgba(0, 0, 0, 0.6); }
     }
 
     /* Skyhaven-style Hero with Dynamic Agent Portrait */
@@ -110,12 +122,12 @@
       z-index: 1;
       pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(7, 15, 26, 0.84) 0%, rgba(10, 22, 38, 0.56) 44%, rgba(7, 15, 26, 0.94) 100%),
+        linear-gradient(180deg, rgba(7, 15, 26, 0.86) 0%, rgba(10, 22, 38, 0.58) 44%, rgba(7, 15, 26, 0.95) 100%),
         radial-gradient(circle at 50% 35%, rgba(223, 181, 92, 0.14), transparent 60%);
     }
 
     /* Top Bar */
-    .topbar { position: relative; z-index: 5; padding: 0.95rem 0; }
+    .topbar { position: relative; z-index: 5; padding: 0.95rem 0; padding-right: clamp(7.5rem, 18vw, 13.5rem); }
     .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
     .brand-wrap { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #fff; }
     .brand-mark {
@@ -126,8 +138,8 @@
     }
     .brand-title { font-weight: 800; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1; }
     .brand-sub { font-size: 0.72rem; color: var(--gold-light); letter-spacing: 0.12em; text-transform: uppercase; }
-    .nav-right { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
-    .nav-links { display: flex; gap: 0.95rem; font-size: 0.9rem; font-weight: 500; }
+    .nav-right { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 0.9rem; font-size: 0.9rem; font-weight: 500; }
     .nav-links a { color: #f1f5f9; text-decoration: none; padding: 0.25rem 0.15rem; }
     .nav-links a:hover, .nav-links a:focus-visible { color: var(--gold-light); }
     .lang-toggle {
@@ -145,23 +157,23 @@
     }
 
     /* Center Hero Copy + Frosted Search Bar */
-    .hero-center { position: relative; z-index: 4; text-align: center; padding: 1.5rem 0 1.4rem; }
+    .hero-center { position: relative; z-index: 4; text-align: center; padding: 1.4rem 0 1.3rem; }
     .promo-ribbon {
-      display: inline-block; margin-bottom: 0.65rem; padding: 0.28rem 0.85rem; border-radius: 999px;
+      display: inline-block; margin-bottom: 0.65rem; padding: 0.28rem 0.9rem; border-radius: 999px;
       background: rgba(9, 20, 35, 0.82); border: 1px solid var(--gold-light);
-      color: var(--gold-light); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--gold-light); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase;
     }
     .hero-center h1 {
-      margin: 0; font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.02em;
+      margin: 0; font-size: clamp(2.2rem, 5.8vw, 3.9rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.02em;
       text-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
     .hero-am { margin: 0.5rem auto 0.25rem; color: var(--gold-light); font-weight: 700; font-size: 1rem; }
     .hero-sub {
-      margin: 0 auto 1.25rem; max-width: 62ch; color: #e2e8f0; font-size: 1rem;
+      margin: 0 auto 1.2rem; max-width: 66ch; color: #e2e8f0; font-size: 1rem;
       text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
     }
     .search-bar {
-      width: min(880px, 100%); margin: 0 auto; display: grid; grid-template-columns: 1.35fr 1fr 1fr auto; gap: 0.55rem;
+      width: min(900px, 100%); margin: 0 auto; display: grid; grid-template-columns: 1.35fr 1fr 1fr auto; gap: 0.55rem;
       padding: 0.55rem; border-radius: 12px; background: rgba(9, 20, 35, 0.78); backdrop-filter: blur(14px);
       border: 1px solid var(--border); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
@@ -178,7 +190,7 @@
 
     /* Single Centered Spotlight Card */
     .spotlight-wrap { position: relative; z-index: 6; margin-top: -3.2rem; padding-bottom: 1.25rem; }
-    .spotlight-grid { display: grid; grid-template-columns: minmax(280px, 520px); justify-content: center; gap: 0.9rem; }
+    .spotlight-grid { display: grid; grid-template-columns: minmax(280px, 540px); justify-content: center; gap: 0.9rem; }
     .spot-card {
       position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(244, 213, 141, 0.45);
       background: #0d1e34; aspect-ratio: 16 / 10.5; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
@@ -187,11 +199,11 @@
     .spot-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .spot-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(6, 13, 24, 0.92) 0%, rgba(6, 13, 24, 0.12) 60%, transparent 100%);
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 0.85rem;
+      background: linear-gradient(to top, rgba(6, 13, 24, 0.94) 0%, rgba(6, 13, 24, 0.16) 65%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 0.9rem; gap: 0.25rem;
     }
-    .spot-overlay strong { font-size: 0.98rem; color: #fff; }
-    .spot-overlay span { font-size: 0.8rem; color: var(--gold-light); font-weight: 700; }
+    .spot-overlay strong { font-size: 1.02rem; color: #fff; }
+    .spot-overlay span { font-size: 0.82rem; color: var(--gold-light); font-weight: 700; }
 
     /* Quick Category Filter & Direct Chat Strip */
     .controls-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin: 1.15rem 0 0.55rem; }
@@ -203,13 +215,15 @@
     }
     .cat-pill.active { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); border-color: transparent; }
     .chat-strip { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .btn-wa, .btn-tg, .btn-sync {
-      text-decoration: none; padding: 0.52rem 0.9rem; border-radius: 8px;
-      font-weight: 800; font-size: 0.84rem; display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer;
+    .btn-wa, .btn-call, .btn-tg, .btn-sync {
+      text-decoration: none; padding: 0.58rem 0.92rem; border-radius: 9px;
+      font-weight: 800; font-size: 0.84rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; cursor: pointer;
     }
     .btn-wa { background: var(--wa); color: #052211; }
+    .btn-call { background: linear-gradient(135deg, var(--gold-light), var(--call)); color: var(--navy); }
     .btn-tg { background: var(--tg); color: #fff; }
     .btn-sync { border: 1px solid var(--border); background: rgba(15, 33, 55, 0.85); color: var(--gold-light); }
+    .btn-wa img { width: 18px; height: 18px; border-radius: 999px; object-fit: cover; background: #fff; padding: 1px; }
 
     .status-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
@@ -222,12 +236,12 @@
     }
     .btn-reset.active { background: rgba(223, 181, 92, 0.2); }
 
-    .btn-explore:active, .btn-search:active, .btn-wa:active, .btn-tg:active, .cat-pill:active, .btn-sync:active, .btn-reset:active {
+    .btn-explore:active, .btn-search:active, .btn-wa:active, .btn-call:active, .btn-tg:active, .cat-pill:active, .btn-sync:active, .btn-reset:active, .wa-glow-top-right:active {
       transform: scale(0.97);
     }
 
-    /* Cursor-Reactive Dynamic Cards */
-    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; perspective: 1000px; }
+    /* Cursor-Reactive Dynamic Cards (Open, Full Content) */
+    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.05rem; perspective: 1000px; }
     .prop-card, .spot-card {
       --rx: 0deg;
       --ry: 0deg;
@@ -238,7 +252,7 @@
       transition: transform 0.16s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .prop-card {
-      background: rgba(13, 27, 46, 0.88);
+      background: rgba(13, 27, 46, 0.92);
       border: 1px solid rgba(244, 213, 141, 0.24);
       border-radius: 16px;
       overflow: hidden;
@@ -253,67 +267,107 @@
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.2s ease;
-      background: radial-gradient(320px circle at var(--mx) var(--my), rgba(244, 213, 141, 0.22), transparent 65%);
+      background: radial-gradient(320px circle at var(--mx) var(--my), rgba(244, 213, 141, 0.24), transparent 65%);
     }
-    .prop-card:hover, .prop-card:focus-within, .spot-card:hover, .spot-card:focus-visible, .spot-card.selected {
+    .prop-card:hover, .prop-card:focus-within, .prop-card.highlighted, .spot-card:hover, .spot-card:focus-visible, .spot-card.selected {
       border-color: var(--gold-light);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.62), 0 0 22px rgba(223, 181, 92, 0.28);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68), 0 0 26px rgba(223, 181, 92, 0.36);
     }
-    .prop-card:hover::before, .spot-card:hover::before { opacity: 1; }
+    .prop-card:hover::before, .prop-card.highlighted::before, .spot-card:hover::before { opacity: 1; }
 
-    .prop-media { position: relative; height: 175px; background: #10243d; display: flex; align-items: flex-end; gap: 0.4rem; padding: 0.75rem; flex-wrap: wrap; }
+    .prop-media { position: relative; height: 180px; background: #10243d; display: flex; align-items: flex-end; gap: 0.4rem; padding: 0.75rem; flex-wrap: wrap; }
     .prop-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .prop-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,13,24,0.88), transparent 55%); }
-    .chip { position: relative; z-index: 2; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.24rem 0.58rem; border-radius: 999px; background: rgba(9,19,33,0.85); border: 1px solid var(--border); color: var(--gold-light); }
-    .prop-body { padding: 0.95rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; position: relative; z-index: 4; }
+    .chip { position: relative; z-index: 2; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.24rem 0.58rem; border-radius: 999px; background: rgba(9,19,33,0.86); border: 1px solid var(--border); color: var(--gold-light); }
+    .prop-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; position: relative; z-index: 4; }
     .prop-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
     .prop-body h3 { margin: 0; font-size: 1.08rem; }
-    .cmp-btn { border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--muted); border-radius: 8px; padding: 0.24rem 0.52rem; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+    .card-tools { display: flex; gap: 0.35rem; flex-shrink: 0; }
+    .cmp-btn { border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--muted); border-radius: 8px; padding: 0.25rem 0.55rem; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
     .cmp-btn.active { background: rgba(223,181,92,0.24); color: var(--gold-light); }
-    .prop-meta { margin: 0; font-size: 0.84rem; color: var(--muted); }
-    .prop-price { margin: 0.2rem 0 0; font-weight: 700; color: var(--gold-light); font-size: 0.9rem; }
-    .prop-actions { margin-top: auto; padding-top: 0.65rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
-    .prop-actions a { text-align: center; text-decoration: none; padding: 0.58rem; border-radius: 8px; font-weight: 800; font-size: 0.82rem; }
 
-    /* Contact & Social Media Section */
+    .spec-strip { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.8rem; color: #f1f5f9; }
+    .spec-tag {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(244, 213, 141, 0.22);
+      border-radius: 8px;
+      padding: 0.22rem 0.52rem;
+    }
+    .prop-meta { margin: 0; font-size: 0.84rem; color: var(--muted); }
+    .prop-price { margin: 0.1rem 0 0; font-weight: 700; color: var(--gold-light); font-size: 0.88rem; }
+
+    /* Highlighted Action Picker on Card Hover / Touch */
+    .touch-choice {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.5rem 0.6rem;
+      border-radius: 10px;
+      background: rgba(244, 213, 141, 0.14);
+      border: 1px solid var(--gold-light);
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+    .prop-card:hover .touch-choice,
+    .prop-card.highlighted .touch-choice,
+    .prop-card:focus-within .touch-choice {
+      display: flex;
+    }
+    .prop-card:hover .prop-actions .btn-wa,
+    .prop-card.highlighted .prop-actions .btn-wa,
+    .prop-card:focus-within .prop-actions .btn-wa {
+      box-shadow: 0 0 18px rgba(37, 211, 102, 0.65);
+    }
+    .prop-card:hover .prop-actions .btn-call,
+    .prop-card.highlighted .prop-actions .btn-call,
+    .prop-card:focus-within .prop-actions .btn-call {
+      box-shadow: 0 0 18px rgba(234, 179, 8, 0.65);
+    }
+    .prop-actions { margin-top: auto; padding-top: 0.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+
+    /* Contact & Social Media Section (Telegram Primary) */
     .social-section {
       margin-top: 2.25rem;
-      background: rgba(13, 27, 46, 0.9);
+      background: rgba(13, 27, 46, 0.94);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.4rem;
+      padding: 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
       flex-wrap: wrap;
     }
-    .social-section h2 { margin: 0 0 0.25rem; font-size: 1.2rem; color: var(--gold-light); }
-    .social-section p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .social-section h2 { margin: 0 0 0.25rem; font-size: 1.22rem; color: var(--gold-light); }
+    .social-section p { margin: 0; color: var(--muted); font-size: 0.92rem; }
     .social-links { display: flex; gap: 0.55rem; flex-wrap: wrap; }
     .social-pill {
       text-decoration: none;
-      padding: 0.55rem 0.95rem;
+      padding: 0.58rem 0.98rem;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(7, 15, 26, 0.72);
+      background: rgba(7, 15, 26, 0.78);
       color: #fff;
       font-weight: 700;
       font-size: 0.85rem;
     }
+    .social-pill.tg-primary { background: var(--tg); border-color: transparent; color: #fff; }
     .social-pill:hover { border-color: var(--gold-light); color: var(--gold-light); }
+    .social-pill.tg-primary:hover { color: #fff; box-shadow: 0 0 18px rgba(29, 155, 240, 0.55); }
 
-    /* Compare Tray & Modal */
+    /* Compare & Details Modal */
     .compare-tray { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 50; width: min(540px, 92%); background: #0e223b; border: 1px solid var(--gold); border-radius: 14px; padding: 0.65rem 0.9rem; display: none; align-items: center; justify-content: space-between; gap: 0.75rem; }
     .compare-tray.visible { display: flex; }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(5,11,20,0.82); display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(5,11,20,0.84); display: none; align-items: center; justify-content: center; padding: 1rem; }
     .modal-backdrop.open { display: flex; }
-    .modal { width: min(760px, 100%); max-height: 86vh; overflow-y: auto; background: #0e2138; border: 1px solid var(--border); border-radius: 18px; }
+    .modal { width: min(820px, 100%); max-height: 86vh; overflow-y: auto; background: #0e2138; border: 1px solid var(--border); border-radius: 18px; }
     .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); }
     .modal-body { padding: 1.2rem; }
     .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    .cmp-table th, .cmp-table td { padding: 0.6rem; border-bottom: 1px solid var(--border); text-align: left; }
-    .cmp-table th { color: var(--gold-light); }
+    .cmp-table th, .cmp-table td { padding: 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .cmp-table th { color: var(--gold-light); white-space: nowrap; }
 
     footer.site-footer {
       margin-top: 1.5rem;
@@ -326,16 +380,19 @@
 
     @media (max-width: 820px) {
       .nav-links { display: none; }
+      .topbar { padding-right: 0; }
       .search-bar { grid-template-columns: 1fr; }
       .spotlight-grid { grid-template-columns: 1fr; }
-      .wa-float-left { left: 0.6rem; bottom: 0.8rem; font-size: 0.78rem; padding: 0.55rem 0.8rem; }
+      .wa-glow-top-right span { display: none; }
+      .wa-glow-top-right { padding: 0.35rem; }
+      .wa-glow-top-right img { width: 34px; height: 34px; }
     }
   </style>
 </head>
 <body>
-  <a id="wa-popup-left" class="wa-float-left" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp for price and reservation">
-    <span class="wa-badge">💬</span>
-    <span>For price &amp; reservation</span>
+  <a id="wa-glow-top" class="wa-glow-top-right" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp for reservation and price">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp logo" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><circle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%2325d366%22/><text x=%2232%22 y=%2242%22 font-size=%2230%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22>W</text></svg>'">
+    <span>Reservation &amp; Price</span>
   </a>
 
   <section class="sky-hero" id="top">
@@ -372,20 +429,22 @@
     </header>
 
     <div class="container hero-center">
-      <div class="promo-ribbon" id="txt-ribbon">15% Down Payment • Up to 35% Discount for 100% Payment</div>
+      <div class="promo-ribbon" id="txt-ribbon">Kazanchis from 15% Down • Other Projects 20% Down • Up to 30% Off (100% Pay)</div>
       <h1 id="txt-title">Own Your Dream Property</h1>
-      <p class="hero-am am-text" id="txt-am">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • ከ15% ቅድመ ክፍያ • እስከ 35% ቅናሽ ለ100% ክፍያ</p>
-      <p class="hero-sub">Start investing today from <strong>15% down payment</strong> on off-plan apartments &amp; commercial shops, or unlock <strong>up to 35% discount for 100% payment</strong>.</p>
+      <p class="hero-am am-text" id="txt-am">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • ካዛንቺስ ከ15% • ሌሎች 20% • እስከ 30% ቅናሽ</p>
+      <p class="hero-sub">
+        <strong>Kazanchis</strong> starts from <strong>15% down payment</strong>; all other off-plan apartments &amp; commercial shops start from <strong>20% down payment</strong>, with <strong>up to 30% discount for 100% payment</strong>.
+      </p>
 
       <form class="search-bar" role="search" id="search-form">
-        <input id="q-input" type="search" placeholder="Search project, Sarbet, Ayat, 2BR..." aria-label="Search projects">
+        <input id="q-input" type="search" placeholder="Search project, Kazanchis, Sarbet, Ayat, 2BR..." aria-label="Search projects">
         <select id="loc-filter" aria-label="Location"><option value="">Location</option></select>
         <select id="cat-select" aria-label="Category">
-          <option value="">Apartments &amp; Shops (15% / 35%)</option>
+          <option value="">Apartments &amp; Shops</option>
           <option value="Apartments">Apartments</option>
           <option value="Shops">Commercial Shops</option>
-          <option value="Special Offers">15% Offers</option>
-          <option value="Full Payment">Up to 35% Off (100% Pay)</option>
+          <option value="Special Offers">Kazanchis 15% / Offers</option>
+          <option value="Full Payment">Up to 30% Off (100% Pay)</option>
         </select>
         <button type="submit" id="search-btn" class="btn-search">Search</button>
       </form>
@@ -404,12 +463,16 @@
         <button type="button" class="cat-pill active" data-cat="">All</button>
         <button type="button" class="cat-pill" data-cat="Apartments">Apartments</button>
         <button type="button" class="cat-pill" data-cat="Shops">Shops</button>
-        <button type="button" class="cat-pill" data-cat="Special Offers">15% Offers</button>
-        <button type="button" class="cat-pill" data-cat="Full Payment">Up to 35% (100% Pay)</button>
+        <button type="button" class="cat-pill" data-cat="Special Offers">15% Kazanchis / Offers</button>
+        <button type="button" class="cat-pill" data-cat="Full Payment">Up to 30% (100% Pay)</button>
       </div>
       <div class="chat-strip">
         <button type="button" id="sync-btn" class="btn-sync">↻ Sync</button>
-        <a id="hero-wa" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+        <a id="hero-wa" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="" onerror="this.style.display='none'">
+          <span>WhatsApp</span>
+        </a>
+        <a id="hero-call" class="btn-call" href="tel:+251937103600">📞 Call</a>
         <a id="hero-tg" class="btn-tg" href="#" target="_blank" rel="noopener noreferrer">✈ Telegram</a>
       </div>
     </div>
@@ -426,16 +489,16 @@
       <div id="listings-grid" class="listings-grid"></div>
     </section>
 
-    <section class="social-section" aria-label="Contact Us and Social Media">
+    <section class="social-section" id="contact-section" aria-label="Contact Us and Social Media">
       <div>
-        <h2>Contact Us &amp; Social Channels</h2>
-        <p>For reservation and price contact us — direct support in Addis Ababa &amp; diaspora.</p>
+        <h2>Contact Us &amp; Telegram</h2>
+        <p>For reservation and price contact us — primary social channel is Telegram, plus direct phone keypad and WhatsApp.</p>
       </div>
       <div class="social-links">
-        <a id="soc-wa" class="social-pill" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a id="soc-tg" class="social-pill" href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
-        <a class="social-pill" href="tel:+251937103600">+251 937 103 600</a>
-        <a class="social-pill" href="mailto:info@amaregetachew.com">Email</a>
+        <a id="soc-tg" class="social-pill tg-primary" href="#" target="_blank" rel="noopener noreferrer">✈ Telegram (Primary)</a>
+        <a class="social-pill" href="tel:+251937103600">📞 +251 937 103 600</a>
+        <a id="soc-wa" class="social-pill" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+        <a class="social-pill" href="mailto:info@amaregetachew.com">✉ Email</a>
         <a class="social-pill" href="about.html">About</a>
         <a class="social-pill" href="contact.html">Contact Page</a>
       </div>
@@ -459,7 +522,7 @@
   <div id="compare-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="modal-head">
-        <strong>Side-by-Side Comparison</strong>
+        <strong id="modal-title">Side-by-Side Comparison</strong>
         <button id="close-compare" type="button" style="border:none;background:rgba(255,255,255,0.12);color:#fff;border-radius:8px;padding:0.25rem 0.65rem;cursor:pointer;">&times;</button>
       </div>
       <div class="modal-body" id="compare-body"></div>
@@ -468,24 +531,25 @@
 
   <script>
     const WHATSAPP_NUMBER = '251937103600';
+    const PHONE_NUMBER = '+251937103600';
     const TELEGRAM_URL = 'https://t.me/amaregetachew';
     const SUPABASE_URL = 'https://wytudirswupnjhkkzrls.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_7l-22dfmFNAfwg6OBOWYpA_ZfcEofQJ';
     const FRONT_PAGE_LIMIT = 6;
+    const WA_ICON_SRC = "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg";
     const FALLBACK = [
       {
         id: '1',
-        project_name: 'Sarbet - City Plus (1BR)',
-        location: 'Sarbet',
+        project_name: 'Kazanchis Prime Residence',
+        location: 'Kazanchis',
         category: 'Apartments',
-        bedrooms: 1,
-        size_m2: 76,
-        down_payment_pct: 15,
-        full_payment_discount_pct: 35,
+        bedrooms: 2,
+        bathrooms: 2,
+        size_m2: 112,
         is_offer: true,
         price_display: 'PP',
-        amenities: 'Parking, EV charging, elevators, CCTV, green terrace',
-        written_info: 'For reservation and price contact us.',
+        amenities: 'Elevators, backup generator, parking, 24/7 security',
+        written_info: 'Kazanchis starts from 15% down payment; up to 30% discount for 100% payment.',
         photos: []
       }
     ];
@@ -500,17 +564,39 @@
     const norm = (v) => String(v ?? '').trim().toLowerCase();
     const waUrl = (msg) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     const tgUrl = (msg) => `${TELEGRAM_URL}?text=${encodeURIComponent(msg)}`;
+    const telUrl = () => `tel:${PHONE_NUMBER}`;
     const scrollToId = (id) => {
       const el = document.getElementById(id);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
-    const baseMsg = 'Hello Amare Getachew, for reservation and price contact us — please share details on 15% down payment AND up to 35% discount for 100% payment.';
+    function isKazanchis(item) {
+      return norm(item?.location).includes('kazanch') || norm(item?.project_name).includes('kazanch');
+    }
+
+    function getDownPaymentPct(item) {
+      return isKazanchis(item) ? 15 : 20;
+    }
+
+    function getDiscountPct(item) {
+      const raw = Number(item?.full_payment_discount_pct);
+      if (!Number.isFinite(raw) || raw <= 0) return 30;
+      return Math.min(raw, 30);
+    }
+
+    function getBathrooms(item) {
+      if (item?.bathrooms != null && item.bathrooms !== '') return Number(item.bathrooms);
+      if (item?.bedrooms != null && item.bedrooms !== '') return Math.max(1, Number(item.bedrooms));
+      return null;
+    }
+
+    const baseMsg = 'Hello Amare Getachew, for reservation and price contact us — Kazanchis 15% down / other projects 20% down / up to 30% discount for 100% payment.';
+    document.getElementById('wa-glow-top').href = waUrl(baseMsg);
     document.getElementById('hero-wa').href = waUrl(baseMsg);
+    document.getElementById('hero-call').href = telUrl();
     document.getElementById('hero-tg').href = tgUrl(baseMsg);
     document.getElementById('soc-wa').href = waUrl(baseMsg);
     document.getElementById('soc-tg').href = tgUrl(baseMsg);
-    document.getElementById('wa-popup-left').href = waUrl(baseMsg);
 
     const backdrop = document.getElementById('agent-backdrop');
     window.addEventListener('pointermove', (e) => {
@@ -540,6 +626,11 @@
           card.style.setProperty('--ry', '0deg');
           card.style.setProperty('--mx', '50%');
           card.style.setProperty('--my', '50%');
+        });
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a, button')) return;
+          container.querySelectorAll('.prop-card.highlighted').forEach((el) => el.classList.remove('highlighted'));
+          card.classList.add('highlighted');
         });
       });
     }
@@ -587,8 +678,8 @@
       const c = norm(item.category);
       if (catVal === 'Apartments') return c.includes('apart') || item.bedrooms != null;
       if (catVal === 'Shops') return c.includes('shop') || c.includes('retail') || c.includes('commercial');
-      if (catVal === 'Special Offers') return Boolean(item.is_offer) || Number(item.down_payment_pct) <= 15;
-      if (catVal === 'Full Payment') return Number(item.full_payment_discount_pct) >= 30;
+      if (catVal === 'Special Offers') return isKazanchis(item) || Boolean(item.is_offer);
+      if (catVal === 'Full Payment') return getDiscountPct(item) >= 25;
       return true;
     }
 
@@ -598,7 +689,6 @@
       if (showAllProjects || qVal || locVal || activeCat) {
         return { visible: rows, totalFiltered: rows.length, capped: false };
       }
-      // Pick 1 representative project per corridor/location so every project isn't dumped on the front page
       const seenLoc = new Set();
       const curated = [];
       for (const item of rows) {
@@ -615,8 +705,10 @@
     function renderSpotlight() {
       const grid = document.getElementById('spotlight-grid');
       if (!grid || !listings.length) return;
-      const item = listings.find((i) => i.is_offer) || listings[0];
+      const item = listings.find((i) => isKazanchis(i)) || listings.find((i) => i.is_offer) || listings[0];
       const photo = getPhoto(item);
+      const down = getDownPaymentPct(item);
+      const disc = getDiscountPct(item);
       const msg = `Hello Amare Getachew, for reservation and price contact us — ${item.project_name || 'this featured project'} (${item.location || 'Addis Ababa'}).`;
 
       grid.innerHTML = `
@@ -624,7 +716,7 @@
           ${photo ? `<img src="${esc(photo)}" alt="${esc(item.project_name || '')}" loading="lazy">` : ''}
           <div class="spot-overlay">
             <strong>${esc(item.project_name || 'Featured Project')}</strong>
-            <span>${esc(item.location || 'Addis Ababa')} • PP (For reservation and price contact us)</span>
+            <span>${esc(item.location || 'Addis Ababa')} • ${down}% Down • Up to ${disc}% Off • For reservation &amp; price contact us</span>
           </div>
         </div>
       `;
@@ -642,6 +734,36 @@
         }
       });
       bindDynamicCards(grid);
+    }
+
+    function openDetailsModal(item) {
+      const body = document.getElementById('compare-body');
+      const title = document.getElementById('modal-title');
+      if (!body || !item) return;
+      const down = getDownPaymentPct(item);
+      const disc = getDiscountPct(item);
+      const baths = getBathrooms(item);
+      const msg = `Hello Amare Getachew, for reservation and price contact us — ${item.project_name || 'this project'} (${item.location || 'Addis Ababa'}).`;
+
+      if (title) title.textContent = item.project_name || 'Project Details';
+      body.innerHTML = `
+        <table class="cmp-table">
+          <tr><th>Location</th><td>${esc(item.location || 'Addis Ababa')}</td></tr>
+          <tr><th>Category</th><td>${esc(item.category || 'Property')}</td></tr>
+          <tr><th>Layout</th><td>${item.bedrooms ? `🛏️ ${esc(item.bedrooms)} Bedroom` : '🏢 Commercial Shop'} • ${baths ? `🚿 ${esc(baths)} Bathroom` : '🚿 On-site'}</td></tr>
+          <tr><th>Size</th><td>📐 ${item.size_m2 ? `${esc(item.size_m2)} m²` : 'PP (Ask)'}</td></tr>
+          <tr><th>Down Payment</th><td>${down}% (${isKazanchis(item) ? 'Kazanchis 15% tier' : 'Standard 20% tier'})</td></tr>
+          <tr><th>100% Pay Discount</th><td>Up to ${disc}%</td></tr>
+          <tr><th>Amenities</th><td>${esc(item.amenities || 'Details on inquiry')}</td></tr>
+          <tr><th>Project Notes</th><td>${esc(item.written_info || item.payment_summary || 'For reservation and price contact us.')}</td></tr>
+        </table>
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin-top:1rem;">
+          <a class="btn-wa" href="${waUrl(msg)}" target="_blank" rel="noopener noreferrer"><img src="${WA_ICON_SRC}" alt="" onerror="this.style.display='none'"><span>WhatsApp</span></a>
+          <a class="btn-call" href="${telUrl()}">📞 Call Keypad</a>
+          <a class="btn-tg" href="${tgUrl(msg)}" target="_blank" rel="noopener noreferrer">✈ Telegram</a>
+        </div>
+      `;
+      document.getElementById('compare-modal').classList.add('open');
     }
 
     function renderGrid() {
@@ -663,40 +785,61 @@
       grid.innerHTML = rows.map((item, idx) => {
         const key = getItemKey(item, idx);
         const photo = getPhoto(item);
-        const beds = item.bedrooms ? `${esc(item.bedrooms)} BR` : 'Commercial';
-        const size = item.size_m2 ? `${esc(item.size_m2)} m²` : 'Size PP';
-        const down = item.down_payment_pct ?? 15;
-        const disc = item.full_payment_discount_pct ?? 35;
+        const bedsLabel = item.bedrooms ? `🛏️ ${esc(item.bedrooms)} BR` : '🏢 Shop';
+        const baths = getBathrooms(item);
+        const bathLabel = baths ? `🚿 ${esc(baths)} Bath` : '🚿 On-site';
+        const sizeLabel = item.size_m2 ? `📐 ${esc(item.size_m2)} m²` : '📐 PP';
+        const down = getDownPaymentPct(item);
+        const disc = getDiscountPct(item);
         const checked = compareIds.has(key) ? ' active' : '';
         const infoText = getWrittenInfo(item);
         const msg = `Hello Amare Getachew, for reservation and price contact us — ${item.project_name || 'this project'} (${item.location || 'Addis Ababa'}).`;
 
         return `
-          <article class="prop-card">
+          <article class="prop-card" data-key="${esc(key)}">
             <div class="prop-media">
               ${photo ? `<img src="${esc(photo)}" alt="${esc(item.project_name || '')}" loading="lazy">` : ''}
               <span class="chip">${esc(item.category || 'Property')}</span>
-              <span class="chip">${esc(down)}% Down</span>
-              <span class="chip">Up to ${esc(disc)}% Off</span>
+              <span class="chip">${down}% Down</span>
+              <span class="chip">Up to ${disc}% Off</span>
             </div>
             <div class="prop-body">
               <div class="prop-top">
                 <h3>${esc(item.project_name || 'Project')}</h3>
-                <button type="button" class="cmp-btn${checked}" data-key="${esc(key)}">${compareIds.has(key) ? 'Added' : 'Compare'}</button>
+                <div class="card-tools">
+                  <button type="button" class="cmp-btn detail-btn" data-key="${esc(key)}">Open</button>
+                  <button type="button" class="cmp-btn${checked}" data-key="${esc(key)}">${compareIds.has(key) ? 'Added' : 'Compare'}</button>
+                </div>
               </div>
-              <p class="prop-meta">${esc(item.location || 'Addis Ababa')} • ${beds} • ${size}</p>
+              <div class="spec-strip">
+                <span class="spec-tag">📍 ${esc(item.location || 'Addis Ababa')}</span>
+                <span class="spec-tag">${bedsLabel}</span>
+                <span class="spec-tag">${bathLabel}</span>
+                <span class="spec-tag">${sizeLabel}</span>
+              </div>
               ${infoText ? `<p class="prop-meta">${esc(infoText)}</p>` : ''}
               <p class="prop-price">Price: ${esc(item.price_display || 'PP')} • For reservation and price contact us</p>
+              <div class="touch-choice">
+                <span>Pick action:</span>
+                <span>WhatsApp (Phone) or Call</span>
+              </div>
               <div class="prop-actions">
-                <a class="btn-wa" href="${waUrl(msg)}" target="_blank" rel="noopener noreferrer">WhatsApp PP</a>
-                <a class="btn-tg" href="${tgUrl(msg)}" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a class="btn-wa" href="${waUrl(msg)}" target="_blank" rel="noopener noreferrer"><img src="${WA_ICON_SRC}" alt="" onerror="this.style.display='none'"><span>WhatsApp</span></a>
+                <a class="btn-call" href="${telUrl()}">📞 Call</a>
               </div>
             </div>
           </article>
         `;
       }).join('');
 
-      grid.querySelectorAll('.cmp-btn').forEach((btn) => {
+      grid.querySelectorAll('.detail-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = listings.findIndex((it, i) => getItemKey(it, i) === btn.dataset.key);
+          if (idx >= 0) openDetailsModal(listings[idx]);
+        });
+      });
+
+      grid.querySelectorAll('.cmp-btn:not(.detail-btn)').forEach((btn) => {
         btn.addEventListener('click', () => {
           const k = btn.dataset.key;
           if (compareIds.has(k)) compareIds.delete(k);
@@ -725,20 +868,21 @@
     function openCompareModal() {
       const items = listings.filter((item, idx) => compareIds.has(getItemKey(item, idx)));
       const body = document.getElementById('compare-body');
+      const title = document.getElementById('modal-title');
       if (!items.length || !body) return;
+      if (title) title.textContent = 'Side-by-Side Comparison';
       const cell = (fn) => items.map((it) => `<td>${esc(fn(it))}</td>`).join('');
       body.innerHTML = `
         <table class="cmp-table">
           <tr><th>Feature</th>${cell((i) => i.project_name || '-')}</tr>
           <tr><th>Location</th>${cell((i) => i.location || '-')}</tr>
           <tr><th>Category</th>${cell((i) => i.category || '-')}</tr>
-          <tr><th>Layout</th>${cell((i) => i.bedrooms ? `${i.bedrooms} BR` : 'Commercial')}</tr>
-          <tr><th>Size</th>${cell((i) => i.size_m2 ? `${i.size_m2} m²` : 'PP')}</tr>
-          <tr><th>Down Payment</th>${cell((i) => `${i.down_payment_pct ?? 15}%`)}</tr>
-          <tr><th>100% Pay Discount</th>${cell((i) => `Up to ${i.full_payment_discount_pct ?? 35}%`)}</tr>
+          <tr><th>Rooms</th>${cell((i) => `${i.bedrooms ? `🛏️ ${i.bedrooms} BR` : '🏢 Shop'} • ${getBathrooms(i) ? `🚿 ${getBathrooms(i)} Bath` : 'On-site'}`)}</tr>
+          <tr><th>Size</th>${cell((i) => i.size_m2 ? `📐 ${i.size_m2} m²` : 'PP')}</tr>
+          <tr><th>Down Payment</th>${cell((i) => `${getDownPaymentPct(i)}%`)}</tr>
+          <tr><th>100% Pay Discount</th>${cell((i) => `Up to ${getDiscountPct(i)}%`)}</tr>
           <tr><th>Amenities</th>${cell((i) => i.amenities || '-')}</tr>
           <tr><th>Project Notes</th>${cell((i) => i.written_info || i.payment_summary || '-')}</tr>
-          <tr><th>Price Model</th>${cell((i) => `${i.price_display || 'PP'} (Reservation & price via WhatsApp)`)}</tr>
         </table>
       `;
       document.getElementById('compare-modal').classList.add('open');
@@ -822,10 +966,10 @@
       document.getElementById('lang-en')?.classList.toggle('active', lang === 'en');
       document.getElementById('lang-am')?.classList.toggle('active', lang === 'am');
       if (lang === 'am') {
-        document.getElementById('txt-ribbon').textContent = '15% ቅድመ ክፍያ • ለ100% ክፍያ እስከ 35% ቅናሽ';
+        document.getElementById('txt-ribbon').textContent = 'ካዛንቺስ 15% • ሌሎች 20% • እስከ 30% ቅናሽ';
         document.getElementById('txt-title').textContent = 'የህልምዎን ንብረት ይኑሩዎት';
       } else {
-        document.getElementById('txt-ribbon').textContent = '15% Down Payment • Up to 35% Discount for 100% Payment';
+        document.getElementById('txt-ribbon').textContent = 'Kazanchis from 15% Down • Other Projects 20% Down • Up to 30% Off (100% Pay)';
         document.getElementById('txt-title').textContent = 'Own Your Dream Property';
       }
     }
