@@ -2,11 +2,109 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>FAQ — Buying High-End & Under-Construction Apartments on Installment in Addis Ababa | Amare Getachew</title>
   <meta name="description" content="Answers to common questions about buying high-end finished and under-construction apartments in Addis Ababa on installment plans, down payments, diaspora buying, verified developers, and private site visits with Senior Real Estate Investment Advisor Amare Getachew." />
   <link rel="canonical" href="https://www.amaregetachew.com/faq.html" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20261226" />
+  <style>
+    :root {
+      --navy: #0a1626;
+      --gold: #dfb55c;
+      --gold-light: #f4d58d;
+      --wa: #25d366;
+      --tg: #1d9bf0;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(244, 213, 141, 0.34);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans Ethiopic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #070f1a;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { width: min(960px, 92%); margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(10, 22, 38, 0.94);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 0;
+      flex-wrap: wrap;
+    }
+    .brand-link { color: var(--text); text-decoration: none; font-weight: 800; }
+    .nav-right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+    nav a { color: var(--text); text-decoration: none; font-weight: 600; }
+    nav a[aria-current="page"] { color: var(--gold-light); }
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: rgba(7, 15, 26, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+    }
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+    .lang-toggle button.active { color: var(--gold-light); }
+    main { padding: 2.5rem 0 3rem; }
+    h1 { margin: 0 0 0.4rem; font-size: clamp(1.8rem, 3.8vw, 2.5rem); line-height: 1.2; }
+    .am-role { margin: 0 0 1.25rem; color: var(--gold-light); font-weight: 700; }
+    .card {
+      background: rgba(13, 27, 46, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.45rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 { margin: 0 0 0.8rem; font-size: 1.22rem; color: var(--gold-light); }
+    h3 { margin: 1.1rem 0 0.35rem; font-size: 1.02rem; color: #fff; }
+    h3:first-of-type { margin-top: 0.25rem; }
+    p { margin: 0 0 0.65rem; color: #e2e8f0; }
+    p:last-child { margin-bottom: 0; }
+    a { color: var(--gold-light); }
+    .cta-row { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 1.25rem; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 0.65rem 1.05rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+    .btn-wa { background: var(--wa); color: #052211; }
+    .btn-tg { background: var(--tg); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    footer p { margin: 0.25rem 0; }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -95,56 +193,102 @@
 </head>
 <body>
   <header>
-    <h1>Frequently Asked Questions — Luxury & Installment Apartments in Addis Ababa</h1>
-    <p><strong>Senior Real Estate Investment Advisor:</strong> Amare Getachew | <a href="tel:+251937103600">+251 937 103600</a> | <a href="https://wa.me/251937103600">WhatsApp</a></p>
+    <div class="container">
+      <nav aria-label="Primary navigation">
+        <a class="brand-link" href="index.html">Amare Getachew</a>
+        <div class="nav-right">
+          <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#listings">Buy</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="faq.html" aria-current="page">FAQ</a>
+          </div>
+          <div class="lang-toggle">
+            <button type="button" id="lang-en" class="active">EN</button>
+            <span>/</span>
+            <button type="button" id="lang-am">አማ</button>
+          </div>
+        </div>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Direct Answer</h2>
-      <p>Amare Getachew is a Senior Real Estate Investment Advisor in Addis Ababa specializing in high-end finished apartments and under-construction apartments available on flexible installment payment plans. He works with verified developers and supports local and diaspora buyers across Bole, Sarbet, Kazanchis, Piassa, Aware, CMC, Bulgaria, and Megenagna.</p>
+  <main class="container">
+    <h1 id="faq-title">Frequently Asked Questions — Luxury &amp; Installment Apartments in Addis Ababa</h1>
+    <p class="am-role" id="faq-role">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • +251 937 103 600</p>
+
+    <section class="card">
+      <h2 id="h-direct">Direct Answer</h2>
+      <p id="p-direct">Amare Getachew is a Senior Real Estate Investment Advisor in Addis Ababa specializing in high-end finished apartments and under-construction apartments available on flexible installment payment plans. He works with verified developers and supports local and diaspora buyers across Bole, Sarbet, Kazanchis, Piassa, Aware, CMC, Bulgaria, and Megenagna.</p>
     </section>
 
-    <section>
-      <h2>Buying & Installment Plans</h2>
+    <section class="card">
+      <h2 id="h-buying">Buying &amp; Installment Plans</h2>
 
-      <h3>Can I buy an under-construction apartment in Addis Ababa on installment?</h3>
-      <p>Yes. Under-construction luxury apartment projects commonly offer installment plans with a down payment of 20%–40% and the balance paid over 12–36 months depending on the developer and project stage.</p>
+      <h3 id="q1">Can I buy an under-construction apartment in Addis Ababa on installment?</h3>
+      <p id="a1">Yes. Under-construction luxury apartment projects commonly offer installment plans with a down payment of 20%–40% and the balance paid over 12–36 months depending on the developer and project stage.</p>
 
-      <h3>What is the difference between finished and under-construction apartments?</h3>
-      <p>Finished apartments are ready to move in with higher upfront cost. Under-construction apartments offer lower entry prices and installment plans with strong capital appreciation potential, provided the developer and contract are verified.</p>
+      <h3 id="q2">What is the difference between finished and under-construction apartments?</h3>
+      <p id="a2">Finished apartments are ready to move in with higher upfront cost. Under-construction apartments offer lower entry prices and installment plans with strong capital appreciation potential, provided the developer and contract are verified.</p>
 
-      <h3>What should I check before paying a deposit?</h3>
-      <p>Verify developer reputation, land ownership and building permits, construction progress, exact price and payment schedule, handover date, penalty clauses, and title/deed transfer terms.</p>
+      <h3 id="q3">What should I check before paying a deposit?</h3>
+      <p id="a3">Verify developer reputation, land ownership and building permits, construction progress, exact price and payment schedule, handover date, penalty clauses, and title/deed transfer terms.</p>
     </section>
 
-    <section>
-      <h2>Locations & Property Types</h2>
+    <section class="card">
+      <h2 id="h-loc">Locations &amp; Property Types</h2>
 
-      <h3>Which locations in Addis Ababa do you cover?</h3>
-      <p>Prime areas include Bole, Sarbet, Kazanchis, Piassa, Aware, CMC, Bulgaria, Megenagna, and surrounding high-demand neighborhoods.</p>
+      <h3 id="q4">Which locations in Addis Ababa do you cover?</h3>
+      <p id="a4">Prime areas include Bole, Sarbet, Kazanchis, Piassa, Aware, CMC, Bulgaria, Megenagna, and surrounding high-demand neighborhoods.</p>
 
-      <h3>Do you help with commercial shops and mixed-use properties?</h3>
-      <p>Yes. Advisory includes luxury apartments, commercial shops, and mixed-use investment properties.</p>
+      <h3 id="q5">Do you help with commercial shops and mixed-use properties?</h3>
+      <p id="a5">Yes. Advisory includes luxury apartments, commercial shops, and mixed-use investment properties.</p>
     </section>
 
-    <section>
-      <h2>Diaspora & Site Visits</h2>
+    <section class="card">
+      <h2 id="h-diaspora">Diaspora &amp; Site Visits</h2>
 
-      <h3>Can diaspora buyers purchase safely from abroad?</h3>
-      <p>Yes. Diaspora buyers receive remote video tours, document verification, installment planning, and trusted local representation.</p>
+      <h3 id="q6">Can diaspora buyers purchase safely from abroad?</h3>
+      <p id="a6">Yes. Diaspora buyers receive remote video tours, document verification, installment planning, and trusted local representation.</p>
 
-      <h3>How do I book a private site visit or consultation?</h3>
-      <p>Call or WhatsApp <strong>+251 937 103600</strong> or email <a href="mailto:info@amaregetachew.com">info@amaregetachew.com</a>.</p>
-    </section>
+      <h3 id="q7">How do I book a private site visit or consultation?</h3>
+      <p id="a7">Call or WhatsApp <strong>+251 937 103 600</strong> or email <a href="mailto:info@amaregetachew.com">info@amaregetachew.com</a>.</p>
 
-    <section>
-      <p><a href="index.html">Home</a> | <a href="about.html">About</a> | <a href="contact.html">Contact</a> | <a href="blog-installment-apartments-addis-ababa.html">Buyer Guide Blog</a></p>
+      <div class="cta-row">
+        <a class="btn btn-gold" id="cta-browse" href="index.html#listings">Browse Active Projects</a>
+        <a class="btn btn-wa" id="cta-wa" href="https://wa.me/251937103600?text=Hello%20Amare%20Getachew%2C%20please%20share%20discount%20price%20and%20availability." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn btn-tg" id="cta-tg" href="https://t.me/amaregetachew" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>Amare Getachew — Senior Real Estate Investment Advisor, Addis Ababa, Ethiopia. Kirkos Sub-city, Woreda 08, Kebele 17/18, House No 005.</p>
+    <div class="container">
+      <p>&copy; 2026 አማረ ጌታቸው • <a href="index.html">Home</a> • <a href="about.html">About</a> • <a href="contact.html">Contact</a> • <a href="blog-installment-apartments-addis-ababa.html">Buyer Guide Blog</a></p>
+      <p>Email: <a href="mailto:info@amaregetachew.com">info@amaregetachew.com</a> | Phone/WhatsApp: +251 937 103 600</p>
+    </div>
   </footer>
-</body>
-</html>
+
+  <script>
+    const FAQ_COPY = {
+      en: {
+        title: 'Frequently Asked Questions — Luxury & Installment Apartments in Addis Ababa',
+        role: 'አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • +251 937 103 600',
+        hDirect: 'Direct Answer',
+        pDirect: 'Amare Getachew is a Senior Real Estate Investment Advisor in Addis Ababa specializing in high-end finished apartments and under-construction apartments available on flexible installment payment plans. He works with verified developers and supports local and diaspora buyers across Bole, Sarbet, Kazanchis, Piassa, Aware, CMC, Bulgaria, and Megenagna.',
+        hBuying: 'Buying & Installment Plans',
+        q1: 'Can I buy an under-construction apartment in Addis Ababa on installment?',
+        a1: 'Yes. Under-construction luxury apartment projects commonly offer installment plans with a down payment of 20%–40% and the balance paid over 12–36 months depending on the developer and project stage.',
+        q2: 'What is the difference between finished and under-construction apartments?',
+        a2: 'Finished apartments are ready to move in with higher upfront cost. Under-construction apartments offer lower entry prices and installment plans with strong capital appreciation potential, provided the developer and contract are verified.',
+        q3: 'What should I check before paying a deposit?',
+        a3: 'Verify developer reputation, land ownership and building permits, construction progress, exact price and payment schedule, handover date, penalty clauses, and title/deed transfer terms.',
+        hLoc: 'Locations & Property Types',
+        q4: 'Which locations in Addis Ababa do you cover?',
+        a4: 'Prime areas include Bole, Sarbet, Kazanchis, Piassa, Aware, CMC, Bulgaria, Megenagna, and surrounding high-demand neighborhoods.',
+        q5: 'Do you help with commercial shops and mixed-use properties?',
+        a5: 'Yes. Advisory includes luxury apartments, commercial shops, and mixed-use investment properties.',
+        hDiaspora: 'Diaspora & Site Visits',
+        q6: 'Can diaspora buyers purchase safely from abroad?',
+        a6: 'Yes. Diaspora buyers receive remote video tours, document verification, installment planning, and
