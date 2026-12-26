@@ -69,7 +69,7 @@
     }
     .wa-glow-top-right:hover, .wa-glow-top-right:focus-visible {
       transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 0 28px rgba(37, 211, 102, 0.85), 0 14px 30px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 0 30px rgba(37, 211, 102, 0.92), 0 14px 30px rgba(0, 0, 0, 0.65);
     }
     .wa-glow-top-right img {
       width: 28px;
@@ -218,12 +218,22 @@
     .btn-wa, .btn-call, .btn-tg, .btn-sync {
       text-decoration: none; padding: 0.58rem 0.92rem; border-radius: 9px;
       font-weight: 800; font-size: 0.84rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; cursor: pointer;
+      transition: box-shadow 0.18s ease, transform 0.18s ease, filter 0.18s ease;
     }
     .btn-wa { background: var(--wa); color: #052211; }
     .btn-call { background: linear-gradient(135deg, var(--gold-light), var(--call)); color: var(--navy); }
     .btn-tg { background: var(--tg); color: #fff; }
     .btn-sync { border: 1px solid var(--border); background: rgba(15, 33, 55, 0.85); color: var(--gold-light); }
     .btn-wa img { width: 18px; height: 18px; border-radius: 999px; object-fit: cover; background: #fff; padding: 1px; }
+
+    .btn-wa:hover, .btn-wa:focus-visible, .btn-wa:active {
+      box-shadow: 0 0 24px rgba(37, 211, 102, 0.95);
+      filter: brightness(1.06);
+    }
+    .btn-call:hover, .btn-call:focus-visible, .btn-call:active {
+      box-shadow: 0 0 24px rgba(234, 179, 8, 0.95);
+      filter: brightness(1.06);
+    }
 
     .status-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
@@ -240,8 +250,8 @@
       transform: scale(0.97);
     }
 
-    /* Cursor-Reactive Dynamic Cards (Open, Full Content) */
-    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.05rem; perspective: 1000px; }
+    /* Cursor-Reactive Dynamic Cards */
+    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.05rem; perspective: 1000px; align-items: start; }
     .prop-card, .spot-card {
       --rx: 0deg;
       --ry: 0deg;
@@ -258,6 +268,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      cursor: pointer;
     }
     .prop-card::before, .spot-card::before {
       content: "";
@@ -269,11 +280,25 @@
       transition: opacity 0.2s ease;
       background: radial-gradient(320px circle at var(--mx) var(--my), rgba(244, 213, 141, 0.24), transparent 65%);
     }
-    .prop-card:hover, .prop-card:focus-within, .prop-card.highlighted, .spot-card:hover, .spot-card:focus-visible, .spot-card.selected {
+    .prop-card:hover, .prop-card:focus-within, .prop-card.highlighted, .prop-card.expanded, .spot-card:hover, .spot-card:focus-visible, .spot-card.selected {
       border-color: var(--gold-light);
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68), 0 0 26px rgba(223, 181, 92, 0.36);
     }
-    .prop-card:hover::before, .prop-card.highlighted::before, .spot-card:hover::before { opacity: 1; }
+    .prop-card:hover::before, .prop-card.highlighted::before, .prop-card.expanded::before, .spot-card:hover::before { opacity: 1; }
+
+    /* When card is touched/hovered, both WhatsApp & Call glow automatically */
+    .prop-card:hover .prop-actions .btn-wa,
+    .prop-card.highlighted .prop-actions .btn-wa,
+    .prop-card.expanded .prop-actions .btn-wa,
+    .prop-card:focus-within .prop-actions .btn-wa {
+      box-shadow: 0 0 20px rgba(37, 211, 102, 0.85);
+    }
+    .prop-card:hover .prop-actions .btn-call,
+    .prop-card.highlighted .prop-actions .btn-call,
+    .prop-card.expanded .prop-actions .btn-call,
+    .prop-card:focus-within .prop-actions .btn-call {
+      box-shadow: 0 0 20px rgba(234, 179, 8, 0.85);
+    }
 
     .prop-media { position: relative; height: 180px; background: #10243d; display: flex; align-items: flex-end; gap: 0.4rem; padding: 0.75rem; flex-wrap: wrap; }
     .prop-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -296,36 +321,24 @@
     .prop-meta { margin: 0; font-size: 0.84rem; color: var(--muted); }
     .prop-price { margin: 0.1rem 0 0; font-weight: 700; color: var(--gold-light); font-size: 0.88rem; }
 
-    /* Highlighted Action Picker on Card Hover / Touch */
-    .touch-choice {
+    /* In-card expanded details drawer (opened on card click) */
+    .card-details {
       display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-      padding: 0.5rem 0.6rem;
-      border-radius: 10px;
-      background: rgba(244, 213, 141, 0.14);
-      border: 1px solid var(--gold-light);
-      font-size: 0.78rem;
-      color: var(--gold-light);
-      font-weight: 800;
+      margin-top: 0.35rem;
+      padding: 0.75rem;
+      border-radius: 12px;
+      background: rgba(7, 15, 26, 0.78);
+      border: 1px solid rgba(244, 213, 141, 0.32);
+      font-size: 0.82rem;
+      color: #e2e8f0;
     }
-    .prop-card:hover .touch-choice,
-    .prop-card.highlighted .touch-choice,
-    .prop-card:focus-within .touch-choice {
-      display: flex;
-    }
-    .prop-card:hover .prop-actions .btn-wa,
-    .prop-card.highlighted .prop-actions .btn-wa,
-    .prop-card:focus-within .prop-actions .btn-wa {
-      box-shadow: 0 0 18px rgba(37, 211, 102, 0.65);
-    }
-    .prop-card:hover .prop-actions .btn-call,
-    .prop-card.highlighted .prop-actions .btn-call,
-    .prop-card:focus-within .prop-actions .btn-call {
-      box-shadow: 0 0 18px rgba(234, 179, 8, 0.65);
-    }
-    .prop-actions { margin-top: auto; padding-top: 0.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .prop-card.expanded .card-details { display: block; }
+    .card-details-row { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.25rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .card-details-row:last-child { border-bottom: none; }
+    .card-details-row span { color: var(--muted); }
+    .card-details-row strong { color: var(--gold-light); text-align: right; }
+
+    .prop-actions { margin-top: auto; padding-top: 0.55rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 
     /* Contact & Social Media Section (Telegram Primary) */
     .social-section {
@@ -357,7 +370,7 @@
     .social-pill:hover { border-color: var(--gold-light); color: var(--gold-light); }
     .social-pill.tg-primary:hover { color: #fff; box-shadow: 0 0 18px rgba(29, 155, 240, 0.55); }
 
-    /* Compare & Details Modal */
+    /* Compare Modal */
     .compare-tray { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 50; width: min(540px, 92%); background: #0e223b; border: 1px solid var(--gold); border-radius: 14px; padding: 0.65rem 0.9rem; display: none; align-items: center; justify-content: space-between; gap: 0.75rem; }
     .compare-tray.visible { display: flex; }
     .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(5,11,20,0.84); display: none; align-items: center; justify-content: center; padding: 1rem; }
@@ -559,6 +572,7 @@
     let showAllProjects = false;
     let lang = 'en';
     const compareIds = new Set();
+    const expandedKeys = new Set();
 
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     const norm = (v) => String(v ?? '').trim().toLowerCase();
@@ -629,8 +643,14 @@
         });
         card.addEventListener('click', (e) => {
           if (e.target.closest('a, button')) return;
+          const key = card.dataset.key;
           container.querySelectorAll('.prop-card.highlighted').forEach((el) => el.classList.remove('highlighted'));
           card.classList.add('highlighted');
+          if (key) {
+            if (expandedKeys.has(key)) expandedKeys.delete(key);
+            else expandedKeys.add(key);
+            card.classList.toggle('expanded', expandedKeys.has(key));
+          }
         });
       });
     }
@@ -705,333 +725,3 @@
     function renderSpotlight() {
       const grid = document.getElementById('spotlight-grid');
       if (!grid || !listings.length) return;
-      const item = listings.find((i) => isKazanchis(i)) || listings.find((i) => i.is_offer) || listings[0];
-      const photo = getPhoto(item);
-      const down = getDownPaymentPct(item);
-      const disc = getDiscountPct(item);
-      const msg = `Hello Amare Getachew, for reservation and price contact us — ${item.project_name || 'this featured project'} (${item.location || 'Addis Ababa'}).`;
-
-      grid.innerHTML = `
-        <div class="spot-card featured" tabindex="0" data-loc="${esc(item.location || '')}">
-          ${photo ? `<img src="${esc(photo)}" alt="${esc(item.project_name || '')}" loading="lazy">` : ''}
-          <div class="spot-overlay">
-            <strong>${esc(item.project_name || 'Featured Project')}</strong>
-            <span>${esc(item.location || 'Addis Ababa')} • ${down}% Down • Up to ${disc}% Off • For reservation &amp; price contact us</span>
-          </div>
-        </div>
-      `;
-
-      const card = grid.querySelector('.spot-card');
-      const activate = () => {
-        card.classList.add('selected');
-        window.open(waUrl(msg), '_blank', 'noopener,noreferrer');
-      };
-      card.addEventListener('click', activate);
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          activate();
-        }
-      });
-      bindDynamicCards(grid);
-    }
-
-    function openDetailsModal(item) {
-      const body = document.getElementById('compare-body');
-      const title = document.getElementById('modal-title');
-      if (!body || !item) return;
-      const down = getDownPaymentPct(item);
-      const disc = getDiscountPct(item);
-      const baths = getBathrooms(item);
-      const msg = `Hello Amare Getachew, for reservation and price contact us — ${item.project_name || 'this project'} (${item.location || 'Addis Ababa'}).`;
-
-      if (title) title.textContent = item.project_name || 'Project Details';
-      body.innerHTML = `
-        <table class="cmp-table">
-          <tr><th>Location</th><td>${esc(item.location || 'Addis Ababa')}</td></tr>
-          <tr><th>Category</th><td>${esc(item.category || 'Property')}</td></tr>
-          <tr><th>Layout</th><td>${item.bedrooms ? `🛏️ ${esc(item.bedrooms)} Bedroom` : '🏢 Commercial Shop'} • ${baths ? `🚿 ${esc(baths)} Bathroom` : '🚿 On-site'}</td></tr>
-          <tr><th>Size</th><td>📐 ${item.size_m2 ? `${esc(item.size_m2)} m²` : 'PP (Ask)'}</td></tr>
-          <tr><th>Down Payment</th><td>${down}% (${isKazanchis(item) ? 'Kazanchis 15% tier' : 'Standard 20% tier'})</td></tr>
-          <tr><th>100% Pay Discount</th><td>Up to ${disc}%</td></tr>
-          <tr><th>Amenities</th><td>${esc(item.amenities || 'Details on inquiry')}</td></tr>
-          <tr><th>Project Notes</th><td>${esc(item.written_info || item.payment_summary || 'For reservation and price contact us.')}</td></tr>
-        </table>
-        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin-top:1rem;">
-          <a class="btn-wa" href="${waUrl(msg)}" target="_blank" rel="noopener noreferrer"><img src="${WA_ICON_SRC}" alt="" onerror="this.style.display='none'"><span>WhatsApp</span></a>
-          <a class="btn-call" href="${telUrl()}">📞 Call Keypad</a>
-          <a class="btn-tg" href="${tgUrl(msg)}" target="_blank" rel="noopener noreferrer">✈ Telegram</a>
-        </div>
-      `;
-      document.getElementById('compare-modal').classList.add('open');
-    }
-
-    function renderGrid() {
-      const filtered = listings.filter((i) => matchesFilter(i));
-      const { visible: rows, totalFiltered, capped } = curateFrontPage(filtered);
-      const grid = document.getElementById('listings-grid');
-      const toggleBtn = document.getElementById('toggle-all-btn');
-
-      if (toggleBtn) {
-        toggleBtn.textContent = showAllProjects ? 'Front Page View' : `Show All (${listings.length})`;
-        toggleBtn.classList.toggle('active', showAllProjects);
-      }
-
-      if (!rows.length) {
-        grid.innerHTML = '<p style="color:var(--muted);">No matching projects found. Tap Reset Filters to view all active properties.</p>';
-        return;
-      }
-
-      grid.innerHTML = rows.map((item, idx) => {
-        const key = getItemKey(item, idx);
-        const photo = getPhoto(item);
-        const bedsLabel = item.bedrooms ? `🛏️ ${esc(item.bedrooms)} BR` : '🏢 Shop';
-        const baths = getBathrooms(item);
-        const bathLabel = baths ? `🚿 ${esc(baths)} Bath` : '🚿 On-site';
-        const sizeLabel = item.size_m2 ? `📐 ${esc(item.size_m2)} m²` : '📐 PP';
-        const down = getDownPaymentPct(item);
-        const disc = getDiscountPct(item);
-        const checked = compareIds.has(key) ? ' active' : '';
-        const infoText = getWrittenInfo(item);
-        const msg = `Hello Amare Getachew, for reservation and price contact us — ${item.project_name || 'this project'} (${item.location || 'Addis Ababa'}).`;
-
-        return `
-          <article class="prop-card" data-key="${esc(key)}">
-            <div class="prop-media">
-              ${photo ? `<img src="${esc(photo)}" alt="${esc(item.project_name || '')}" loading="lazy">` : ''}
-              <span class="chip">${esc(item.category || 'Property')}</span>
-              <span class="chip">${down}% Down</span>
-              <span class="chip">Up to ${disc}% Off</span>
-            </div>
-            <div class="prop-body">
-              <div class="prop-top">
-                <h3>${esc(item.project_name || 'Project')}</h3>
-                <div class="card-tools">
-                  <button type="button" class="cmp-btn detail-btn" data-key="${esc(key)}">Open</button>
-                  <button type="button" class="cmp-btn${checked}" data-key="${esc(key)}">${compareIds.has(key) ? 'Added' : 'Compare'}</button>
-                </div>
-              </div>
-              <div class="spec-strip">
-                <span class="spec-tag">📍 ${esc(item.location || 'Addis Ababa')}</span>
-                <span class="spec-tag">${bedsLabel}</span>
-                <span class="spec-tag">${bathLabel}</span>
-                <span class="spec-tag">${sizeLabel}</span>
-              </div>
-              ${infoText ? `<p class="prop-meta">${esc(infoText)}</p>` : ''}
-              <p class="prop-price">Price: ${esc(item.price_display || 'PP')} • For reservation and price contact us</p>
-              <div class="touch-choice">
-                <span>Pick action:</span>
-                <span>WhatsApp (Phone) or Call</span>
-              </div>
-              <div class="prop-actions">
-                <a class="btn-wa" href="${waUrl(msg)}" target="_blank" rel="noopener noreferrer"><img src="${WA_ICON_SRC}" alt="" onerror="this.style.display='none'"><span>WhatsApp</span></a>
-                <a class="btn-call" href="${telUrl()}">📞 Call</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('.detail-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = listings.findIndex((it, i) => getItemKey(it, i) === btn.dataset.key);
-          if (idx >= 0) openDetailsModal(listings[idx]);
-        });
-      });
-
-      grid.querySelectorAll('.cmp-btn:not(.detail-btn)').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const k = btn.dataset.key;
-          if (compareIds.has(k)) compareIds.delete(k);
-          else if (compareIds.size < 4) compareIds.add(k);
-          updateCompareTray();
-          renderGrid();
-        });
-      });
-
-      bindDynamicCards(grid);
-
-      if (statusEl && listings.length > 1) {
-        statusEl.textContent = capped
-          ? `Showing ${rows.length} corridor picks on front page (${totalFiltered} active total — tap Show All to expand)`
-          : `Showing ${rows.length} of ${totalFiltered} active projects`;
-      }
-    }
-
-    function updateCompareTray() {
-      const tray = document.getElementById('compare-tray');
-      const count = document.getElementById('compare-count');
-      if (count) count.textContent = `${compareIds.size} selected`;
-      if (tray) tray.classList.toggle('visible', compareIds.size > 0);
-    }
-
-    function openCompareModal() {
-      const items = listings.filter((item, idx) => compareIds.has(getItemKey(item, idx)));
-      const body = document.getElementById('compare-body');
-      const title = document.getElementById('modal-title');
-      if (!items.length || !body) return;
-      if (title) title.textContent = 'Side-by-Side Comparison';
-      const cell = (fn) => items.map((it) => `<td>${esc(fn(it))}</td>`).join('');
-      body.innerHTML = `
-        <table class="cmp-table">
-          <tr><th>Feature</th>${cell((i) => i.project_name || '-')}</tr>
-          <tr><th>Location</th>${cell((i) => i.location || '-')}</tr>
-          <tr><th>Category</th>${cell((i) => i.category || '-')}</tr>
-          <tr><th>Rooms</th>${cell((i) => `${i.bedrooms ? `🛏️ ${i.bedrooms} BR` : '🏢 Shop'} • ${getBathrooms(i) ? `🚿 ${getBathrooms(i)} Bath` : 'On-site'}`)}</tr>
-          <tr><th>Size</th>${cell((i) => i.size_m2 ? `📐 ${i.size_m2} m²` : 'PP')}</tr>
-          <tr><th>Down Payment</th>${cell((i) => `${getDownPaymentPct(i)}%`)}</tr>
-          <tr><th>100% Pay Discount</th>${cell((i) => `Up to ${getDiscountPct(i)}%`)}</tr>
-          <tr><th>Amenities</th>${cell((i) => i.amenities || '-')}</tr>
-          <tr><th>Project Notes</th>${cell((i) => i.written_info || i.payment_summary || '-')}</tr>
-        </table>
-      `;
-      document.getElementById('compare-modal').classList.add('open');
-    }
-
-    document.getElementById('nav-home')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    document.getElementById('nav-buy')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      scrollToId('listings');
-    });
-    document.getElementById('top-explore')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      scrollToId('listings');
-    });
-
-    document.getElementById('open-compare')?.addEventListener('click', openCompareModal);
-    document.getElementById('nav-compare')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (!compareIds.size) compareIds.add(getItemKey(listings[0], 0));
-      openCompareModal();
-    });
-    document.getElementById('close-compare')?.addEventListener('click', () => document.getElementById('compare-modal').classList.remove('open'));
-    document.getElementById('compare-modal')?.addEventListener('click', (e) => {
-      if (e.target.id === 'compare-modal') e.currentTarget.classList.remove('open');
-    });
-    document.getElementById('clear-compare')?.addEventListener('click', () => { compareIds.clear(); updateCompareTray(); renderGrid(); });
-
-    document.querySelectorAll('#cat-pills .cat-pill').forEach((pill) => {
-      pill.addEventListener('click', () => {
-        document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.classList.remove('active'));
-        pill.classList.add('active');
-        activeCat = pill.dataset.cat || '';
-        const sel = document.getElementById('cat-select');
-        if (sel) sel.value = activeCat;
-        renderGrid();
-      });
-    });
-
-    function runSearch(e) {
-      if (e) e.preventDefault();
-      const sel = document.getElementById('cat-select');
-      activeCat = sel ? sel.value : '';
-      document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.classList.toggle('active', (p.dataset.cat || '') === activeCat));
-      renderGrid();
-      scrollToId('listings');
-    }
-
-    document.getElementById('search-form')?.addEventListener('submit', runSearch);
-    document.getElementById('search-btn')?.addEventListener('click', runSearch);
-    document.getElementById('q-input')?.addEventListener('input', renderGrid);
-    document.getElementById('loc-filter')?.addEventListener('change', renderGrid);
-    document.getElementById('cat-select')?.addEventListener('change', (e) => {
-      activeCat = e.target.value;
-      document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.classList.toggle('active', (p.dataset.cat || '') === activeCat));
-      renderGrid();
-    });
-
-    document.getElementById('toggle-all-btn')?.addEventListener('click', () => {
-      showAllProjects = !showAllProjects;
-      renderGrid();
-    });
-
-    document.getElementById('reset-filters')?.addEventListener('click', () => {
-      activeCat = '';
-      showAllProjects = false;
-      const q = document.getElementById('q-input');
-      const loc = document.getElementById('loc-filter');
-      const cat = document.getElementById('cat-select');
-      if (q) q.value = '';
-      if (loc) loc.value = '';
-      if (cat) cat.value = '';
-      document.querySelectorAll('#cat-pills .cat-pill').forEach((p) => p.classList.toggle('active', (p.dataset.cat || '') === ''));
-      renderGrid();
-    });
-
-    function setLang(next) {
-      lang = next;
-      document.getElementById('lang-en')?.classList.toggle('active', lang === 'en');
-      document.getElementById('lang-am')?.classList.toggle('active', lang === 'am');
-      if (lang === 'am') {
-        document.getElementById('txt-ribbon').textContent = 'ካዛንቺስ 15% • ሌሎች 20% • እስከ 30% ቅናሽ';
-        document.getElementById('txt-title').textContent = 'የህልምዎን ንብረት ይኑሩዎት';
-      } else {
-        document.getElementById('txt-ribbon').textContent = 'Kazanchis from 15% Down • Other Projects 20% Down • Up to 30% Off (100% Pay)';
-        document.getElementById('txt-title').textContent = 'Own Your Dream Property';
-      }
-    }
-    document.getElementById('lang-en')?.addEventListener('click', () => setLang('en'));
-    document.getElementById('lang-am')?.addEventListener('click', () => setLang('am'));
-
-    const statusEl = document.getElementById('feed-status');
-
-    async function loadSupabase() {
-      if (statusEl) statusEl.textContent = 'Syncing live projects...';
-      const endpoints = [
-        `${SUPABASE_URL}/rest/v1/properties?active=eq.true&select=*&order=created_at.desc`,
-        `${SUPABASE_URL}/rest/v1/properties?active=eq.true&select=*`
-      ];
-      const headerSets = [
-        { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
-        { apikey: SUPABASE_ANON_KEY }
-      ];
-
-      let rows = null;
-      let lastStatus = '';
-      for (const url of endpoints) {
-        for (const headers of headerSets) {
-          try {
-            const res = await fetch(url, { headers, cache: 'no-store' });
-            lastStatus = String(res.status);
-            if (res.ok) {
-              const data = await res.json();
-              if (Array.isArray(data) && data.length) {
-                rows = data;
-                break;
-              }
-            }
-          } catch (err) {
-            console.error('Supabase fetch error:', err);
-          }
-        }
-        if (rows) break;
-      }
-
-      if (rows) {
-        listings = rows;
-      } else if (statusEl) {
-        statusEl.textContent = lastStatus ? `Backup preview (Supabase status ${lastStatus})` : 'Backup preview (offline)';
-      }
-
-      const locs = [...new Set(listings.map((i) => String(i.location || '').trim()).filter(Boolean))].sort();
-      const locEl = document.getElementById('loc-filter');
-      if (locEl) {
-        const prevLoc = locEl.value;
-        locEl.innerHTML = '<option value="">Location</option>' + locs.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
-        if (locs.includes(prevLoc)) locEl.value = prevLoc;
-      }
-      renderSpotlight();
-      renderGrid();
-    }
-
-    document.getElementById('sync-btn')?.addEventListener('click', loadSupabase);
-
-    renderSpotlight();
-    renderGrid();
-    loadSupabase();
-  </script>
-</body>
-</html>
