@@ -6,7 +6,7 @@
   <link rel="canonical" href="https://www.amaregetachew.com/about.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <title>About Amare Getachew | Addis Ababa Real Estate Investment Advisor</title>
-  <meta name="description" content="Learn about Amare Getachew (አማረ ጌታቸው), real estate investment advisor in Addis Ababa specializing in off-plan apartments, commercial shops, 15% down plans, and PP inquiries.">
+  <meta name="description" content="Learn about Amare Getachew (አማረ ጌታቸው), real estate investment advisor in Addis Ababa specializing in apartments, commercial shops, and flexible payment plans.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Amare Getachew Real Estate">
   <meta property="og:url" content="https://www.amaregetachew.com/about.html">
@@ -15,7 +15,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261226">
   <style>
-    /* Safe fallback styles if style.css has not loaded yet */
     :root {
       --navy: #0a1626;
       --gold: #dfb55c;
@@ -50,9 +49,29 @@
       padding: 0.95rem 0;
       flex-wrap: wrap;
     }
+    .brand-link { color: var(--text); text-decoration: none; font-weight: 800; }
+    .nav-right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
     .nav-links { display: flex; gap: 1.1rem; flex-wrap: wrap; }
     nav a { color: var(--text); text-decoration: none; font-weight: 600; }
     nav a[aria-current="page"] { color: var(--gold-light); }
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: rgba(7, 15, 26, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+    }
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+    .lang-toggle button.active { color: var(--gold-light); }
     main { padding: 2.5rem 0 3rem; }
     h1 { margin: 0 0 0.4rem; font-size: clamp(2rem, 4vw, 2.8rem); }
     .am-role { margin: 0 0 1.25rem; color: var(--gold-light); font-weight: 700; }
@@ -63,6 +82,7 @@
       padding: 1.5rem;
       margin-bottom: 1.25rem;
     }
+    h2 { margin: 0 0 0.65rem; font-size: 1.25rem; color: var(--gold-light); }
     ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
     li { margin-bottom: 0.55rem; }
     .cta-row { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 1.25rem; }
@@ -82,6 +102,7 @@
       padding: 1.5rem 0 2.5rem;
       color: var(--muted);
       font-size: 0.9rem;
+      text-align: center;
     }
     footer p { margin: 0.25rem 0; }
   </style>
@@ -90,56 +111,114 @@
   <header>
     <div class="container">
       <nav aria-label="Primary navigation">
-        <a href="index.html">Amare Getachew</a>
-        <div class="nav-links">
-          <a href="index.html">Home</a>
-          <a href="about.html" aria-current="page">About</a>
-          <a href="contact.html">Contact</a>
+        <a class="brand-link" href="index.html">Amare Getachew</a>
+        <div class="nav-right">
+          <div class="nav-links">
+            <a id="nav-home" href="index.html">Home</a>
+            <a id="nav-buy" href="index.html#listings">Buy</a>
+            <a id="nav-about" href="about.html" aria-current="page">About</a>
+            <a id="nav-contact" href="contact.html">Contact</a>
+          </div>
+          <div class="lang-toggle">
+            <button type="button" id="lang-en" class="active">EN</button>
+            <span>/</span>
+            <button type="button" id="lang-am">አማ</button>
+          </div>
         </div>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <h1>About Amare Getachew</h1>
-    <p class="am-role am-text">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • Addis Ababa, Ethiopia</p>
+    <h1 id="about-title">About Amare Getachew</h1>
+    <p class="am-role am-text" id="about-role">አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • Addis Ababa, Ethiopia</p>
 
     <section class="card">
-      <p>
+      <p id="about-p1">
         I am a real estate sales consultant and investment advisor based in Addis Ababa, Ethiopia,
         focused on helping local and diaspora buyers evaluate off-plan apartments and commercial shops.
-        Working with developer allocations—including flexible installment structures from 15% down
-        payment and full-payment discount options—I guide clients from initial comparison through
-        reservation and handover.
+        Working with developer allocations and flexible installment options, I guide clients from
+        initial comparison through reservation and handover.
       </p>
-      <p>
+      <p id="about-p2">
         My goal is straightforward, practical guidance at every stage, with clear documentation
         checks, payment-plan comparisons, and direct coordination on availability.
       </p>
     </section>
 
     <section class="card">
-      <h2>My Approach</h2>
+      <h2 id="approach-heading">My Approach</h2>
       <ul>
-        <li><strong>Transparency:</strong> Clear communication on pricing status (PP), installment milestones, and project terms.</li>
-        <li><strong>Data-Driven:</strong> Side-by-side comparisons across corridors, unit sizes, and payment options before you commit.</li>
-        <li><strong>Client-First:</strong> Recommendations tailored to your timeline, budget, and holding strategy.</li>
+        <li id="point-1"><strong>Transparency:</strong> Clear communication on pricing status (PP), installment milestones, and project terms.</li>
+        <li id="point-2"><strong>Data-Driven:</strong> Side-by-side comparisons across corridors, unit sizes, and payment options before you commit.</li>
+        <li id="point-3"><strong>Client-First:</strong> Recommendations tailored to your timeline, budget, and holding strategy.</li>
       </ul>
 
       <div class="cta-row">
-        <a class="btn btn-gold" href="index.html#listings">Browse Active Projects</a>
-        <a class="btn btn-wa" href="https://wa.me/251937103600?text=Hello%20Amare%20Getachew%2C%20for%20reservation%20and%20price%20contact%20us." target="_blank" rel="noopener noreferrer">WhatsApp (PP)</a>
-        <a class="btn btn-tg" href="https://t.me/amaregetachew" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a class="btn btn-gold" id="cta-browse" href="index.html#listings">Browse Active Projects</a>
+        <a class="btn btn-wa" id="cta-wa" href="https://wa.me/251937103600?text=Hello%20Amare%20Getachew%2C%20please%20share%20discount%20price%20and%20availability." target="_blank" rel="noopener noreferrer">Ask Discount Price</a>
+        <a class="btn btn-tg" id="cta-tg" href="https://t.me/amaregetachew" target="_blank" rel="noopener noreferrer">Telegram</a>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <p>&copy; 2026 Amare Getachew Haile. All rights reserved.</p>
+      <p>&copy; 2026 አማረ ጌታቸው • <a href="index.html" style="color:var(--gold-light);">Home</a> • <a href="about.html" style="color:var(--gold-light);">About</a> • <a href="contact.html" style="color:var(--gold-light);">Contact</a></p>
       <p>Email: <a href="mailto:info@amaregetachew.com" style="color:var(--gold-light);">info@amaregetachew.com</a> | Phone/WhatsApp: +251 937 103 600</p>
-      <p>TIN: 0051845324 | Addis Ababa, Kirkos Sub-city, Woreda 08, Kebele 17/18, House No 005, Ethiopia</p>
     </div>
   </footer>
+
+  <script>
+    const COPY = {
+      en: {
+        role: 'አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • Addis Ababa, Ethiopia',
+        title: 'About Amare Getachew',
+        p1: 'I am a real estate sales consultant and investment advisor based in Addis Ababa, Ethiopia, focused on helping local and diaspora buyers evaluate off-plan apartments and commercial shops. Working with developer allocations and flexible installment options, I guide clients from initial comparison through reservation and handover.',
+        p2: 'My goal is straightforward, practical guidance at every stage, with clear documentation checks, payment-plan comparisons, and direct coordination on availability.',
+        heading: 'My Approach',
+        li1: '<strong>Transparency:</strong> Clear communication on pricing status (PP), installment milestones, and project terms.',
+        li2: '<strong>Data-Driven:</strong> Side-by-side comparisons across corridors, unit sizes, and payment options before you commit.',
+        li3: '<strong>Client-First:</strong> Recommendations tailored to your timeline, budget, and holding strategy.',
+        browse: 'Browse Active Projects',
+        wa: 'Ask Discount Price',
+        tg: 'Telegram'
+      },
+      am: {
+        role: 'አማረ ጌታቸው — ሲኒየር የሽያጭ አማካሪ • አዲስ አበባ፣ ኢትዮጵያ',
+        title: 'ስለ አማረ ጌታቸው',
+        p1: 'በአዲስ አበባ የምሰራ የሪል እስቴት ሽያጭ አማካሪ ነኝ፤ የሀገር ውስጥ እና የዲያስፖራ ገዢዎች አፓርታማዎችን እና የንግድ ሱቆችን በጥንቃቄ እንዲመርጡ፣ እንዲያነጻጽሩ እና እስከ ርክክብ ድረስ ግልጽ መመሪያ እሰጣለሁ።',
+        p2: 'ዓላማዬ በእያንዳንዱ ደረጃ ግልጽ የሰነድ ማረጋገጫ፣ የክፍያ አማራጮች ንጽጽር እና ቀጥተኛ የመገኘት ማረጋገጫ ማቅረብ ነው።',
+        heading: 'የአሰራር መርህ',
+        li1: '<strong>ግልጽነት፡</strong> ስለ ዋጋ ሁኔታ (PP)፣ የክፍያ ደረጃዎች እና የፕሮጀክት ውሎች ግልጽ መረጃ።',
+        li2: '<strong>በመረጃ የተደገፈ፡</strong> ከውሳኔ በፊት በአካባቢ፣ በስፋት እና በክፍያ አማራጮች መካከል ንጽጽር።',
+        li3: '<strong>ደንበኛን ያማከለ፡</strong> ከጊዜ ሰሌዳዎ፣ ከበጀትዎ እና ከይዞታ ስትራቴጂዎ ጋር የሚጣጣም ምክር።',
+        browse: 'ንቁ ፕሮጀክቶችን ይመልከቱ',
+        wa: 'የቅናሽ ዋጋ ይጠይቁ',
+        tg: 'ቴሌግራም'
+      }
+    };
+
+    function setLang(lang) {
+      const c = COPY[lang] || COPY.en;
+      document.documentElement.lang = lang === 'am' ? 'am' : 'en';
+      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('lang-am').classList.toggle('active', lang === 'am');
+      document.getElementById('about-title').textContent = c.title;
+      document.getElementById('about-role').textContent = c.role;
+      document.getElementById('about-p1').textContent = c.p1;
+      document.getElementById('about-p2').textContent = c.p2;
+      document.getElementById('approach-heading').textContent = c.heading;
+      document.getElementById('point-1').innerHTML = c.li1;
+      document.getElementById('point-2').innerHTML = c.li2;
+      document.getElementById('point-3').innerHTML = c.li3;
+      document.getElementById('cta-browse').textContent = c.browse;
+      document.getElementById('cta-wa').textContent = c.wa;
+      document.getElementById('cta-tg').textContent = c.tg;
+    }
+
+    document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
+    document.getElementById('lang-am').addEventListener('click', () => setLang('am'));
+  </script>
 </body>
 </html>
