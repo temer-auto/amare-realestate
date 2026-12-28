@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From land to home | Amare Getachew</title>
+<style>
+body{margin:0;background:#0b1628;color:#fff;font-family:system-ui,sans-serif}
+#track{height:600vh}canvas{position:fixed;inset:0;width:100%;height:100%}
+.glass{position:fixed;background:#0b162899;backdrop-filter:blur(14px);border:1px solid #ffffff33;border-radius:16px;padding:.8rem 1.1rem}
+#text{left:1rem;bottom:1rem;max-width:320px}#top{top:1rem;right:1rem}h1{margin:0 0 .3rem;font-size:1.5rem}
+a,button{font:inherit;color:#f4d58d;background:none;border:0;cursor:pointer;text-decoration:none;margin:0 .4rem}
+#top{left:50%;right:auto;transform:translateX(-50%);border-radius:99px;white-space:nowrap}#text{background:none;border:0;backdrop-filter:none;left:5%;bottom:8%;text-shadow:0 2px 12px #000}
+#h{font:400 clamp(2rem,7vw,3.2rem) Georgia,serif}
+#dots{position:fixed;left:1rem;top:42%;display:grid;gap:14px}#dots i{width:8px;height:8px;border-radius:50%;border:1px solid #fff}#dots i.on{background:#fff}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Animation of a building from empty land to finished apartments"></canvas>
+<div id="track"></div>
+<nav class="glass" id="top"><a href="index.html">Home</a><a href="index.html#listings">Homes</a><a href="contact.html">Contact</a><button id="skip">Pick a floor</button></nav>
+<div id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="glass" id="text" aria-live="polite"><h1 id="h"></h1><div id="t"></div><small>Illustration only, not a real project.</small></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const FLOORS = 18, FH = 1.2;
+const renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.shadowMap.enabled = true;
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
+scene.fog = new THREE.Fog(0xc9b4c8, 80, 230);
+const sun = new THREE.DirectionalLight(0xfff0dd, 1); sun.position.set(20, 30, 15); sun.castShadow = true;
+Object.assign(sun.shadow.camera, { left: -25, right: 25, top: 30, bottom: -25 });
+sun.shadow.mapSize.set(1024, 1024);
+const sky = new THREE.HemisphereLight(0xbcd4ff, 0x6b4a30, 0.6); scene.add(sun, sky);
+const mat = (color, extra) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, ...extra });
+const cube = (w, h, d, m, x, y, z, parent = scene) => {
+  const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+  o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
+};
+const concrete = mat(0xb5b2ac), steel = mat(0xf2b32c), dark = mat(0x2b2f36);
+cube(300, 1, 300, mat(0x8a6a48), 0, -0.5, 0);
+cube(80, 0.05, 5, dark, 0, 0.06, 11);
+for (let i = 0; i < 70; i++) { // neighbourhood
+  const a = i * 2.4, r = 24 + (i % 9) * 4, h = 1.5 + ((i * 7) % 8);
+  cube(3, h, 3, mat([0xd8cbb8, 0xb9685a, 0x9fb0c4, 0xc49a6c][i % 4]), Math.cos(a) * r, h / 2, Math.sin(a) * r);
+}
+const stakes = new THREE.Group(); scene.add(stakes);
+[[-5, -4], [5, -4], [-5, 4], [5, 4]].forEach(([x, z]) => cube(0.2, 1, 0.2, mat(0xe5533d), x, 0.5, z, stakes));
+const base = cube(10, 0.6, 8, concrete, 0, 0.3, 0);
+const floors = [];
+for (let f = 0; f < FLOORS; f++) {
+  const frame = new THREE.Group(), skin = new THREE.Group(), y = 0.6 + f * FH;
+  for (const x of [-4, -1.35, 1.35, 4]) for (const z of [-3, 3]) cube(0.25, FH, 0.25, concrete, x, FH / 2, z, frame);
+  cube(8.6, 0.15, 6.6, concrete, 0, FH, 0, frame);
+  const wall = mat(0xece5d8), glass = mat(0x1878d8, { roughness: 0.08, metalness: 0.35, emissive: 0xffbb55, emissiveIntensity: 0 });
+  cube(8.1, FH - 0.1, 6.1, wall, 0, FH / 2, 0, skin).userData.floor = f + 1;
+  for (const z of [-3.08, 3.08]) {
+    for (let n = 0; n < 4; n++) cube(1.4, 0.75, 0.05, glass, -3 + n * 2, 0.62, z, skin).userData.floor = f + 1;
+    cube(8.5, 0.07, 0.6, dark, 0, 0.14, z * 1.08, skin);
+  }
+  for (const x of [-4.08, 4.08]) for (const z of [-1.5, 1.5]) cube(0.05, 0.75, 1.4, glass, x, 0.62, z, skin);
+  frame.position.y = skin.position.y = y; scene.add(frame, skin);
+  floors.push({ frame, skin, wall, glass, y });
+}
+const crane = new THREE.Group(); scene.add(crane);
+const beam = (parent, a, b, t, m) => {
+  const d = new THREE.Vector3().subVectors(b, a), o = cube(t, t, d.length(), m, 0, 0, 0, parent);
+  o.position.copy(a).addScaledVector(d, 0.5); o.lookAt(parent.localToWorld(b.clone())); return o;
+};
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const lattice = (len, m) => { // steel truss standing on its base
+  const g = new THREE.Group();
+  for (const x of [-0.25, 0.25]) for (const z of [-0.25, 0.25]) beam(g, V(x, 0, z), V(x, len, z), 0.08, m);
+  for (let y = 0, i = 0; y < len - 0.5; y += 0.8, i++) for (const z of [-0.25, 0.25]) beam(g, V(i % 2 ? 0.25 : -0.25, y, z), V(i % 2 ? -0.25 : 0.25, y + 0.8, z), 0.04, m);
+  return g;
+};
+const red = mat(0xd2462f), white0 = mat(0xeeeeee);
+const towers = [[6, -3, steel], [-6.5, -4, red]].map(([x, z, m], i) => {
+  const t = new THREE.Group(); t.position.set(x, 0, z); crane.add(t);
+  const mast = lattice(20, m); t.add(mast);
+  const head = new THREE.Group(); t.add(head);
+  const jib = lattice(i ? 9 : 11, m); jib.rotation.z = i ? 0.9 : -Math.PI / 2 * -1; head.add(jib);
+  if (!i) { const back = lattice(3, m); back.rotation.z = -Math.PI / 2; head.add(back); cube(1, 0.8, 0.8, dark, 3, 0, 0, head); }
+  cube(0.9, 0.8, 0.9, white0, 0, -0.5, 0, head);
+  const hx = i ? -7 : -8, hy = i ? 5.5 : 0;
+  cube(0.04, 4, 0.04, dark, hx, hy - 2, 0, head); cube(1.6, 0.3, 0.8, concrete, hx, hy - 4, 0, head);
+  return { mast, head, extra: i ? -2 : 1 };
+});
+const trees = new THREE.Group(); scene.add(trees);
+for (let i = -3; i <= 3; i++) if (i) {
+  cube(0.25, 1, 0.25, mat(0x4a3020), i * 2.4, 0.5, 7, trees);
+  const top = new THREE.Mesh(new THREE.SphereGeometry(0.8, 12, 10), mat(0x2f7a4f));
+  top.position.set(i * 2.4, 1.6, 7); top.castShadow = true; trees.add(top);
+}
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMappingExposure = 1.1;
+const life = new THREE.Group(); life.visible = false; scene.add(life);
+const ball = (r, m, x, y, z, parent = life) => {
+  const o = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), m);
+  o.position.set(x, y, z); o.castShadow = true; parent.add(o); return o;
+};
+const grass = mat(0x4f8a45), leaf = mat(0x2f6f3a), leaf2 = mat(0x5a9a48), wood = mat(0x8b5a36), asphalt = mat(0x34373d), white = mat(0xf2f2f2);
+// facade: stone fins, balcony glass and planters on each floor
+const stone = mat(0x9a6f52), rail = mat(0xaed4e6, { transparent: true, opacity: 0.45, roughness: 0.1 });
+floors.forEach((f, i) => {
+  for (const x of [-4.15, -2, 2, 4.15]) cube(0.16, FH, 0.22, stone, x, FH / 2, 3.15, f.skin);
+  for (const x of [-3, -1, 1, 3]) {
+    cube(1.5, 0.4, 0.04, rail, x, 0.4, 3.62, f.skin);
+    if ((i + x) % 3 === 0) ball(0.2, leaf2, x + 0.4, 0.35, 3.4, f.skin);
+  }
+});
+// lawn, paths, roads and cars
+cube(24, 0.04, 17, grass, 0, 0.02, 0.5, life); cube(2, 0.05, 6, concrete, 0, 0.04, 6, life);
+cube(5, 0.05, 80, asphalt, -15, 0.05, 0, life);
+for (let i = -38; i < 40; i += 4) { cube(1.8, 0.02, 0.15, white, i, 0.08, 11, life); cube(0.15, 0.02, 1.8, white, -15, 0.09, i, life); }
+const cars = [0, 1, 2].map((i) => {
+  const car = new THREE.Group(); life.add(car);
+  cube(2.1, 0.55, 1, mat(0x1d5fbf, { metalness: 0.3, roughness: 0.35 }), 0, 0.52, 0, car); cube(2, 0.45, 0.96, mat(0xf4f4f4), 0, 1.02, 0, car); cube(1.6, 0.22, 1, dark, 0.1, 1.02, 0, car);
+  for (const x of [-0.7, 0.7]) for (const z of [-0.5, 0.5]) ball(0.22, dark, x, 0.25, z, car);
+  car.position.z = i % 2 ? 12.2 : 9.8; return car;
+});
+// leaves: thousands of small two-sided blades
+const leafGeo = new THREE.CircleGeometry(0.11, 5), leafMats = [0x2f6b2f, 0x4c8c3a, 0x6da644].map((c) => mat(c, { side: THREE.DoubleSide }));
+const foliage = (x, y, z, r, tall, count, parent = life) => leafMats.forEach((m) => {
+  const mesh = new THREE.InstancedMesh(leafGeo, m, count), d = new THREE.Object3D();
+  for (let i = 0; i < count; i++) {
+    const u = Math.random() * 2 - 1, a = Math.random() * 6.283, k = Math.cbrt(Math.random()) * r, q = Math.sqrt(1 - u * u);
+    d.position.set(x + q * Math.cos(a) * k, y + u * k * tall, z + q * Math.sin(a) * k);
+    d.rotation.set(Math.random() * 6, Math.random() * 6, 0); d.updateMatrix(); mesh.setMatrixAt(i, d.matrix);
+  }
+  mesh.castShadow = true; parent.add(mesh);
+});
+for (let i = 0; i < 18; i++) {
+  const x = i < 9 ? -12 : 11, z = -7 + (i % 9) * 1.8;
+  cube(0.16, 1.2, 0.16, wood, x, 0.6, z, life); foliage(x, 1.7, z, 0.8, 1, 90);
+}
+for (let i = 0; i < 40; i++) ball(0.18, i % 5 ? leaf2 : mat(0xe4577a), -5 + (i % 20) * 0.53, 0.2, i < 20 ? 4.3 : -4.3);
+// playground: sand, slide, swing
+cube(5, 0.07, 4.5, mat(0xdcc188), 7.6, 0.06, 4.8, life);
+cube(0.8, 0.1, 2.4, mat(0xf2b32c), 6.5, 0.8, 4.8, life).rotation.x = 0.55; cube(0.8, 1.4, 0.1, mat(0x2e6fd8), 6.5, 0.7, 3.8, life);
+for (const x of [8, 10]) cube(0.12, 2, 0.12, mat(0xc0392b), x, 1, 4.6, life);
+cube(2.1, 0.12, 0.12, dark, 9, 2, 4.6, life);
+const swing = new THREE.Group(); swing.position.set(9, 2, 4.6); life.add(swing);
+cube(0.04, 1.4, 0.04, dark, 0, -0.7, 0, swing); cube(0.6, 0.08, 0.3, wood, 0, -1.4, 0, swing);
+const person = (shirt, size, x, z) => {
+  const g = new THREE.Group(); life.add(g);
+  cube(0.3, 0.5, 0.2, mat(shirt), 0, 0.6, 0, g); ball(0.17, mat(0x8a5a3c), 0, 1.05, 0, g);
+  for (const dx of [-0.09, 0.09]) cube(0.1, 0.36, 0.12, dark, dx, 0.18, 0, g);
+  g.scale.setScalar(size); g.position.set(x, 0.05, z); return g;
+};
+const kids = [0xffd23f, 0xff6b6b, 0x4ecdc4, 0x9b5de5].map((c, i) => person(c, 0.7, 7 + i * 0.8, 6));
+[0x1d3557, 0xe76f51, 0x2a9d8f].forEach((c, i) => person(c, 1.15, -2 + i * 2.2, 6.3 + (i % 2)));
+function animate(t) {
+  cars.forEach((c, i) => { c.position.x = ((((t / 180 + i * 17) * (i % 2 ? -1 : 1)) % 60) + 60) % 60 - 30; });
+  kids.forEach((k, i) => { const a = t / 900 + i * 1.6; k.position.set(8 + Math.cos(a) * 1.9, 0.05 + Math.abs(Math.sin(a * 5)) * 0.18, 6 + Math.sin(a) * 0.8); });
+  swing.rotation.x = Math.sin(t / 500) * 0.5;
+}
+// balconies on every window
+const glassRail = mat(0xbfe3f5, { transparent: true, opacity: 0.4, roughness: 0.05 });
+floors.forEach((f, i) => {
+  if (!i) return;
+  const b = (x, z, side) => {
+    const w = side ? 0.55 : 1.6, d = side ? 1.6 : 0.55;
+    cube(w, 0.08, d, white, x, 0.18, z, f.skin);
+    cube(side ? 0.04 : 1.6, 0.35, side ? 1.6 : 0.04, glassRail, x + (side ? Math.sign(x) * 0.26 : 0), 0.4, z + (side ? 0 : Math.sign(z) * 0.26), f.skin);
+  };
+  for (const z of [-3.35, 3.35]) for (let n = 0; n < 4; n++) b(-3 + n * 2, z, false);
+  for (const x of [-4.35, 4.35]) for (const z of [-1.5, 1.5]) b(x, z, true);
+});
+// ground-floor shops
+const label = (text, bg, w, h, x, y, z, parent) => {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+  const g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 256, 64);
+  g.fillStyle = '#fff'; g.font = 'bold 34px sans-serif'; g.textAlign = 'center'; g.fillText(text, 128, 44);
+  const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) }));
+  o.position.set(x, y, z); parent.add(o); return o;
+};
+['ሱቅ SHOP', 'ካፌ CAFE', 'ፋርማሲ', 'ባንክ BANK'].forEach((t, i) => {
+  const x = -3 + i * 2, color = ['#b23b3b', '#1f7a53', '#c47d18', '#2557a7'][i];
+  label(t, color, 1.8, 0.35, x, 1.05, 3.7, floors[0].skin);
+  cube(1.8, 0.06, 0.6, mat(color), x, 0.84, 3.4, floors[0].skin);
+});
+// green roof
+const roof = floors[FLOORS - 1].skin;
+cube(8.3, 0.2, 6.3, mat(0x3f8f3a), 0, FH + 0.1, 0, roof);
+for (let i = 0; i < 24; i++) ball(0.3 + (i % 3) * 0.08, i % 2 ? leaf : leaf2, -3.7 + (i % 8) * 1.06, FH + 0.45, -2.6 + Math.floor(i / 8) * 2.6, roof);
+// parking
+cube(5, 0.06, 5, asphalt, -7.8, 0.07, 4.8, life);
+for (let i = 0; i < 5; i++) cube(2.4, 0.02, 0.07, white, -8.6, 0.11, 2.5 + i * 1.15, life);
+cube(12, 0.06, 2.4, asphalt, 0, 0.08, -6.6, life);
+for (let i = 0; i < 7; i++) cube(0.9, 0.4, 1.7, mat([0xeeeeee, 0x333a45, 0x8b1e1e][i % 3], { metalness: 0.5, roughness: 0.25 }), -4.8 + i * 1.6, 0.4, -6.6, life);
+[0xffffff, 0x9aa3ad, 0x8b1e1e, 0x1f3f77].forEach((c, i) => {
+  cube(1.8, 0.4, 0.8, mat(c, { metalness: 0.5, roughness: 0.25 }), -8.6, 0.4, 3.08 + i * 1.15, life);
+  cube(1, 0.32, 0.76, dark, -8.7, 0.76, 3.08 + i * 1.15, life);
+});
+label('P  ፓርኪንግ', '#2557a7', 1.6, 0.4, -5.8, 1.2, 7.3, life);
+// grass blades
+const blades = new THREE.InstancedMesh(new THREE.ConeGeometry(0.035, 0.22, 3), mat(0x5da545), 3000), dummy = new THREE.Object3D();
+for (let i = 0; i < 3000; i++) {
+  const side = i % 2 ? 1 : -1;
+  dummy.position.set(side * (5.8 + Math.random() * 5.4), 0.12, -4 + Math.random() * 6);
+  dummy.scale.setScalar(0.6 + Math.random()); dummy.updateMatrix(); blades.setMatrixAt(i, dummy.matrix);
+}
+life.add(blades);
+// Addis: Entoto hills and eucalyptus
+for (let i = 0; i < 9; i++) {
+  const hill = new THREE.Mesh(new THREE.SphereGeometry(22, 20, 12), mat([0x4f6f52, 0x5d7a5c, 0x486450][i % 3]));
+  hill.scale.y = 0.35 + (i % 3) * 0.08; hill.position.set(-80 + i * 20, -1, -70 - (i % 2) * 8); scene.add(hill);
+}
+for (let i = 0; i < 40; i++) {
+  const x = -34 + i * 1.75, z = -15 - (i % 4) * 2;
+  cube(0.15, 2.4, 0.15, wood, x, 1.2, z); foliage(x, 3, z, 0.6, 2, 30, scene);
+}
+// balcony slab and rail around every upper floor
+floors.forEach((f, i) => {
+  if (!i) return;
+  cube(9.5, 0.09, 7.5, white, 0, 0.06, 0, f.skin);
+  for (const z of [-3.73, 3.73]) cube(9.5, 0.36, 0.03, glassRail, 0, 0.3, z, f.skin);
+  for (const x of [-4.73, 4.73]) cube(0.03, 0.36, 7.5, glassRail, x, 0.3, 0, f.skin);
+});
+// ground breaking: excavator, pit and soil
+const works = new THREE.Group(); scene.add(works);
+const soil = mat(0x5b3b22);
+cube(9.6, 0.05, 7.6, soil, 0, 0.04, 0, works);
+for (let i = 0; i < 60; i++) ball(0.2 + Math.random() * 0.45, soil, -7 + Math.random() * 2.5, 0.2, 1 + Math.random() * 2.5, works);
+const digger = new THREE.Group(); digger.position.set(2.5, 0, 1); works.add(digger);
+for (const z of [-0.7, 0.7]) cube(2.6, 0.45, 0.4, dark, 0, 0.3, z, digger);
+cube(1.8, 0.7, 1.5, steel, 0.2, 0.95, 0, digger); cube(0.8, 0.8, 0.7, glassRail, -0.2, 1.65, 0.35, digger);
+const boom = new THREE.Group(); boom.position.set(-0.7, 1.2, -0.3); digger.add(boom);
+cube(2.6, 0.25, 0.25, steel, -1.2, 0.5, 0, boom).rotation.z = -0.4; cube(0.22, 1.7, 0.22, steel, -2.4, 0.2, 0, boom); cube(0.8, 0.5, 0.7, dark, -2.5, -0.7, 0, boom);
+// street lamps, night light and stars
+const glow = new THREE.MeshBasicMaterial({ color: 0xffe2a8 });
+for (let x = -12; x <= 12; x += 6) { cube(0.08, 2.6, 0.08, dark, x, 1.3, 8, life); ball(0.18, glow, x, 2.65, 8); }
+const lamps = [[-9, 4, 8], [0, 3, 7], [9, 4, 8]].map(([x, y, z]) => { const l = new THREE.PointLight(0xffc57a, 0, 16); l.position.set(x, y, z); scene.add(l); return l; });
+const points = new Float32Array(900);
+for (let i = 0; i < 900; i += 3) { points[i] = Math.random() * 240 - 120; points[i + 1] = 25 + Math.random() * 60; points[i + 2] = -100 + Math.random() * 40; }
+const starGeo = new THREE.BufferGeometry(); starGeo.setAttribute('position', new THREE.BufferAttribute(points, 3));
+const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.35, fog: false })); scene.add(stars);
+// dense city around the plot
+const city = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat(0xffffff), 700), at = new THREE.Object3D();
+for (let i = 0; i < 700; i++) {
+  const a = i * 2.39996, r = 30 + Math.sqrt(i) * 3.2, h = 1 + Math.random() * (i % 23 ? 3 : 11);
+  at.position.set(Math.cos(a) * r, h / 2, Math.sin(a) * r); at.scale.set(1.4 + Math.random() * 1.6, h, 1.4 + Math.random() * 1.6); at.updateMatrix();
+  city.setMatrixAt(i, at.matrix); city.setColorAt(i, new THREE.Color([0xe8e0d2, 0xcbb8a2, 0xb9776a, 0xaab4c4, 0xf2efe8][i % 5]));
+}
+scene.add(city);
+// blue site hoarding and a gold crown
+const hoarding = new THREE.Group(); scene.add(hoarding);
+const blue = mat(0x1f4e9c);
+for (const z of [-7.6, 7.6]) cube(19, 1.1, 0.12, blue, 0, 0.55, z, hoarding);
+for (const x of [-9.5, 9.5]) cube(0.12, 1.1, 15.2, blue, x, 0.55, 0, hoarding);
+const gold = mat(0xd9b063, { metalness: 0.6, roughness: 0.3, emissive: 0x5a3d10 }), top1 = floors[FLOORS - 1].skin;
+for (const x of [-3.4, 3.4]) cube(0.25, 2, 5.6, gold, x, FH + 1, 0, top1);
+cube(7.6, 0.2, 6.2, gold, 0, FH + 2, 0, top1);
+// asphalt car parks with kerbs and bay lines
+const tar = mat(0x1d1f23, { roughness: 0.95 });
+const lot = (x, z, w, d) => {
+  cube(w, 0.14, d, tar, x, 0.07, z, life);
+  for (const dz of [-d / 2, d / 2]) cube(w, 0.2, 0.15, concrete, x, 0.1, z + dz, life);
+};
+lot(0, -6.6, 22, 3.8); lot(-8.5, 4.8, 5.8, 6);
+for (let x = -5.6; x <= 5.7; x += 1.6) cube(0.07, 0.01, 2.6, white, x, 0.15, -6.6, life);
+for (let z = 2.5; z <= 7.2; z += 1.15) cube(2.6, 0.01, 0.07, white, -8.6, 0.15, z, life);
+// five wider shop floors
+const shopGlass = mat(0x1878d8, { roughness: 0.08, metalness: 0.35, emissive: 0xffd9a0, emissiveIntensity: 0 });
+floors.slice(0, 5).forEach((f, i) => {
+  const add = (o) => { o.userData.floor = i + 1; return o; };
+  add(cube(10.8, FH - 0.05, 8.2, f.wall, 0, FH / 2, 0, f.skin));
+  cube(11, 0.12, 8.4, stone, 0, FH, 0, f.skin);
+  for (let x = -4.4; x <= 4.5; x += 1.76) for (const z of [-4.13, 4.13]) add(cube(1.5, 0.72, 0.05, shopGlass, x, 0.55, z, f.skin));
+  for (let z = -2.8; z <= 2.9; z += 1.4) for (const x of [-5.43, 5.43]) add(cube(0.05, 0.72, 1.15, shopGlass, x, 0.55, z, f.skin));
+  ['ሱቅ SHOP', 'ካፌ CAFE', 'ፋርማሲ', 'ባንክ BANK'].forEach((t, n) => label(t, ['#b23b3b', '#1f7a53', '#c47d18', '#2557a7'][(n + i) % 4], 1.6, 0.22, -3.6 + n * 2.4, 1.04, 4.18, f.skin));
+});
+// city detail: avenues, trees and night lights
+for (let i = -4; i <= 4; i++) if (i) { cube(260, 0.03, 1.8, tar, 0, 0.02, i * 26); cube(1.8, 0.03, 260, tar, i * 26, 0.02, 0); }
+const crowns = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.8, 1), mat(0xffffff, { flatShading: true }), 1600);
+const lightPos = new Float32Array(4500);
+for (let i = 0; i < 1600; i++) {
+  const a = Math.random() * 6.283, r = 27 + Math.random() * 95;
+  at.position.set(Math.cos(a) * r, 0.7, Math.sin(a) * r); at.scale.setScalar(0.5 + Math.random() * 0.8); at.updateMatrix();
+  crowns.setMatrixAt(i, at.matrix); crowns.setColorAt(i, new THREE.Color([0x2f5e2e, 0x47753a, 0x5e8a46][i % 3]));
+}
+for (let i = 0; i < 4500; i += 3) {
+  const a = Math.random() * 6.283, r = 28 + Math.random() * 110;
+  lightPos.set([Math.cos(a) * r, 0.5 + Math.random() * 3, Math.sin(a) * r], i);
+}
+const lightGeo = new THREE.BufferGeometry(); lightGeo.setAttribute('position', new THREE.BufferAttribute(lightPos, 3));
+const cityLights = new THREE.Points(lightGeo, new THREE.PointsMaterial({ color: 0xffc56b, size: 0.45 }));
+scene.add(crowns, cityLights);
+// stars all around, and a moon that stays in view
+for (let i = 0; i < 900; i += 3) {
+  const a = Math.random() * 6.283, y = 8 + Math.random() * 140, r = Math.sqrt(180 * 180 - y * y);
+  points.set([Math.cos(a) * r, y, Math.sin(a) * r], i);
+}
+const moon = new THREE.Mesh(new THREE.SphereGeometry(2, 32, 24), new THREE.MeshBasicMaterial({ color: 0xf4f1dc, fog: false, depthTest: false }));
+moon.renderOrder = 2; camera.add(moon); scene.add(camera);
+const STEPS = [
+  [0, 'Above Addis Ababa', 'Every home begins with a place.'], [0.08, 'Ground breaking', 'The first cut into the land.'],
+  [0.2, 'Rising', 'Eighteen floors, one at a time.'], [0.5, 'Taking shape', 'Blue glass, balconies and street shops.'],
+  [0.85, 'Pick your floor', 'Tap a floor, then ask about it.']
+];
+let p = 0, shown = 0, chosen = 0, last = '';
+const day = new THREE.Color(0xd9c8d4), dusk = new THREE.Color(0x070b18);
+function draw() {
+  shown += (p - shown) * 0.08;
+  const night = clamp((shown - 0.72) / 0.18), built = clamp((shown - 0.18) / 0.4) * FLOORS, done = clamp((shown - 0.42) / 0.33) * FLOORS;
+  scene.fog.color.copy(day).lerp(dusk, night);
+  const skyCss = night > 0.5 ? 'linear-gradient(#000,#02040c 70%,#0b1430)' : 'linear-gradient(#5f8fd0,#a9c2e6 45%,#ead0d4 75%,#f4dcc0)';
+  if ($('c').dataset.sky !== skyCss) $('c').style.background = $('c').dataset.sky = skyCss;
+  sun.intensity = 1.05 - night * 0.85; sky.intensity = 0.65 - night * 0.3;
+  stakes.visible = shown < 0.12; trees.visible = life.visible = shown > 0.75;
+  animate(performance.now());
+  hoarding.visible = shown > 0.05 && shown < 0.75;
+  const n = STEPS.filter((v) => p >= v[0]).length - 1;
+  document.querySelectorAll('#dots i').forEach((d, i) => d.classList.toggle('on', i === n));
+  works.visible = shown < 0.14; boom.rotation.z = Math.sin(performance.now() / 500) * 0.3;
+  stars.visible = moon.visible = cityLights.visible = night > 0.5; lamps.forEach((l) => (l.intensity = night * 1.4));
+  const b = clamp((shown - 0.08) / 0.1); base.visible = b > 0; base.scale.y = b || 0.01; base.position.y = 0.3 * b;
+  floors.forEach((f, i) => {
+    const a = clamp(built - i), k = clamp(done - i);
+    f.frame.visible = a > 0; f.frame.scale.y = a || 0.01;
+    f.skin.visible = k > 0; f.skin.scale.y = k || 0.01;
+    f.glass.emissiveIntensity = clamp((shown - 0.8) / 0.1 - i / 40) * 0.9;
+    f.wall.color.setHex(chosen === i + 1 ? 0xf4c24d : 0xece5d8);
+  });
+  const top = 0.6 + built * FH + 4;
+  crane.visible = shown > 0.14 && shown < 0.77; towers.forEach((c, i) => {
+    const y = top + c.extra; c.mast.scale.y = y / 20; c.head.position.y = y;
+    c.head.rotation.y = Math.sin(performance.now() / 2500 + i * 2) * 0.35 + (i ? Math.PI : 0);
+  });
+  const angle = 0.3 + shown * 2.2, far = (camera.aspect < 1 ? 36 : 27) + shown * 4;
+  const air = Math.pow(1 - clamp(shown / 0.12), 2), dist = far * 1.3 + air * 45;
+  camera.position.set(Math.sin(angle) * dist, 11 + shown * 8 + air * 75, Math.cos(angle) * dist);
+  camera.lookAt(0, 3 + shown * 8, 0);
+  moon.position.set(15 * camera.aspect, 18, -60);
+  renderer.render(scene, camera);
+  const s = STEPS.filter((v) => p >= v[0]).pop(), key = s[1] + chosen;
+  if (key !== last) {
+    last = key; $('h').textContent = s[1]; $('t').textContent = s[2];
+    if (chosen && p >= 0.85) $('t').innerHTML = `Floor ${chosen}. <a href="https://wa.me/251937103600?text=Price%20and%20inquiry%20for%20floor%20${chosen}" target="_blank" rel="noopener">Ask price on WhatsApp</a>`;
+  }
+  requestAnimationFrame(draw);
+}
+const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
+const scroll = () => { p = clamp(scrollY / (document.documentElement.scrollHeight - innerHeight)); };
+addEventListener('resize', resize); addEventListener('scroll', scroll);
+const ray = new THREE.Raycaster();
+$('c').addEventListener('click', (e) => {
+  if (p < 0.85) return;
+  ray.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2), camera);
+  const hit = ray.intersectObjects(floors.map((f) => f.skin), true).find((i) => i.object.userData.floor);
+  if (hit) chosen = hit.object.userData.floor;
+});
+$('skip').onclick = () => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+resize(); scroll(); draw();
+</script>
+</body>
+</html>
