@@ -1,28 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From land to home | Amare Getachew</title>
-<style>
-body{margin:0;background:#0b1628;color:#fff;font-family:system-ui,sans-serif}
-#track{height:600vh}canvas{position:fixed;inset:0;width:100%;height:100%}
-.glass{position:fixed;background:#0b162899;backdrop-filter:blur(14px);border:1px solid #ffffff33;border-radius:16px;padding:.8rem 1.1rem}
-#text{left:1rem;bottom:1rem;max-width:320px}#top{top:1rem;right:1rem}h1{margin:0 0 .3rem;font-size:1.5rem}
-a,button{font:inherit;color:#f4d58d;background:none;border:0;cursor:pointer;text-decoration:none;margin:0 .4rem}
-#top{left:50%;right:auto;transform:translateX(-50%);border-radius:99px;white-space:nowrap}#text{background:none;border:0;backdrop-filter:none;left:5%;bottom:8%;text-shadow:0 2px 12px #000}
-#h{font:400 clamp(2rem,7vw,3.2rem) Georgia,serif}
-#dots{position:fixed;left:1rem;top:42%;display:grid;gap:14px}#dots i{width:8px;height:8px;border-radius:50%;border:1px solid #fff}#dots i.on{background:#fff}
-</style>
-</head>
-<body>
-<canvas id="c" aria-label="Animation of a building from empty land to finished apartments"></canvas>
-<div id="track"></div>
-<nav class="glass" id="top"><a href="index.html">Home</a><a href="index.html#listings">Homes</a><a href="contact.html">Contact</a><button id="skip">Pick a floor</button></nav>
-<div id="dots"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="glass" id="text" aria-live="polite"><h1 id="h"></h1><div id="t"></div><small>Illustration only, not a real project.</small></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
+// If 3D can't start, the section is removed and the site still works
+(() => {
+try {
 const $ = (id) => document.getElementById(id);
 const clamp = (v) => Math.max(0, Math.min(1, v));
 const FLOORS = 18, FH = 1.2;
@@ -298,18 +276,82 @@ for (let i = 0; i < 900; i += 3) {
 }
 const moon = new THREE.Mesh(new THREE.SphereGeometry(2, 32, 24), new THREE.MeshBasicMaterial({ color: 0xf4f1dc, fog: false, depthTest: false }));
 moon.renderOrder = 2; camera.add(moon); scene.add(camera);
+// ===== Sky View look, modelled on the reference render =====
+const env = new THREE.DataTexture(new Uint8Array([90,80,70,255, 190,200,215,255, 150,190,235,255, 70,120,200,255]), 1, 4, THREE.RGBAFormat);
+env.mapping = THREE.EquirectangularReflectionMapping; env.needsUpdate = true;
+const pane = mat(0x243a55, { roughness: 0.05, metalness: 0.85, envMap: env, emissive: 0xffc27a, emissiveIntensity: 0 });
+const paint = mat(0xf1f0ec), beige = mat(0xb8ab97), frameDark = mat(0x22272e);
+floors.forEach((f, i) => {
+  f.skin.clear(); f.glass = pane.clone(); f.wall = mat(0x59616c);
+  const add = (o) => { o.userData.floor = i + 1; return o; };
+  const podium = i < 3, w = podium ? 10 : 7, d = podium ? 7.6 : 6;
+  add(cube(w, FH, d, f.wall, 0, FH / 2, 0, f.skin));
+  add(cube(w - 0.5, FH - 0.2, 0.05, f.glass, 0, FH / 2, d / 2 + 0.03, f.skin));
+  add(cube(0.05, FH - 0.2, d - 0.5, f.glass, -w / 2 - 0.03, FH / 2, 0, f.skin));
+  for (let x = -w / 2 + 1; x < w / 2; x += 1.15) cube(0.05, FH, 0.05, frameDark, x, FH / 2, d / 2 + 0.07, f.skin);
+  if (!podium) { // white floor slabs and glass balconies
+    cube(7.5, 0.13, 1, paint, -0.15, 0.04, 3.4, f.skin); cube(0.9, 0.13, 6.2, paint, -3.6, 0.04, 0, f.skin);
+    cube(7.4, 0.38, 0.03, glassRail, -0.15, 0.3, 3.88, f.skin);
+  } else {
+    cube(w + 0.4, 0.14, d + 0.4, i === 2 ? paint : frameDark, 0, FH, 0, f.skin);
+    for (let x = -4.8; x <= 4.9; x += 1.6) cube(0.22, FH, 0.2, beige, x, FH / 2, d / 2 + 0.1, f.skin);
+  }
+  // white frame and stone pylon on the right
+  cube(0.45, FH, 1.2, paint, 3.7, FH / 2, 3.2, f.skin); cube(1.1, FH, 1.4, beige, 4.55, FH / 2, 2, f.skin);
+});
+const crown = floors[FLOORS - 1].skin;
+cube(7.9, 0.35, 1.4, paint, 0, FH + 0.15, 3.3, crown); cube(0.45, 1.2, 1.2, paint, -3.7, FH / 2 + 0.3, 3.2, crown); cube(3, 1, 3, beige, 0, FH + 0.5, -0.5, crown);
+label('SKYVIEW', '#6f6a63', 2.4, 0.9, 6.3, 0.75, 4.4, life);
+// blue glass office towers behind and beside
+[[-19, -9, 10, 24], [-9, -22, 8, 17], [11, -16, 8, 27], [20, -10, 9, 17], [29, -5, 8, 13]].forEach(([x, z, w, h]) => {
+  cube(w, h, 7, pane, x, h / 2, z);
+  for (let y = 1.3; y < h; y += 1.3) cube(w + 0.05, 0.05, 7.05, paint, x, y, z);
+  for (let dx = -w / 2; dx <= w / 2; dx += 1.6) cube(0.05, h, 0.05, frameDark, x + dx, h / 2, z + 3.55);
+});
+// palm trees along the road
+const frond = new THREE.ConeGeometry(0.22, 2, 4); frond.translate(0, 1, 0); frond.scale(1, 1, 0.15);
+const palmGreen = mat(0x4d7c34, { side: THREE.DoubleSide });
+[-12, -8.5, -4.8, 6, 9.5, 12.5].forEach((x) => {
+  cube(0.2, 3.4, 0.2, mat(0x8a7358), x, 1.7, 8.1, life);
+  for (let k = 0; k < 11; k++) {
+    const leafBlade = new THREE.Mesh(frond, palmGreen);
+    leafBlade.position.set(x, 3.4, 8.1); leafBlade.rotation.set(0, k * 0.571, 1 + (k % 3) * 0.3, 'YXZ'); leafBlade.castShadow = true; life.add(leafBlade);
+  }
+});
+// blue tower, night lighting, sun and floor highlight
+pane.color.setHex(0x2a6cb8);
+const warm = [0xffd9a0, 0xffc476, 0xfff0cf].map((c) => new THREE.MeshBasicMaterial({ color: c }));
+const nightGroups = floors.map((f, i) => {
+  f.glass.color.setHex(0x2a6cb8);
+  const g = new THREE.Group(), podium = i < 3; f.skin.add(g);
+  for (let x = podium ? -4.4 : -2.9; x <= (podium ? 4.5 : 3); x += 1.15)
+    if (podium || Math.random() < 0.6) cube(0.9, FH - 0.35, 0.02, warm[Math.floor(Math.random() * 3)], x, FH / 2, (podium ? 3.8 : 3) + 0.075, g).userData.floor = i + 1;
+  if (!podium) cube(7.4, 0.03, 0.03, warm[1], -0.15, 0.02, 3.9, g);
+  return g;
+});
+const uplights = [-5, 5].map((x) => { const l = new THREE.PointLight(0x5a9bff, 0, 22); l.position.set(x, 3, 7); scene.add(l); return l; });
+const orb = (r, color, opacity) => {
+  const o = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 18), new THREE.MeshBasicMaterial({ color, fog: false, transparent: true, opacity, depthTest: false }));
+  o.renderOrder = 2; camera.add(o); return o;
+};
+const sunDisc = [orb(1.8, 0xfff3b0, 1), orb(3.2, 0xffd76a, 0.25)];
+stars.material.size = 2; stars.material.sizeAttenuation = false;
+const mark = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0xffd34d, transparent: true, opacity: 0.35, depthWrite: false }));
+mark.add(new THREE.LineSegments(new THREE.EdgesGeometry(mark.geometry), new THREE.LineBasicMaterial({ color: 0xffe27a })));
+mark.visible = false; scene.add(mark);
 const STEPS = [
   [0, 'Above Addis Ababa', 'Every home begins with a place.'], [0.08, 'Ground breaking', 'The first cut into the land.'],
   [0.2, 'Rising', 'Eighteen floors, one at a time.'], [0.5, 'Taking shape', 'Blue glass, balconies and street shops.'],
   [0.85, 'Pick your floor', 'Tap a floor, then ask about it.']
 ];
 let p = 0, shown = 0, chosen = 0, last = '';
-const day = new THREE.Color(0xd9c8d4), dusk = new THREE.Color(0x070b18);
+const day = new THREE.Color(0xbfd2e8), dusk = new THREE.Color(0x070b18);
 function draw() {
+  if ($('story').getBoundingClientRect().bottom < 0) return requestAnimationFrame(draw);
   shown += (p - shown) * 0.08;
   const night = clamp((shown - 0.72) / 0.18), built = clamp((shown - 0.18) / 0.4) * FLOORS, done = clamp((shown - 0.42) / 0.33) * FLOORS;
   scene.fog.color.copy(day).lerp(dusk, night);
-  const skyCss = night > 0.5 ? 'linear-gradient(#000,#02040c 70%,#0b1430)' : 'linear-gradient(#5f8fd0,#a9c2e6 45%,#ead0d4 75%,#f4dcc0)';
+  const skyCss = night > 0.5 ? 'linear-gradient(#000,#02040c 70%,#0b1430)' : 'linear-gradient(#3d74bd,#86addd 45%,#cfdcea 75%,#f2e2c8)';
   if ($('c').dataset.sky !== skyCss) $('c').style.background = $('c').dataset.sky = skyCss;
   sun.intensity = 1.05 - night * 0.85; sky.intensity = 0.65 - night * 0.3;
   stakes.visible = shown < 0.12; trees.visible = life.visible = shown > 0.75;
@@ -324,19 +366,24 @@ function draw() {
     const a = clamp(built - i), k = clamp(done - i);
     f.frame.visible = a > 0; f.frame.scale.y = a || 0.01;
     f.skin.visible = k > 0; f.skin.scale.y = k || 0.01;
-    f.glass.emissiveIntensity = clamp((shown - 0.8) / 0.1 - i / 40) * 0.9;
-    f.wall.color.setHex(chosen === i + 1 ? 0xf4c24d : 0xece5d8);
+    f.glass.emissiveIntensity = clamp((shown - 0.8) / 0.1 - i / 40) * 0.45;
+    f.wall.color.setHex(chosen === i + 1 ? 0xf4c24d : 0x2b5f9e);
   });
   const top = 0.6 + built * FH + 4;
   crane.visible = shown > 0.14 && shown < 0.77; towers.forEach((c, i) => {
     const y = top + c.extra; c.mast.scale.y = y / 20; c.head.position.y = y;
     c.head.rotation.y = Math.sin(performance.now() / 2500 + i * 2) * 0.35 + (i ? Math.PI : 0);
   });
-  const angle = 0.3 + shown * 2.2, far = (camera.aspect < 1 ? 36 : 27) + shown * 4;
+  const angle = 0.55 - shown * 0.8, far = (camera.aspect < 1 ? 36 : 27) + shown * 4;
   const air = Math.pow(1 - clamp(shown / 0.12), 2), dist = far * 1.3 + air * 45;
-  camera.position.set(Math.sin(angle) * dist, 11 + shown * 8 + air * 75, Math.cos(angle) * dist);
+  camera.position.set(Math.sin(angle) * dist, 11 - shown * 6 + air * 75, Math.cos(angle) * dist);
   camera.lookAt(0, 3 + shown * 8, 0);
   moon.position.set(15 * camera.aspect, 18, -60);
+  nightGroups.forEach((g) => (g.visible = night > 0.6));
+  uplights.forEach((l) => (l.intensity = night * 1.6));
+  sunDisc.forEach((o) => { o.visible = night <= 0.5; o.position.set(15 * camera.aspect, 18, -60); });
+  mark.visible = chosen > 0 && p >= 0.85;
+  if (mark.visible) { mark.position.set(0, floors[chosen - 1].y + FH / 2, 0); mark.scale.set(chosen <= 3 ? 10.6 : 8, FH, chosen <= 3 ? 8.4 : 8); }
   renderer.render(scene, camera);
   const s = STEPS.filter((v) => p >= v[0]).pop(), key = s[1] + chosen;
   if (key !== last) {
@@ -346,7 +393,7 @@ function draw() {
   requestAnimationFrame(draw);
 }
 const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
-const scroll = () => { p = clamp(scrollY / (document.documentElement.scrollHeight - innerHeight)); };
+const scroll = () => { const r = $('story').getBoundingClientRect(); p = clamp(-r.top / (r.height - innerHeight)); };
 addEventListener('resize', resize); addEventListener('scroll', scroll);
 const ray = new THREE.Raycaster();
 $('c').addEventListener('click', (e) => {
@@ -355,8 +402,7 @@ $('c').addEventListener('click', (e) => {
   const hit = ray.intersectObjects(floors.map((f) => f.skin), true).find((i) => i.object.userData.floor);
   if (hit) chosen = hit.object.userData.floor;
 });
-$('skip').onclick = () => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+$('skip').onclick = () => $('listings').scrollIntoView({ behavior: 'smooth' });
 resize(); scroll(); draw();
-</script>
-</body>
-</html>
+} catch (err) { console.error(err); document.getElementById('story').remove(); }
+})();
