@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare Addis Ababa locations: rent, sale price and rental yield</title>
+<meta name="description" content="Compare average rent, selling price per square metre and gross rental yield by area in Addis Ababa.">
+<style>
+body{font-family:system-ui,sans-serif;background:#070f1a;color:#fff;max-width:800px;margin:auto;padding:1rem}
+a{color:#f4d58d}label{display:inline-block;margin:.3rem;padding:.5rem .8rem;border:1px solid #f4d58d66;border-radius:8px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{border:1px solid #345;padding:.6rem;text-align:left}
+</style>
+</head>
+<body>
+<a href="index.html">Home</a>
+<h1>Compare locations</h1>
+<p>Choose up to three areas.</p>
+<div id="areas">Loading…</div>
+<div class="scroll" id="result" aria-live="polite"></div>
+<p><small>Figures are area averages, not project prices. Gross rental yield is one year of rent divided by the selling price, before tax, fees and empty months. It is not a promised return.</small></p>
+<p><a href="https://wa.me/251937103600?text=Please%20send%20me%20project%20prices">Ask project prices on WhatsApp</a></p>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+let data = [];
+function render() {
+  const picked = [...document.querySelectorAll('input:checked')].map((i) => data[i.value]);
+  document.querySelectorAll('input').forEach((i) => (i.disabled = !i.checked && picked.length >= 3));
+  const row = (label, fn) => `<tr><th>${label}</th>${picked.map((a) => `<td>${esc(fn(a))}</td>`).join('')}</tr>`;
+  const n = (v) => Number(v).toLocaleString('en') + ' ETB';
+  $('result').innerHTML = picked.length ? '<table>' +
+    row('Location', (a) => a.area) +
+    row('Rent per m², monthly', (a) => n(a.rent_per_m2)) +
+    row('Selling price per m²', (a) => n(a.sale_per_m2)) +
+    row('Gross rental yield', (a) => (a.rent_per_m2 * 1200 / a.sale_per_m2).toFixed(1) + '%') +
+    row('Source', (a) => a.source) +
+    row('Checked on', (a) => a.checked_on) + '</table>' : '';
+}
+fetch('https://wytudirswupnjhkkzrls.supabase.co/rest/v1/area_market?select=*&order=area', { headers: { apikey: 'sb_publishable_7l-22dfmFNAfwg6OBOWYpA_ZfcEofQJ' } })
+  .then((r) => (r.ok ? r.json() : Promise.reject()))
+  .then((rows) => {
+    data = rows;
+    $('areas').innerHTML = rows.length ? rows.map((a, i) => `<label><input type="checkbox" value="${i}"> ${esc(a.area)}</label>`).join('') : 'Market figures are coming soon.';
+    $('areas').onchange = render;
+  })
+  .catch(() => ($('areas').textContent = 'Could not load the figures. Please try again later.'));
+</script>
+</body>
+</html>
