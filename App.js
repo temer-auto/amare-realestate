@@ -4,22 +4,57 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-$('#menu').onclick = () => $('nav').classList.toggle('open');
-
 let lang = 'en';
-try { lang = localStorage.getItem('lang') || 'en'; } catch {}
+try { lang = localStorage.getItem('lang') === 'am' ? 'am' : 'en'; } catch {}
+const t = (en, am) => lang === 'am' ? am : en;
+const onLang = []; // redraws text made by script
+
+// Mobile menu
+const setMenu = (open) => {
+  $('nav')?.classList.toggle('open', open);
+  $('#menu')?.setAttribute('aria-expanded', open);
+  if ($('#menu')) $('#menu').textContent = open ? '✕' : '☰';
+};
+$('#menu')?.addEventListener('click', () => setMenu(!$('nav').classList.contains('open')));
+$$('nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+// Keep filter values in English when labels change
+$$('#cat option').forEach((o) => o.setAttribute('value', o.getAttribute('value') === '' ? '' : o.value));
+
+const WORDS = [
+  ['#loc option[value=""]', 'All locations', 'ሁሉም ቦታዎች'],
+  ['#cat option[value=""]', 'All types', 'ሁሉም ዓይነቶች'],
+  ['#cat option[value="Apartments"]', 'Apartments', 'አፓርታማዎች'],
+  ['#cat option[value="Shops"]', 'Shops', 'ሱቆች'],
+  ['#months option[value="12"]', '12 months', '12 ወራት'],
+  ['#months option[value="24"]', '24 months', '24 ወራት'],
+  ['#months option[value="36"]', '36 months', '36 ወራት'],
+  ['.box small', 'Estimate only, without interest or fees.', 'ግምት ብቻ፤ ወለድና ክፍያዎችን አያካትትም።']
+];
+const HINTS = [
+  ['#q', 'Search', 'ፈልግ'],
+  ['#price', 'Price (ETB)', 'ዋጋ (ብር)'],
+  ['#lead [name="name"]', 'Name', 'ስም'],
+  ['#lead [name="phone"]', 'Phone', 'ስልክ'],
+  ['#lead [name="message"]', 'Project', 'ፕሮጀክት']
+];
+
 function setLang(l) {
   lang = l;
+  document.documentElement.lang = l;
   $$('[data-am]').forEach((el) => {
     el.dataset.en ??= el.textContent;
     el.textContent = el.dataset[l];
   });
-  document.documentElement.lang = l;
-  $('#lang').textContent = l === 'am' ? 'EN' : 'አማ';
+  WORDS.forEach(([s, en, am]) => $$(s).forEach((el) => { el.textContent = t(en, am); }));
+  HINTS.forEach(([s, en, am]) => $$(s).forEach((el) => { el.placeholder = t(en, am); }));
+  const first = $('#down')?.parentNode.firstChild;
+  if (first?.nodeType === 3) first.nodeValue = t('Down payment', 'ቅድመ ክፍያ');
+  if ($('#lang')) $('#lang').textContent = t('አማ', 'EN');
   try { localStorage.setItem('lang', l); } catch {}
+  onLang.forEach((fn) => fn());
 }
-$('#lang').onclick = () => setLang(lang === 'en' ? 'am' : 'en');
-setLang(lang);
+$('#lang')?.addEventListener('click', () => setLang(lang === 'en' ? 'am' : 'en'));
 
 $('#fq')?.addEventListener('input', (e) => {
   $$('.faq').forEach((d) => { d.hidden = !d.textContent.toLowerCase().includes(e.target.value.toLowerCase()); });
@@ -37,48 +72,68 @@ $('#lead')?.addEventListener('submit', async (e) => {
     });
     if (!r.ok) throw 0;
     form.reset();
-    out.textContent = 'Sent / ተልኳል';
-  } catch { out.textContent = 'Not sent. Please call +251 937 103 600.'; }
+    out.textContent = t('Sent', 'ተልኳል');
+  } catch { out.textContent = t('Not sent. Please call', 'አልተላከም። እባክዎ ይደውሉ') + ' +251 937 103 600'; }
   btn.disabled = false;
 });
 
 if ($('#price')) {
   const calc = () => {
     const p = +$('#price').value, d = +$('#down').value, m = +$('#months').value;
-    const f = (n) => Math.round(n).toLocaleString('en') + ' ETB';
+    const f = (n) => Math.round(n).toLocaleString('en') + t(' ETB', ' ብር');
     $('#dv').textContent = ` ${d}%`;
-    $('#calc').textContent = p > 0 ? `Down ${f(p * d / 100)}, then ${f(p * (100 - d) / 100 / m)} per month` : '';
+    const down = f(p * d / 100), monthly = f(p * (100 - d) / 100 / m);
+    $('#calc').textContent = p > 0 ? t(`Down ${down}, then ${monthly} per month`, `ቅድመ ክፍያ ${down}፣ ከዚያ በወር ${monthly}`) : '';
   };
   ['#price', '#down', '#months'].forEach((s) => $(s).addEventListener('input', calc));
-  calc();
+  onLang.push(calc);
 }
 
 if ($('#grid')) {
-  let items = [];
-  const picked = new Set();
+  let items = [], state = 'loading';
+  const picked = new Set(), saved = new Set();
   const render = () => {
+    if (state !== 'ready') {
+      $('#status').textContent = state === 'loading' ? t('Loading…', 'በመጫን ላይ…')
+        : t('Could not load properties. Please call', 'ንብረቶቹን መጫን አልተቻለም። እባክዎ ይደውሉ') + ' +251 937 103 600';
+      return;
+    }
     const q = $('#q').value.toLowerCase(), loc = $('#loc').value, cat = $('#cat').value;
     const list = items.filter((i) => (!loc || i.location === loc) && (!cat || i.category === cat) &&
       `${i.project_name} ${i.location} ${i.amenities}`.toLowerCase().includes(q));
-    $('#status').textContent = `${list.length} properties`;
-    $('#grid').innerHTML = list.map((i) => `<article class="card">
+    const type = (c) => c === 'Shops' ? t('Shops', 'ሱቆች') : t('Apartments', 'አፓርታማዎች');
+    $('#status').textContent = `${list.length} ${t('properties', 'ንብረቶች')}`;
+    $('#grid').innerHTML = list.map((i) => { const id = String(i.id); return `<article class="card">
       <img src="${esc(i.photos?.[0] || 'hero.svg')}" alt="${esc(i.project_name)}" loading="lazy">
-      <button class="heart" type="button" data-id="${esc(i.id)}" aria-label="Save">♡</button><h3>${esc(i.project_name)}</h3><p>${esc(i.location)} · ${esc(i.category)}</p>
-      <details><summary>Details</summary><p>Bedrooms: ${esc(i.bedrooms ?? '-')}, bathrooms: ${esc(i.bathrooms ?? '-')}, size: ${esc(i.size_m2 ?? '-')} m²<br>${esc(i.amenities)}</p></details>
-      <label><input type="checkbox" value="${esc(i.id)}" ${picked.has(String(i.id)) ? 'checked' : ''}> Compare</label>
-      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/251937103600?text=${encodeURIComponent('Price for ' + i.project_name)}">Ask price</a></article>`).join('');
+      <button class="heart" type="button" data-id="${esc(id)}" aria-label="${t('Save', 'አስቀምጥ')}">${saved.has(id) ? '♥' : '♡'}</button>
+      <h3>${esc(i.project_name)}</h3><p>${esc(i.location)} · ${type(i.category)}</p>
+      <details><summary>${t('Details', 'ዝርዝር')}</summary><p>${t('Bedrooms', 'መኝታ ክፍሎች')}: ${esc(i.bedrooms ?? '-')}, ${t('bathrooms', 'መታጠቢያ ቤቶች')}: ${esc(i.bathrooms ?? '-')}, ${t('size', 'ስፋት')}: ${esc(i.size_m2 ?? '-')} m²<br>${esc(i.amenities)}</p></details>
+      <label><input type="checkbox" value="${esc(id)}" ${picked.has(id) ? 'checked' : ''}> ${t('Compare', 'አወዳድር')}</label>
+      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/251937103600?text=${encodeURIComponent('Price for ' + i.project_name)}">${t('Ask price', 'ዋጋ ይጠይቁ')}</a></article>`; }).join('');
     const c = items.filter((i) => picked.has(String(i.id)));
-    $('#compare').innerHTML = c.length < 2 ? '' : '<h3>Comparison</h3><table>' +
-      ['project_name', 'location', 'bedrooms', 'size_m2'].map((k) => `<tr>${c.map((i) => `<td>${esc(i[k] ?? '-')}</td>`).join('')}</tr>`).join('') + '</table>';
+    const rows = [['project_name', t('Project', 'ፕሮጀክት')], ['location', t('Location', 'ቦታ')], ['bedrooms', t('Bedrooms', 'መኝታ ክፍሎች')], ['size_m2', t('Size (m²)', 'ስፋት (m²)')]];
+    $('#compare').innerHTML = c.length < 2 ? '' : `<h3>${t('Comparison', 'ንጽጽር')}</h3><table>` +
+      rows.map(([k, name]) => `<tr><th>${name}</th>${c.map((i) => `<td>${esc(i[k] ?? '-')}</td>`).join('')}</tr>`).join('') + '</table>';
   };
+  onLang.push(render);
   $('#grid').addEventListener('change', (e) => {
     if (e.target.type !== 'checkbox') return;
     e.target.checked ? picked.add(e.target.value) : picked.delete(e.target.value);
     render();
   });
+  $('#grid').addEventListener('click', (e) => {
+    const h = e.target.closest('.heart');
+    if (!h) return;
+    saved.has(h.dataset.id) ? saved.delete(h.dataset.id) : saved.add(h.dataset.id);
+    h.textContent = saved.has(h.dataset.id) ? '♥' : '♡';
+  });
+  // Replace a broken photo with the illustration
+  $('#grid').addEventListener('error', (e) => {
+    if (e.target.tagName === 'IMG' && !e.target.src.endsWith('hero.svg')) e.target.src = 'hero.svg';
+  }, true);
   ['#q', '#loc', '#cat'].forEach((s) => $(s).addEventListener('input', render));
   const clean = (r) => {
-    let photos = r.photos || r.image_url || [];
+    let photos = r.photos?.length ? r.photos : r.image_url || [];
     if (typeof photos === 'string') photos = [photos];
     const type = String(r.category || r.property_type || '');
     return { ...r,
@@ -90,14 +145,14 @@ if ($('#grid')) {
   };
   fetch(API + 'properties?select=*', { headers: { apikey: KEY } })
     .then((r) => r.ok ? r.json() : Promise.reject(r.status))
-    .then((rows) => rows.filter((r) => r.active !== false && r.is_active !== false)
-      .sort((x, y) => String(y.created_at || '').localeCompare(String(x.created_at || ''))).map(clean))
-    .then((data) => {
-      items = data;
-      [...new Set(data.map((i) => i.location).filter(Boolean))].forEach((l) => $('#loc').add(new Option(l, l)));
+    .then((rows) => {
+      items = rows.filter((r) => r.active !== false && r.is_active !== false)
+        .sort((x, y) => String(y.created_at || '').localeCompare(String(x.created_at || ''))).map(clean);
+      [...new Set(items.map((i) => i.location))].forEach((l) => $('#loc').add(new Option(l, l)));
+      state = 'ready';
       render();
     })
-    .catch((err) => { console.error('Properties failed to load:', err); $('#status').textContent = 'Could not load properties. Please call +251 937 103 600.'; });
+    .catch((err) => { console.error('Properties failed to load:', err); state = 'error'; render(); });
 }
 
 // Put your profile links here; empty ones stay hidden
@@ -105,10 +160,7 @@ const SOCIAL = { telegram: 'https://t.me/amaregetachew', whatsapp: 'https://wa.m
 if ($('#social')) $('#social').innerHTML = Object.entries(SOCIAL).filter(([, u]) => u).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener"><img src="assets/icons/${n}.png" alt="${n}"></a>`).join('');
 if (/^\/(index\.html)?$/.test(location.pathname)) history.replaceState(null, '', '/home' + location.hash);
 $('#search')?.addEventListener('submit', (e) => { e.preventDefault(); $('#listings').scrollIntoView({ behavior: 'smooth' }); });
-$('#grid')?.addEventListener('click', (e) => {
-  const h = e.target.closest('.heart');
-  if (h) h.textContent = h.textContent === '♡' ? '♥' : '♡';
-});
+
 let slide = 0;
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
   const s = $$('.slides img');
@@ -116,3 +168,5 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
   s.forEach((i) => i.classList.remove('on'));
   s[++slide % s.length].classList.add('on');
 }, 5000);
+
+setLang(lang);
