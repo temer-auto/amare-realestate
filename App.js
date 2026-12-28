@@ -63,7 +63,7 @@ if ($('#grid')) {
     $('#status').textContent = `${list.length} properties`;
     $('#grid').innerHTML = list.map((i) => `<article class="card">
       <img src="${esc(i.photos?.[0] || 'hero.svg')}" alt="${esc(i.project_name)}" loading="lazy">
-      <h3>${esc(i.project_name)}</h3><p>${esc(i.location)} · ${esc(i.category)}</p>
+      <button class="heart" type="button" data-id="${esc(i.id)}" aria-label="Save">♡</button><h3>${esc(i.project_name)}</h3><p>${esc(i.location)} · ${esc(i.category)}</p>
       <details><summary>Details</summary><p>Bedrooms: ${esc(i.bedrooms ?? '-')}, bathrooms: ${esc(i.bathrooms ?? '-')}, size: ${esc(i.size_m2 ?? '-')} m²<br>${esc(i.amenities)}</p></details>
       <label><input type="checkbox" value="${esc(i.id)}" ${picked.has(String(i.id)) ? 'checked' : ''}> Compare</label>
       <a class="btn" target="_blank" rel="noopener" href="https://wa.me/251937103600?text=${encodeURIComponent('Price for ' + i.project_name)}">Ask price</a></article>`).join('');
@@ -77,12 +77,42 @@ if ($('#grid')) {
     render();
   });
   ['#q', '#loc', '#cat'].forEach((s) => $(s).addEventListener('input', render));
-  fetch(API + 'properties?select=*&active=is.true&order=created_at.desc', { headers: { apikey: KEY } })
-    .then((r) => r.ok ? r.json() : Promise.reject())
+  const clean = (r) => {
+    let photos = r.photos || r.image_url || [];
+    if (typeof photos === 'string') photos = [photos];
+    const type = String(r.category || r.property_type || '');
+    return { ...r,
+      project_name: r.project_name || r.title || 'Property',
+      location: r.location || r.area || 'Addis Ababa',
+      category: /shop|commercial|retail/i.test(type) ? 'Shops' : 'Apartments',
+      bedrooms: r.bedrooms ?? r.beds, bathrooms: r.bathrooms ?? r.baths,
+      amenities: r.amenities || '', photos };
+  };
+  fetch(API + 'properties?select=*', { headers: { apikey: KEY } })
+    .then((r) => r.ok ? r.json() : Promise.reject(r.status))
+    .then((rows) => rows.filter((r) => r.active !== false && r.is_active !== false)
+      .sort((x, y) => String(y.created_at || '').localeCompare(String(x.created_at || ''))).map(clean))
     .then((data) => {
       items = data;
       [...new Set(data.map((i) => i.location).filter(Boolean))].forEach((l) => $('#loc').add(new Option(l, l)));
       render();
     })
-    .catch(() => { $('#status').textContent = 'Could not load properties. Please call +251 937 103 600.'; });
+    .catch((err) => { console.error('Properties failed to load:', err); $('#status').textContent = 'Could not load properties. Please call +251 937 103 600.'; });
 }
+
+// Put your profile links here; empty ones stay hidden
+const SOCIAL = { telegram: 'https://t.me/amaregetachew', whatsapp: 'https://wa.me/251937103600', instagram: '', tiktok: '', youtube: '', linkedin: '', facebook: '' };
+if ($('#social')) $('#social').innerHTML = Object.entries(SOCIAL).filter(([, u]) => u).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener"><img src="assets/icons/${n}.png" alt="${n}"></a>`).join('');
+if (/^\/(index\.html)?$/.test(location.pathname)) history.replaceState(null, '', '/home' + location.hash);
+$('#search')?.addEventListener('submit', (e) => { e.preventDefault(); $('#listings').scrollIntoView({ behavior: 'smooth' }); });
+$('#grid')?.addEventListener('click', (e) => {
+  const h = e.target.closest('.heart');
+  if (h) h.textContent = h.textContent === '♡' ? '♥' : '♡';
+});
+let slide = 0;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+  const s = $$('.slides img');
+  if (s.length < 2) return;
+  s.forEach((i) => i.classList.remove('on'));
+  s[++slide % s.length].classList.add('on');
+}, 5000);
