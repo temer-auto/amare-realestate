@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin</title>
+<style>body{font-family:system-ui;background:#070f1a;color:#fff;max-width:520px;margin:auto;padding:1rem}input,select,button{display:block;width:100%;box-sizing:border-box;margin:.5rem 0;padding:.7rem;border-radius:8px;border:1px solid #567;background:#132640;color:#fff}button{background:#dfb55c;color:#000;font-weight:700}</style></head><body>
+<form id="login"><h1>Sign in</h1><input name="email" type="email" required placeholder="Email"><input name="password" type="password" required placeholder="Password"><button>Sign in</button></form>
+<div id="panel" hidden><h1>Add property</h1>
+<form id="add"><input name="project_name" required placeholder="Project name"><input name="location" required placeholder="Location"><select name="category"><option>Apartments</option><option>Shops</option></select><input name="bedrooms" type="number" placeholder="Bedrooms"><input name="bathrooms" type="number" placeholder="Bathrooms"><input name="size_m2" type="number" placeholder="Size m²"><input name="amenities" placeholder="Amenities"><input name="photo" type="file" accept="image/*"><button>Publish property</button></form>
+<h2>Latest requests</h2><ul id="leads"></ul></div>
+<p id="msg" role="status"></p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db = supabase.createClient('https://wytudirswupnjhkkzrls.supabase.co','sb_publishable_7l-22dfmFNAfwg6OBOWYpA_ZfcEofQJ');
+const $ = (id) => document.getElementById(id), say = (t) => $('msg').textContent = t;
+async function show() {
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) return;
+  $('login').hidden = true; $('panel').hidden = false;
+  const { data } = await db.from('inquiries').select('*').order('created_at', { ascending: false }).limit(30);
+  $('leads').replaceChildren(...(data || []).map((r) => Object.assign(document.createElement('li'), { textContent: `${r.name}, ${r.phone}: ${r.message || ''}` })));
+}
+$('login').onsubmit = async (e) => {
+  e.preventDefault();
+  const { error } = await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target)));
+  error ? say(error.message) : show();
+};
+$('add').onsubmit = async (e) => {
+  e.preventDefault();
+  const row = Object.fromEntries(new FormData(e.target)), file = row.photo;
+  delete row.photo;
+  for (const k of ['bedrooms','bathrooms','size_m2']) row[k] = row[k] || null;
+  if (file.size) {
+    const path = crypto.randomUUID() + '.' + file.name.split('.').pop();
+    const { error } = await db.storage.from('photos').upload(path, file);
+    if (error) return say(error.message);
+    row.photos = [db.storage.from('photos').getPublicUrl(path).data.publicUrl];
+  }
+  const { error } = await db.from('properties').insert(row);
+  say(error ? error.message : 'Property published.');
+  if (!error) e.target.reset();
+};
+show();
+</script></body></html>
