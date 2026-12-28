@@ -19,18 +19,20 @@
 </script>
 </head>
 <body>
-<header><a href="index.html"><b>Amare Getachew</b></a>
+<header><a href="/home"><i class="logo">AG</i><b>Amare Getachew</b></a>
 <button id="menu" aria-label="Menu">☰</button>
-<nav><a data-am="መነሻ" href="index.html" aria-current="page">Home</a><a data-am="ስለ እኛ" href="about.html">About</a><a data-am="ጥያቄዎች" href="faq.html">FAQ</a><a data-am="መመሪያ" href="blog-installment-apartments-addis-ababa.html">Guide</a><a data-am="ያግኙን" href="contact.html">Contact</a><a data-am="አወዳድር" href="compare.html">Compare</a></nav>
-<button id="lang">አማ</button></header>
-<main>
-<section class="hero"><img src="images/home.jpg" alt="Property in Addis Ababa" onerror="this.onerror=null;this.src='hero.svg'"><div><h1 data-am="የህልምዎን ቤት በጋራ እናገኝ" >Finding your perfect home together</h1><a data-am="ንብረቶችን ይመልከቱ" class="btn" href="#listings">See properties</a></div></section>
-<section id="listings"><h2 data-am="ንብረቶች" >Properties</h2><div class="filters"><input id="q" type="search" placeholder="Search / ፈልግ"><select id="loc"><option value="">All locations / ሁሉም</option></select><select id="cat"><option value="">All types / ሁሉም</option><option>Apartments</option><option>Shops</option></select></div><p id="status" aria-live="polite">Loading…</p><div class="grid" id="grid"></div><div id="compare"></div></section>
+<nav><a data-am="መነሻ" href="/home" aria-current="page">Home</a><a data-am="ስለ እኛ" href="/about">About</a><a data-am="ጥያቄዎች" href="/faq">FAQ</a><a data-am="መመሪያ" href="/blog-installment-apartments-addis-ababa">Guide</a><a data-am="ያግኙን" href="/contact">Contact</a><a data-am="አወዳድር" href="/compare">Compare</a></nav>
+<a class="btn explore" href="/home#listings" data-am="ይመልከቱ">Explore</a><button id="lang">አማ</button></header>
+<main class="home">
+<section class="hero"><div class="slides"><img class="on" src="images/home.jpg" alt="Property in Addis Ababa" onerror="this.onerror=null;this.src='hero.svg'"><img src="images/home2.jpg" alt="" onerror="this.remove()"><img src="images/home3.jpg" alt="" onerror="this.remove()"></div>
+<div class="copy"><h1 data-am="የህልምዎ ንብረት ባለቤት ይሁኑ">Own your dream property</h1><p data-am="በአዲስ አበባ አፓርታማዎችን እና ሱቆችን ያግኙ።">Find apartments and shops in Addis Ababa that fit you.</p>
+<form class="search" id="search"><select id="loc" aria-label="Location"><option value="">All locations / ሁሉም</option></select><select id="cat" aria-label="Type"><option value="">All types / ሁሉም</option><option>Apartments</option><option>Shops</option></select><input id="q" type="search" placeholder="Search / ፈልግ" aria-label="Search"><button data-am="ፈልግ">Search</button></form></div></section>
+<section id="listings"><p id="status" aria-live="polite">Loading…</p><div class="grid" id="grid"></div><div id="compare"></div></section>
 <section class="box"><h2 data-am="የክፍያ ማስያ" >Installment calculator</h2><input id="price" type="number" min="0" placeholder="Price (ETB) / ዋጋ"><label>Down payment <b id="dv"></b><input id="down" type="range" min="10" max="60" value="30"></label><select id="months"><option value="12">12 months</option><option value="24">24 months</option><option value="36">36 months</option></select><output id="calc"></output><small>Estimate only, without interest or fees.</small></section>
 <form class="box" id="lead"><h2 data-am="ዋጋ ይጠይቁ" >Request a price</h2><input name="name" required maxlength="80" placeholder="Name / ስም"><input name="phone" type="tel" required maxlength="30" placeholder="Phone / ስልክ"><textarea name="message" maxlength="1000" placeholder="Project / ፕሮጀክት"></textarea><button data-am="ጥያቄ ላክ" >Send request</button><output></output></form>
 </main>
-<footer>© 2026 አማረ ጌታቸው · Kirkos Sub-city, Woreda 08, House No 005, Addis Ababa · <a href="tel:+251937103600">+251 937 103 600</a> · <a href="mailto:info@amaregetachew.com">info@amaregetachew.com</a></footer>
-<a class="float" href="https://wa.me/251937103600" target="_blank" rel="noopener">WhatsApp</a>
+<footer>© 2026 አማረ ጌታቸው · Kirkos Sub-city, Woreda 08, House No 005, Addis Ababa · <a href="tel:+251937103600">+251 937 103 600</a> · <a href="mailto:info@amaregetachew.com">info@amaregetachew.com</a><div id="social"></div></footer>
+<a class="float" href="https://wa.me/251937103600?text=Price%20and%20inquiry" target="_blank" rel="noopener"><img src="assets/icons/whatsapp.png" alt="WhatsApp" onerror="this.remove()"><span data-am="ዋጋ እና ጥያቄ">Price &amp; Inquiries</span></a>
 <script src="app.js"></script>
 </body>
 </html>
