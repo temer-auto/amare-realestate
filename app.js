@@ -266,7 +266,7 @@ $$('#social img').forEach((img) => {
   if (img.complete && !img.naturalWidth) asText();
 });
 
-// Opening screen: a building goes up. Once per visit, with a skip button
+// Opening screen: full-screen construction scene. Once per visit
 (() => {
   try {
     if (sessionStorage.getItem('intro')) return;
@@ -275,54 +275,87 @@ $$('#social img').forEach((img) => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = document.head.appendChild(document.createElement('style'));
   css.textContent = `
-#intro{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(#0b1c36,#1d3d66);color:#fff;text-align:center;transition:opacity .5s}
-#intro svg{width:min(92vw,480px);max-height:60vh}
-#intro p{margin:0;height:1.6em;font-size:18px;font-weight:700;color:#f4d58d}
-#intro button{position:absolute;bottom:24px;right:16px;background:none;border:1px solid #fff6;color:#fff;border-radius:8px;padding:8px 16px}
-#intro .rise{animation:rise .45s ease-out both}
-#intro .lit{animation:lit .4s both}
-#intro .dig{transform-box:view-box;transform-origin:70px 228px;animation:dig .5s ease-in-out 3 alternate}
-#intro .hole{animation:show .9s ease .2s both}
-#intro .machine{animation:hide .5s 1.6s both}
-#intro .crane{animation:show .4s 1.6s both,hide .5s 4.3s forwards}
-#intro .done{animation:show .7s 4.4s both}
-@keyframes rise{from{opacity:0;transform:translateY(-24px)}}
+#intro{position:fixed;inset:0;z-index:9999;overflow:hidden;background:linear-gradient(#10254a 0,#4a6fa5 45%,#f2b880 80%,#3a2618 80%);transition:opacity .6s}
+#intro svg{position:absolute;inset:0;width:100%;height:100%}
+#intro p{position:absolute;top:7%;left:12px;right:12px;margin:0;text-align:center;color:#fff;font-size:22px;font-weight:700;text-shadow:0 2px 10px #000}
+#intro button{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:16px;background:#0008;border:1px solid #fff8;color:#fff;border-radius:20px;padding:8px 18px}
+#intro .rise{animation:rise .5s cubic-bezier(.2,.8,.3,1) both}
+#intro .fade{animation:show .6s both}
+#intro .out{animation:hide .6s both}
+#intro .crane{animation:show .5s 1.4s both,hide .7s 5s forwards}
+#intro .load{animation:lift .9s ease-in-out 1.8s 3 alternate}
+#intro .dig{transform-box:view-box;transform-origin:92px 520px;animation:dig .5s ease-in-out 3 alternate}
+@keyframes rise{from{opacity:0;transform:translateY(-30px)}}
 @keyframes show{from{opacity:0}}
-@keyframes hide{to{opacity:0}}
-@keyframes lit{from{fill:#29466e}}
-@keyframes dig{to{transform:rotate(22deg)}}`;
+@keyframes hide{to{opacity:0;visibility:hidden}}
+@keyframes lift{from{transform:translateY(150px)}}
+@keyframes dig{to{transform:rotate(24deg)}}`;
 
-  // Six floors, one after another, then the windows light up
-  let floors = '';
-  for (let f = 0; f < 6; f++) {
-    let windows = '';
-    for (let w = 0; w < 4; w++) windows += `<rect class="lit" x="${130 + w * 27}" y="${214 - f * 26}" width="16" height="15" fill="#ffd97a" style="animation-delay:${4.2 + f * 0.1 + w * 0.05}s"/>`;
-    floors += `<g class="rise" style="animation-delay:${2 + f * 0.35}s"><rect x="120" y="${208 - f * 26}" width="120" height="26" fill="#d9e2ef" stroke="#8fa3bf"/>${windows}</g>`;
+  const rect = (x, y, w, h, fill, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
+  const delay = (s) => `style="animation-delay:${s}s"`;
+
+  // Distant city
+  let city = '';
+  [60, 110, 80, 150, 95, 130, 70, 120, 90].forEach((h, i) => { city += rect(i * 42 - 6, 540 - h, 36, h, '#2c456b', 'opacity=".55"'); });
+
+  // Concrete frame first, then glass walls, then warm lights
+  let frame = '', glass = '';
+  for (let f = 0; f < 8; f++) {
+    const y = 502 - f * 38;
+    let col = rect(80, y, 200, 7, 'url(#concrete)');
+    for (let c = 0; c < 5; c++) col += rect(82 + c * 47, y + 7, 8, 31, 'url(#concrete)');
+    frame += `<g class="rise" ${delay(2 + f * 0.27)}>${col}</g>`;
+    let panes = rect(80, y, 200, 38, '#e8e4dc');
+    for (let w = 0; w < 6; w++) {
+      const x = 86 + w * 32;
+      panes += rect(x, y + 7, 28, 27, 'url(#glass)') +
+        `<path d="M${x + 3} ${y + 33}L${x + 17} ${y + 8}h6L${x + 9} ${y + 33}z" fill="#fff" opacity=".22"/>`;
+      if ((f * 3 + w * 5) % 4 < 2) panes += rect(x, y + 7, 28, 27, '#ffcf73', `opacity=".75" class="fade" ${delay(5.3 + f * 0.08 + w * 0.04)}`);
+      panes += rect(x - 1, y + 27, 30, 2, '#3b4252');
+    }
+    glass += `<g class="fade" ${delay(4.4 + f * 0.1)}>${panes}${rect(78, y + 35, 204, 4, '#b9b3a8')}</g>`;
   }
+
+  // Lattice crane
+  let lattice = 'M306 540V150M322 540V150';
+  for (let y = 540; y > 160; y -= 26) lattice += `M306 ${y}L322 ${y - 26}M306 ${y - 26}H322`;
+  for (let x = 306; x > 100; x -= 22) lattice += `M${x} 168L${x - 11} 150L${x - 22} 168`;
+
+  const tree = (x, s) => `<g transform="translate(${x} 540) scale(${s})">${rect(-3, -22, 6, 22, '#5b3b23')}<circle cy="-34" r="18" fill="#2f7a45"/><circle cx="-10" cy="-25" r="12" fill="#3f9556"/><circle cx="10" cy="-27" r="13" fill="#27683a"/></g>`;
 
   const box = document.body.appendChild(document.createElement('div'));
   box.id = 'intro';
   box.innerHTML = `
-<svg viewBox="0 0 360 270" aria-hidden="true">
-  <rect y="234" width="360" height="36" fill="#6b4a2f"/>
-  <path class="hole" d="M115 234H245L232 250H128Z" fill="#3d2918"/>
-  <g class="machine" fill="#e5a823">
-    <rect x="22" y="214" width="55" height="14" rx="3"/><rect x="30" y="196" width="28" height="20"/>
-    <rect x="20" y="227" width="62" height="10" rx="5" fill="#222"/>
-    <g class="dig"><path d="M62 212L94 188L122 224" fill="none" stroke="#e5a823" stroke-width="7"/><path d="M112 220h22l-8 16h-12z"/></g>
-  </g>
-  <rect class="rise" x="112" y="232" width="136" height="12" fill="#9aa3ad" style="animation-delay:1.4s"/>
-  <g class="crane" stroke="#e5a823" stroke-width="4" fill="none">
-    <path d="M278 234V35M300 35H160M278 18L300 35M278 18L190 35"/><path d="M190 35v30" stroke-width="2"/>
-  </g>
-  ${floors}
-  <g class="done">
-    <rect x="150" y="56" width="60" height="22" rx="4" fill="#07172c" stroke="#dfb55c" stroke-width="2"/>
-    <text x="180" y="73" text-anchor="middle" fill="#dfb55c" font="700 16px serif" font-weight="700">AG</text>
-    <rect x="168" y="212" width="24" height="22" fill="#07172c"/>
-    <path d="M90 234v-22M270 234v-22" stroke="#7a5230" stroke-width="5"/>
-    <circle cx="90" cy="204" r="15" fill="#3f9d5a"/><circle cx="270" cy="204" r="15" fill="#3f9d5a"/>
-  </g>
+<svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMax ${innerHeight > innerWidth ? 'slice' : 'meet'}" aria-hidden="true">
+<defs>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bfe3ff"/><stop offset=".5" stop-color="#4d7fae"/><stop offset="1" stop-color="#1b3658"/></linearGradient>
+  <linearGradient id="concrete" x1="0" x2="1"><stop stop-color="#d6d2ca"/><stop offset="1" stop-color="#8d887f"/></linearGradient>
+  <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8a5f3c"/><stop offset="1" stop-color="#2e1d12"/></linearGradient>
+  <radialGradient id="sun"><stop stop-color="#fff6d5"/><stop offset=".3" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="60" cy="380" r="90" fill="url(#sun)"/>
+${city}
+${rect(-1000, 540, 2360, 120, 'url(#soil)')}
+<ellipse cx="200" cy="548" rx="140" ry="10" fill="#000" opacity=".3"/>
+<g class="out" ${delay(1.5)}><path d="M80 540h200l-22 30H102z" fill="#2b190e"/></g>
+<g class="rise" ${delay(1.4)}>${rect(72, 540, 216, 14, 'url(#concrete)')}</g>
+${frame}${glass}
+<g class="crane">
+  <path d="${lattice}" fill="none" stroke="#f2b01e" stroke-width="2.5"/>
+  <path d="M314 118L314 150M314 118L110 150M314 118L350 154M322 154h30" fill="none" stroke="#f2b01e" stroke-width="2"/>
+  ${rect(332, 154, 22, 16, '#6d6a66')}${rect(298, 170, 22, 18, '#dce9f5', 'stroke="#f2b01e" stroke-width="2"')}
+  <g class="load"><path d="M130 168V210M112 224l18-14 18 14" stroke="#ddd" fill="none"/>${rect(105, 224, 50, 9, '#a4553a')}</g>
+</g>
+<g class="out" ${delay(1.6)}>
+  ${rect(18, 525, 92, 17, '#181818', 'rx="8"')}${rect(30, 502, 68, 24, '#f0a814', 'rx="4"')}${rect(34, 478, 34, 26, '#f0a814', 'rx="4"')}${rect(39, 483, 24, 17, 'url(#glass)')}
+  <g class="dig"><path d="M92 510L130 474L162 530" fill="none" stroke="#f0a814" stroke-width="10" stroke-linejoin="round"/><path d="M150 526h30l-10 22h-18z" fill="#444"/></g>
+</g>
+<g class="fade" ${delay(5.4)}>
+  ${rect(140, 196, 80, 28, '#07172c', 'rx="5" stroke="#dfb55c" stroke-width="2"')}
+  <text x="180" y="217" text-anchor="middle" fill="#dfb55c" font-family="Georgia,serif" font-size="20" font-weight="700">AG</text>
+  ${rect(160, 506, 40, 34, '#07172c', 'stroke="#dfb55c" stroke-width="2"')}
+  ${tree(56, 1.3)}${tree(304, 1.15)}${tree(338, .9)}
+</g>
 </svg>
 <p></p>
 <button type="button">${t('Skip', 'ዝለል')}</button>`;
@@ -333,18 +366,18 @@ $$('#social img').forEach((img) => {
   const close = () => {
     timers.forEach(clearTimeout);
     box.style.opacity = 0;
-    setTimeout(() => { box.remove(); css.remove(); }, 500);
+    setTimeout(() => { box.remove(); css.remove(); }, 600);
   };
   box.querySelector('button').addEventListener('click', close);
   if (still) {
-    css.textContent += '#intro *{animation:none!important}#intro .machine,#intro .crane{display:none}';
+    css.textContent += '#intro *{animation:none!important}#intro .out,#intro .crane{display:none}';
     say('Amare Getachew', 'አማረ ጌታቸው');
     timers.push(setTimeout(close, 1500));
     return;
   }
   say('Breaking ground', 'ቁፋሮ');
-  [[1400, 'Laying the foundation', 'መሠረት መጣል'], [2000, 'Building the floors', 'ወለሎችን መገንባት'],
-   [4200, 'Finishing', 'ማጠናቀቅ'], [5000, 'Welcome to your new home', 'እንኳን ወደ አዲሱ ቤትዎ በደህና መጡ']]
+  [[1400, 'Laying the foundation', 'መሠረት መጣል'], [2000, 'Raising the structure', 'ወለሎችን መገንባት'],
+   [4400, 'Finishing', 'ማጠናቀቅ'], [5600, 'Welcome to your new home', 'እንኳን ወደ አዲሱ ቤትዎ በደህና መጡ']]
     .forEach(([ms, en, am]) => timers.push(setTimeout(say, ms, en, am)));
-  timers.push(setTimeout(close, 6500));
+  timers.push(setTimeout(close, 7500));
 })();
