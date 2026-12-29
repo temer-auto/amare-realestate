@@ -5,49 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compare Addis Ababa locations: rent, sale price and rental yield</title>
 <meta name="description" content="Compare average rent, selling price per square metre and gross rental yield by area in Addis Ababa.">
-<style>
-body{font-family:system-ui,sans-serif;background:#070f1a;color:#fff;max-width:800px;margin:auto;padding:1rem}
-a{color:#f4d58d}label{display:inline-block;margin:.3rem;padding:.5rem .8rem;border:1px solid #f4d58d66;border-radius:8px}
-.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{border:1px solid #345;padding:.6rem;text-align:left}
-</style>
+<link rel="canonical" href="https://www.amaregetachew.com/compare">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="/fix.css">
-<style>body{padding:1rem}</style>
+<style>
+#areas label{display:inline-block;margin:.3rem;padding:.5rem .8rem;border:1px solid #f4d58d66;border-radius:8px}
+#result{overflow-x:auto}
+#result table{width:100%;border-collapse:collapse}
+#result th,#result td{border:1px solid #345;padding:.6rem;text-align:left}
+main{max-width:800px;margin:auto;padding:1rem}
+</style>
 </head>
 <body>
-<a href="/home">Home</a>
-<h1>Compare locations</h1>
-<p>Choose up to three areas.</p>
-<div id="areas">Loading…</div>
-<div class="scroll" id="result" aria-live="polite"></div>
-<p><small>Figures are area averages, not project prices. Gross rental yield is one year of rent divided by the selling price, before tax, fees and empty months. It is not a promised return.</small></p>
-<p><a href="https://wa.me/251937103600?text=Please%20send%20me%20project%20prices">Ask project prices on WhatsApp</a></p>
+<header><a href="/home"><i class="logo">AG</i><b>Amare Getachew</b></a>
+<button id="menu" aria-label="Menu">☰</button>
+<nav><a data-am="መነሻ" href="/home">Home</a><a data-am="ስለ እኛ" href="/about">About</a><a data-am="ጥያቄዎች" href="/faq">FAQ</a><a data-am="መመሪያ" href="/blog-installment-apartments-addis-ababa">Guide</a><a data-am="ያግኙን" href="/contact">Contact</a><a data-am="አወዳድር" href="/compare" aria-current="page">Compare</a></nav>
+<a class="btn explore" href="/home#listings" data-am="ይመልከቱ">Explore</a><button id="lang">አማ</button></header>
+<main>
+<h1 data-am="አካባቢዎችን ያወዳድሩ">Compare locations</h1>
+<p data-am="እስከ ሦስት አካባቢዎች ይምረጡ።">Choose up to three areas.</p>
+<div id="areas"></div>
+<div id="result" aria-live="polite"></div>
+<p><small data-am="አሃዞቹ የአካባቢ አማካይ ናቸው እንጂ የፕሮጀክት ዋጋ አይደሉም። ጠቅላላ የኪራይ ገቢ መጠን የአንድ ዓመት ኪራይ ለመሸጫ ዋጋ ሲካፈል ነው፤ ግብር፣ ክፍያዎችና ባዶ ወራት አልተቀነሱም። የተረጋገጠ ትርፍ አይደለም።">Figures are area averages, not project prices. Gross rental yield is one year of rent divided by the selling price, before tax, fees and empty months. It is not a promised return.</small></p>
+<p><a class="btn" href="https://wa.me/251937103600?text=Please%20send%20me%20project%20prices" data-am="የፕሮጀክት ዋጋ በWhatsApp ይጠይቁ">Ask project prices on WhatsApp</a></p>
+</main>
+<footer>© 2026 አማረ ጌታቸው · Kirkos Sub-city, Woreda 08, House No 005, Addis Ababa · <a href="tel:+251937103600">+251 937 103 600</a> · <a href="mailto:info@amaregetachew.com">info@amaregetachew.com</a></footer>
+<script src="app.js?v=4"></script>
 <script>
-const $ = (id) => document.getElementById(id);
-const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-let data = [];
-function render() {
-  const picked = [...document.querySelectorAll('input:checked')].map((i) => data[i.value]);
-  document.querySelectorAll('input').forEach((i) => (i.disabled = !i.checked && picked.length >= 3));
-  const row = (label, fn) => `<tr><th>${label}</th>${picked.map((a) => `<td>${esc(fn(a))}</td>`).join('')}</tr>`;
-  const n = (v) => Number(v).toLocaleString('en') + ' ETB';
-  $('result').innerHTML = picked.length ? '<table>' +
-    row('Location', (a) => a.area) +
-    row('Rent per m², monthly', (a) => n(a.rent_per_m2)) +
-    row('Selling price per m²', (a) => n(a.sale_per_m2)) +
-    row('Gross rental yield', (a) => (a.rent_per_m2 * 1200 / a.sale_per_m2).toFixed(1) + '%') +
-    row('Source', (a) => a.source) +
-    row('Checked on', (a) => a.checked_on) + '</table>' : '';
-}
-fetch('https://wytudirswupnjhkkzrls.supabase.co/rest/v1/area_market?select=*&order=area', { headers: { apikey: 'sb_publishable_7l-22dfmFNAfwg6OBOWYpA_ZfcEofQJ' } })
-  .then((r) => (r.ok ? r.json() : Promise.reject()))
-  .then((rows) => {
-    data = rows;
-    $('areas').innerHTML = rows.length ? rows.map((a, i) => `<label><input type="checkbox" value="${i}"> ${esc(a.area)}</label>`).join('') : 'Market figures are coming soon.';
-    $('areas').onchange = render;
-  })
-  .catch(() => ($('areas').textContent = 'Could not load the figures. Please try again later.'));
+(() => {
+  const box = document.getElementById('areas'), out = document.getElementById('result');
+  let data = [], state = 'loading';
+  const n = (v) => Number(v).toLocaleString('en') + t(' ETB', ' ብር');
+  function render() {
+    const chosen = [...box.querySelectorAll('input:checked')].map((i) => i.value);
+    if (state !== 'ready' || !data.length) {
+      box.textContent = state === 'loading' ? t('Loading…', 'በመጫን ላይ…')
+        : state === 'error' ? t('Could not load the figures. Please try again later.', 'አሃዞቹን መጫን አልተቻለም። እባክዎ ቆይተው ይሞክሩ።')
+        : t('Market figures are coming soon.', 'የገበያ አሃዞች በቅርቡ ይቀርባሉ።');
+      return;
+    }
+    box.innerHTML = data.map((a, i) => `<label><input type="checkbox" value="${i}" ${chosen.includes(String(i)) ? 'checked' : ''} ${!chosen.includes(String(i)) && chosen.length >= 3 ? 'disabled' : ''}> ${esc(a.area)}</label>`).join('');
+    const picked = chosen.map((i) => data[i]);
+    const row = (label, fn) => `<tr><th>${label}</th>${picked.map((a) => `<td>${esc(fn(a))}</td>`).join('')}</tr>`;
+    out.innerHTML = picked.length ? '<table>' +
+      row(t('Location', 'ቦታ'), (a) => a.area) +
+      row(t('Rent per m², monthly', 'ወርሃዊ ኪራይ በm²'), (a) => n(a.rent_per_m2)) +
+      row(t('Selling price per m²', 'መሸጫ ዋጋ በm²'), (a) => n(a.sale_per_m2)) +
+      row(t('Gross rental yield', 'ጠቅላላ የኪራይ ገቢ መጠን'), (a) => (a.rent_per_m2 * 1200 / a.sale_per_m2).toFixed(1) + '%') +
+      row(t('Source', 'ምንጭ'), (a) => a.source) +
+      row(t('Checked on', 'የተረጋገጠበት ቀን'), (a) => a.checked_on) + '</table>' : '';
+  }
+  box.addEventListener('change', render);
+  onLang.push(render);
+  render();
+  fetch(API + 'area_market?select=*&order=area', { headers: { apikey: KEY } })
+    .then((r) => r.ok ? r.json() : Promise.reject())
+    .then((rows) => { data = rows; state = 'ready'; render(); })
+    .catch(() => { state = 'error'; render(); });
+})();
 </script>
-<script src="/fix.js"></script>
 </body>
 </html>
