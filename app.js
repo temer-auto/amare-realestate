@@ -17,10 +17,27 @@ header nav{display:none!important;order:4;width:100%!important}
 header nav.open{display:flex!important;flex-direction:column!important;position:static!important;transform:none!important;opacity:1!important;visibility:visible!important;max-height:65vh;overflow-y:auto}
 header nav a{padding:10px!important}
 main button,main .btn,main select,main input:not([type=range]):not([type=checkbox]){min-height:40px!important;height:auto!important;padding:8px 12px!important;font-size:16px!important}
-main h1{font-size:28px!important}
 .float{padding:9px 14px!important;font-size:13px!important;right:10px!important;bottom:10px!important}
 body{padding-bottom:70px}
 #compare{overflow-x:auto}
+}`;
+
+// Headline sizes and spacing
+document.head.appendChild(document.createElement('style')).textContent = `
+main h1{font-size:clamp(26px,3.6vw,42px)!important;line-height:1.25!important;margin:0 0 12px!important}
+main h2{font-size:clamp(20px,2.2vw,26px)!important;margin:24px 0 10px!important}
+.hero{height:auto!important;min-height:0!important}
+.hero .copy{position:relative!important;inset:auto!important;transform:none!important;z-index:1;padding:48px 16px 32px!important}
+.hero .copy h1{min-height:1.25em}
+.hero .copy p{margin:0 0 20px!important}
+main:not(.home){max-width:860px;margin:0 auto!important;padding:24px 16px!important}
+main:not(.home) .box{width:auto!important;max-width:100%;margin:0 0 12px!important}
+#listings{padding-top:20px!important}
+.more{display:block;margin:20px auto;cursor:pointer}
+@media (max-width:900px){
+main h1{font-size:26px!important}
+.hero .copy{padding:24px 12px!important}
+.hero .copy h1{min-height:2.5em}
 }`;
 
 let lang = 'en';
@@ -52,6 +69,7 @@ const WORDS = [
 ];
 const HINTS = [
   ['#q', 'Search', 'ፈልግ'],
+  ['#fq', 'Search', 'ፈልግ'],
   ['#price', 'Price (ETB)', 'ዋጋ (ብር)'],
   ['#lead [name="name"]', 'Name', 'ስም'],
   ['#lead [name="phone"]', 'Phone', 'ስልክ'],
@@ -111,6 +129,12 @@ if ($('#price')) {
 if ($('#grid')) {
   let items = [], state = 'loading';
   const picked = new Set(), saved = new Set();
+  const STEP = 6;
+  let limit = STEP;
+  const more = document.createElement('button');
+  more.type = 'button'; more.className = 'btn more'; more.hidden = true;
+  $('#grid').after(more);
+  more.addEventListener('click', () => { limit += STEP; render(); });
   const render = () => {
     if (state !== 'ready') {
       $('#status').textContent = state === 'loading' ? t('Loading…', 'በመጫን ላይ…')
@@ -122,13 +146,15 @@ if ($('#grid')) {
       `${i.project_name} ${i.location} ${i.amenities}`.toLowerCase().includes(q));
     const type = (c) => c === 'Shops' ? t('Shops', 'ሱቆች') : t('Apartments', 'አፓርታማዎች');
     $('#status').textContent = `${list.length} ${t('properties', 'ንብረቶች')}`;
-    $('#grid').innerHTML = list.map((i) => { const id = String(i.id); return `<article class="card">
-      <img src="${esc(i.photos?.[0] || 'hero.svg')}" alt="${esc(i.project_name)}" loading="lazy">
+    $('#grid').innerHTML = list.slice(0, limit).map((i) => { const id = String(i.id); return `<article class="card">
+      ${i.photos?.[0] ? `<img src="${esc(i.photos[0])}" alt="${esc(i.project_name)}" loading="lazy">` : '<div class="ph">AG</div>'}
       <button class="heart" type="button" data-id="${esc(id)}" aria-label="${t('Save', 'አስቀምጥ')}">${saved.has(id) ? '♥' : '♡'}</button>
       <h3>${esc(i.project_name)}</h3><p>${esc(i.location)} · ${type(i.category)}</p>
       <details><summary>${t('Details', 'ዝርዝር')}</summary><p>${t('Bedrooms', 'መኝታ ክፍሎች')}: ${esc(i.bedrooms ?? '-')}, ${t('bathrooms', 'መታጠቢያ ቤቶች')}: ${esc(i.bathrooms ?? '-')}, ${t('size', 'ስፋት')}: ${esc(i.size_m2 ?? '-')} m²<br>${esc(i.amenities)}</p></details>
       <label><input type="checkbox" value="${esc(id)}" ${picked.has(id) ? 'checked' : ''}> ${t('Compare', 'አወዳድር')}</label>
       <a class="btn" target="_blank" rel="noopener" href="https://wa.me/251937103600?text=${encodeURIComponent('Price for ' + i.project_name)}">${t('Ask price', 'ዋጋ ይጠይቁ')}</a></article>`; }).join('');
+    more.hidden = list.length <= limit;
+    more.textContent = `${t('Show more', 'ተጨማሪ አሳይ')} (${list.length - limit})`;
     const c = items.filter((i) => picked.has(String(i.id)));
     const rows = [['project_name', t('Project', 'ፕሮጀክት')], ['location', t('Location', 'ቦታ')], ['bedrooms', t('Bedrooms', 'መኝታ ክፍሎች')], ['size_m2', t('Size (m²)', 'ስፋት (m²)')]];
     $('#compare').innerHTML = c.length < 2 ? '' : `<h3>${t('Comparison', 'ንጽጽር')}</h3><table>` +
@@ -146,11 +172,11 @@ if ($('#grid')) {
     saved.has(h.dataset.id) ? saved.delete(h.dataset.id) : saved.add(h.dataset.id);
     h.textContent = saved.has(h.dataset.id) ? '♥' : '♡';
   });
-  // Replace a broken photo with the illustration
+  // Remove a broken photo
   $('#grid').addEventListener('error', (e) => {
-    if (e.target.tagName === 'IMG' && !e.target.src.endsWith('hero.svg')) e.target.src = 'hero.svg';
+    if (e.target.tagName === 'IMG') e.target.outerHTML = '<div class="ph">AG</div>';
   }, true);
-  ['#q', '#loc', '#cat'].forEach((s) => $(s).addEventListener('input', render));
+  ['#q', '#loc', '#cat'].forEach((s) => $(s).addEventListener('input', () => { limit = STEP; render(); }));
   const clean = (r) => {
     let photos = r.photos?.length ? r.photos : r.image_url || [];
     if (typeof photos === 'string') photos = [photos];
@@ -202,7 +228,6 @@ if (title) {
   let n = 0;
   const draw = () => { title.textContent = t(...TITLES[n]); };
   title.style.transition = 'opacity .4s';
-  title.style.minHeight = '2.6em'; // stops the page jumping
   onLang.push(draw);
   draw();
   setInterval(() => {
@@ -213,3 +238,30 @@ if (title) {
 
 // The hero photo is decoration: no text shows if it is missing
 $$('.slides img').forEach((i) => { i.alt = ''; });
+
+// Design polish for every page
+document.head.appendChild(document.createElement('style')).textContent = `
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+#grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))!important;gap:18px!important;max-width:1040px;margin:0 auto!important;padding:0 14px}
+#status{max-width:1040px;margin:0 auto 14px!important;padding:0 14px}
+.card{display:flex;flex-direction:column;gap:8px;position:relative}
+.card h3,.card p{margin:0!important}
+.card img:first-child,.card .ph{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
+.ph{display:grid;place-items:center;background:linear-gradient(135deg,#132640,#24476f);color:#dfb55c;font:700 30px Georgia,serif}
+.card .btn{margin-top:auto;text-align:center}
+a.btn,button{transition:filter .2s}
+a.btn:hover,button:hover{filter:brightness(1.1)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #f4d58d;outline-offset:2px}
+#lead{display:flex;flex-direction:column;gap:10px}
+#lead h2{margin:0!important}
+footer{line-height:1.8;padding:24px 16px!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:900px){body{overflow-x:hidden}footer{padding-bottom:40px!important}}
+`;
+
+// If a social icon file is missing, show its name instead
+$$('#social img').forEach((img) => {
+  const asText = () => img.replaceWith(img.alt[0].toUpperCase() + img.alt.slice(1));
+  img.addEventListener('error', asText);
+  if (img.complete && !img.naturalWidth) asText();
+});
