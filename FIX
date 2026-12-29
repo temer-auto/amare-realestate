@@ -1,0 +1,79 @@
+/* Menu + language fix. Load AFTER app.js */
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var nav = $('header nav'), menu = $('#menu'), langBtn = $('#lang');
+
+  // "Explore" is hidden in the phone header, so add it to the menu
+  if (nav && !nav.querySelector('.fx-only')) {
+    var x = document.createElement('a');
+    x.className = 'fx-only'; x.href = '/home#listings';
+    x.textContent = 'Explore'; x.setAttribute('data-am', 'ይመልከቱ');
+    nav.appendChild(x);
+  }
+
+  function setMenu(open) {
+    if (!nav || !menu) return;
+    nav.classList.toggle('fx-open', open);
+    menu.setAttribute('aria-expanded', open);
+    menu.textContent = open ? '✕' : '☰';
+  }
+
+  // [selector, English, Amharic, attribute (omit for text)]
+  var extra = [
+    ['#loc option[value=""]', 'All locations', 'ሁሉም ቦታዎች'],
+    ['#cat option[value=""]', 'All types', 'ሁሉም ዓይነቶች'],
+    ['#cat option:nth-child(2)', 'Apartments', 'አፓርታማዎች'],
+    ['#cat option:nth-child(3)', 'Shops', 'ሱቆች'],
+    ['#q', 'Search', 'ፈልግ', 'placeholder'],
+    ['#price', 'Price (ETB)', 'ዋጋ (ብር)', 'placeholder'],
+    ['#months option[value="12"]', '12 months', '12 ወራት'],
+    ['#months option[value="24"]', '24 months', '24 ወራት'],
+    ['#months option[value="36"]', '36 months', '36 ወራት'],
+    ['#lead [name="name"]', 'Name', 'ስም', 'placeholder'],
+    ['#lead [name="phone"]', 'Phone', 'ስልክ', 'placeholder'],
+    ['#lead [name="message"]', 'Project', 'ፕሮጀክት', 'placeholder'],
+    ['.box small', 'Estimate only, without interest or fees.', 'ግምት ብቻ ነው፤ ወለድ እና ክፍያዎችን አያካትትም።']
+  ];
+
+  var lang = 'en';
+  try { lang = localStorage.getItem('fx-lang') || 'en'; } catch (e) {}
+
+  function put(el, value) { if (el.textContent !== value) el.textContent = value; }
+
+  function apply() {
+    var am = lang === 'am';
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-am]').forEach(function (el) {
+      if (el.dataset.en === undefined) el.dataset.en = el.textContent;
+      put(el, am ? el.dataset.am : el.dataset.en);
+    });
+    extra.forEach(function (t) {
+      var el = $(t[0]); if (!el) return;
+      var v = am ? t[2] : t[1];
+      if (t[3]) el.setAttribute(t[3], v); else put(el, v);
+    });
+    var label = $('#down') && $('#down').parentNode.firstChild;
+    if (label && label.nodeType === 3) label.nodeValue = am ? 'ቅድመ ክፍያ ' : 'Down payment ';
+    if (langBtn) langBtn.textContent = am ? 'EN' : 'አማ';
+  }
+
+  // Capture phase: runs first and stops older handlers from undoing the change
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#menu')) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      setMenu(!nav.classList.contains('fx-open'));
+    } else if (e.target.closest('#lang')) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      lang = lang === 'en' ? 'am' : 'en';
+      try { localStorage.setItem('fx-lang', lang); } catch (err) {}
+      apply();
+    } else if (!e.target.closest('header nav') || e.target.closest('header nav a')) {
+      setMenu(false);
+    }
+  }, true);
+
+  apply();
+  // Translate content that app.js adds later
+  new MutationObserver(apply).observe(document.querySelector('main') || document.body,
+    { childList: true, subtree: true });
+})();
