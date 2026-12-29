@@ -1,0 +1,41 @@
+/* Load AFTER style.css */
+*, *::before, *::after { box-sizing: border-box; }
+img, video { max-width: 100%; }
+input, select, textarea, button { max-width: 100%; font: inherit; }
+.fx-only { display: none !important; }
+
+@media (max-width: 900px) {
+  html, body { overflow-x: hidden; }
+  body { padding-bottom: 80px !important; overflow-wrap: break-word; }
+
+  /* One compact header row: logo + name, language, menu */
+  header { display: flex !important; flex-wrap: wrap !important; align-items: center !important;
+           gap: 8px !important; padding: 10px 14px !important; height: auto !important; }
+  header > a:first-child { order: 1; flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+  #lang { order: 2; }
+  #menu { display: block !important; order: 3; }
+  #lang, #menu { width: 48px !important; height: 44px !important; min-width: 0 !important;
+                 margin: 0 !important; padding: 0 !important; flex: none !important; }
+  header .explore { display: none !important; }
+
+  header nav { display: none !important; order: 4; }
+  header nav.fx-open { display: flex !important; flex-direction: column !important;
+    position: static !important; transform: none !important; opacity: 1 !important;
+    visibility: visible !important; width: 100% !important; height: auto !important;
+    max-height: 65vh !important; overflow-y: auto; }
+  header nav.fx-open a { display: block !important; padding: 12px 8px !important; }
+  header nav a.fx-only { display: block !important; }
+
+  /* Stack everything and keep it inside the screen */
+  .hero { height: auto !important; min-height: 0 !important; overflow: visible !important; }
+  .hero .copy { position: relative !important; inset: auto !important; transform: none !important;
+                width: 100% !important; padding: 28px 14px !important; }
+  .hero h1 { font-size: clamp(1.7rem, 8vw, 2.6rem) !important; }
+  .search { display: flex !important; flex-direction: column !important; gap: 10px; width: 100% !important; }
+  .search > * { width: 100% !important; }
+  .grid { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)) !important; }
+  .box { width: auto !important; margin-left: 12px !important; margin-right: 12px !important; }
+  .box input, .box select, .box textarea, .box button { width: 100% !important; }
+  #compare { overflow-x: auto; }
+  .float { right: 12px !important; bottom: 12px !important; padding: 10px 14px !important; font-size: .85rem !important; }
+}
