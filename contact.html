@@ -7,10 +7,13 @@
 <meta name="description" content="Call, email, WhatsApp or Telegram Amare Getachew.">
 <link rel="canonical" href="https://www.amaregetachew.com/contact">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-#social{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:24px}
-#social img{width:40px;height:40px;object-fit:contain}
+.info{padding:16px;border:1px solid #ffffff33;border-radius:14px;margin-bottom:16px;overflow-wrap:anywhere}
+.info h2{margin-top:0!important}
+.icons{display:flex;flex-wrap:wrap;gap:12px}
+.icons a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#dfb55c;color:#07172c;font-size:20px;text-decoration:none}
+.icons a:not([href]){opacity:.6}
 </style>
 </head>
 <body>
@@ -20,15 +23,30 @@
 <a class="btn explore" href="/home#listings" data-am="ይመልከቱ">Explore</a><button id="lang">አማ</button></header>
 <main>
 <h1 data-am="ያግኙን">Get in touch</h1>
-<div class="actions">
-<a class="btn" href="https://wa.me/251937103600?text=Please%20send%20me%20the%20price" target="_blank" rel="noopener" data-am="ዋጋ ይጠይቁ">Ask price</a>
-<a class="btn" href="tel:+251937103600">+251 937 103 600</a>
-<a class="btn" href="mailto:info@amaregetachew.com" data-am="ኢሜይል">Email</a>
+
+<section class="info">
+<h2 data-am="አማረ ጌታቸው">Amare Getachew</h2>
+<p><i class="fa-solid fa-phone"></i> <a href="tel:+251937103600">+251 937 103 600</a></p>
+<p><i class="fa-solid fa-envelope"></i> <a href="mailto:info@amaregetachew.com">info@amaregetachew.com</a></p>
+</section>
+
+<section class="info">
+<h2 data-am="ይከተሉን">Follow us</h2>
+<div class="icons">
+<a href="https://t.me/amaregetachew" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+<a href="https://wa.me/251937103600" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<a aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+<a aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+<a aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+<a aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+<a aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
 </div>
-<div id="social"></div>
+</section>
+
 <form class="box" id="lead"><h2 data-am="ዋጋ ይጠይቁ">Request a price</h2><input name="name" required maxlength="80" placeholder="Name"><input name="phone" type="tel" required maxlength="30" placeholder="Phone"><textarea name="message" maxlength="1000" placeholder="Project"></textarea><button data-am="ጥያቄ ላክ">Send request</button><output></output></form>
 </main>
-<footer>© 2026 አማረ ጌታቸው · Kirkos Sub-city, Woreda 08, House No 005, Addis Ababa · <a href="tel:+251937103600">+251 937 103 600</a> · <a href="mailto:info@amaregetachew.com">info@amaregetachew.com</a></footer>
-<script src="app.js?v=5"></script>
+<footer>© 2026 አማረ ጌታቸው · Kirkos Sub-city, Woreda 08, House No 005, Addis Ababa</footer>
+<a class="float" href="https://wa.me/251937103600?text=Price%20and%20inquiry" target="_blank" rel="noopener"><span data-am="ዋጋ እና ጥያቄ">Price &amp; Inquiries</span></a>
+<script src="app.js?v=7"></script>
 </body>
 </html>
