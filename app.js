@@ -189,3 +189,27 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
 }, 5000);
 
 setLang(lang);
+
+// Changing headline on the home page
+const title = $('.hero h1');
+if (title) {
+  const TITLES = [
+    ['Own your dream property', 'የህልምዎ ንብረት ባለቤት ይሁኑ'],
+    ['Find your new apartment', 'አዲሱን አፓርታማዎን ያግኙ'],
+    ['Open your shop in Addis', 'ሱቅዎን በአዲስ አበባ ይክፈቱ'],
+    ['Pay in installments', 'በየደረጃው ይክፈሉ']
+  ];
+  let n = 0;
+  const draw = () => { title.textContent = t(...TITLES[n]); };
+  title.style.transition = 'opacity .4s';
+  title.style.minHeight = '2.6em'; // stops the page jumping
+  onLang.push(draw);
+  draw();
+  setInterval(() => {
+    title.style.opacity = 0;
+    setTimeout(() => { n = (n + 1) % TITLES.length; draw(); title.style.opacity = 1; }, 400);
+  }, 3500);
+}
+
+// The hero photo is decoration: no text shows if it is missing
+$$('.slides img').forEach((i) => { i.alt = ''; });
