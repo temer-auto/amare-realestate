@@ -160,7 +160,7 @@ const SOCIAL = { telegram: 'https://t.me/amaregetachew', whatsapp: 'https://wa.m
 if ($('#social')) $('#social').innerHTML = Object.entries(SOCIAL).filter(([, u]) => u).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener"><img src="assets/icons/${n}.png" alt="${n}"></a>`).join('');
 if (/^\/(index\.html)?$/.test(location.pathname)) history.replaceState(null, '', '/home' + location.hash);
 $('#search')?.addEventListener('submit', (e) => { e.preventDefault(); $('#listings').scrollIntoView({ behavior: 'smooth' }); });
-
+<script src="/fix.js"></script>
 let slide = 0;
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
   const s = $$('.slides img');
