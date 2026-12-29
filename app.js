@@ -265,3 +265,29 @@ $$('#social img').forEach((img) => {
   img.addEventListener('error', asText);
   if (img.complete && !img.naturalWidth) asText();
 });
+
+// Opening screen: once per visit, tap to skip
+(() => {
+  try {
+    if (sessionStorage.getItem('intro')) return;
+    sessionStorage.setItem('intro', '1');
+  } catch {}
+  const css = document.head.appendChild(document.createElement('style'));
+  css.textContent = `
+#intro{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;background:radial-gradient(circle at 50% 40%,#16335a,#070f1a 70%);animation:intro-out .5s ease 2.2s forwards}
+#intro b{width:96px;height:96px;display:grid;place-items:center;border:2px solid #dfb55c;border-radius:24px;color:#dfb55c;font:700 40px Georgia,serif;animation:intro-up .7s ease both}
+#intro span{color:#fff;font-size:24px;font-weight:700;animation:intro-up .7s ease .35s both}
+#intro i{width:160px;height:2px;background:#dfb55c;animation:intro-line 1s ease .6s both}
+#intro small{color:#c9d6e8;font-size:14px;animation:intro-up .7s ease .9s both}
+@keyframes intro-up{from{opacity:0;transform:translateY(18px)}}
+@keyframes intro-line{from{transform:scaleX(0)}}
+@keyframes intro-out{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#intro *{animation:none!important}#intro{animation-delay:.8s}}`;
+  const box = document.body.appendChild(document.createElement('div'));
+  box.id = 'intro';
+  box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = `<b>AG</b><span>${t('Amare Getachew', 'አማረ ጌታቸው')}</span><i></i><small>${t('Apartments and shops in Addis Ababa', 'አፓርታማዎችና ሱቆች በአዲስ አበባ')}</small>`;
+  const close = () => { box.remove(); css.remove(); };
+  box.addEventListener('click', close);
+  setTimeout(close, 2800);
+})();
