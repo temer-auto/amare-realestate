@@ -4,6 +4,25 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+// Phone styles (added here so no other file needs editing)
+document.head.appendChild(document.createElement('style')).textContent = `
+@media (max-width:900px){
+header{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;padding:8px 12px!important;height:auto!important}
+header>a:first-child{order:1;flex:1;min-width:0}
+#lang{order:2}
+#menu{order:3;display:block!important}
+#lang,#menu{width:40px!important;height:36px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;flex:none!important;font-size:15px!important}
+header .explore{display:none!important}
+header nav{display:none!important;order:4;width:100%!important}
+header nav.open{display:flex!important;flex-direction:column!important;position:static!important;transform:none!important;opacity:1!important;visibility:visible!important;max-height:65vh;overflow-y:auto}
+header nav a{padding:10px!important}
+main button,main .btn,main select,main input:not([type=range]):not([type=checkbox]){min-height:40px!important;height:auto!important;padding:8px 12px!important;font-size:16px!important}
+main h1{font-size:28px!important}
+.float{padding:9px 14px!important;font-size:13px!important;right:10px!important;bottom:10px!important}
+body{padding-bottom:70px}
+#compare{overflow-x:auto}
+}`;
+
 let lang = 'en';
 try { lang = localStorage.getItem('lang') === 'am' ? 'am' : 'en'; } catch {}
 const t = (en, am) => lang === 'am' ? am : en;
@@ -19,7 +38,7 @@ $('#menu')?.addEventListener('click', () => setMenu(!$('nav').classList.contains
 $$('nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
 // Keep filter values in English when labels change
-$$('#cat option').forEach((o) => o.setAttribute('value', o.getAttribute('value') === '' ? '' : o.value));
+$$('#cat option').forEach((o) => o.setAttribute('value', o.value));
 
 const WORDS = [
   ['#loc option[value=""]', 'All locations', 'ሁሉም ቦታዎች'],
@@ -160,7 +179,7 @@ const SOCIAL = { telegram: 'https://t.me/amaregetachew', whatsapp: 'https://wa.m
 if ($('#social')) $('#social').innerHTML = Object.entries(SOCIAL).filter(([, u]) => u).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener"><img src="assets/icons/${n}.png" alt="${n}"></a>`).join('');
 if (/^\/(index\.html)?$/.test(location.pathname)) history.replaceState(null, '', '/home' + location.hash);
 $('#search')?.addEventListener('submit', (e) => { e.preventDefault(); $('#listings').scrollIntoView({ behavior: 'smooth' }); });
-<script src="/fix.js"></script>
+
 let slide = 0;
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
   const s = $$('.slides img');
