@@ -7,7 +7,11 @@
 <meta name="description" content="Call, email, WhatsApp or Telegram Amare Getachew.">
 <link rel="canonical" href="https://www.amaregetachew.com/contact">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="/fix.css">
+<style>
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+#social{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:24px}
+#social img{width:40px;height:40px;object-fit:contain}
+</style>
 </head>
 <body>
 <header><a href="/home"><i class="logo">AG</i><b>Amare Getachew</b></a>
@@ -15,10 +19,16 @@
 <nav><a data-am="መነሻ" href="/home">Home</a><a data-am="ስለ እኛ" href="/about">About</a><a data-am="ጥያቄዎች" href="/faq">FAQ</a><a data-am="መመሪያ" href="/blog-installment-apartments-addis-ababa">Guide</a><a data-am="ያግኙን" href="/contact" aria-current="page">Contact</a><a data-am="አወዳድር" href="/compare">Compare</a></nav>
 <a class="btn explore" href="/home#listings" data-am="ይመልከቱ">Explore</a><button id="lang">አማ</button></header>
 <main>
-<h1 data-am="ያግኙን" >Get in touch</h1><div class="filters"><a class="btn" href="tel:+251937103600">+251 937 103 600</a><a class="btn" href="https://t.me/amaregetachew">Telegram</a><a class="btn" href="mailto:info@amaregetachew.com">Email</a></div><form class="box" id="lead"><h2 data-am="ዋጋ ይጠይቁ" >Request a price</h2><input name="name" required maxlength="80" placeholder="Name / ስም"><input name="phone" type="tel" required maxlength="30" placeholder="Phone / ስልክ"><textarea name="message" maxlength="1000" placeholder="Project / ፕሮጀክት"></textarea><button data-am="ጥያቄ ላክ" >Send request</button><output></output></form>
+<h1 data-am="ያግኙን">Get in touch</h1>
+<div class="actions">
+<a class="btn" href="https://wa.me/251937103600?text=Please%20send%20me%20the%20price" target="_blank" rel="noopener" data-am="ዋጋ ይጠይቁ">Ask price</a>
+<a class="btn" href="tel:+251937103600">+251 937 103 600</a>
+<a class="btn" href="mailto:info@amaregetachew.com" data-am="ኢሜይል">Email</a>
+</div>
+<div id="social"></div>
+<form class="box" id="lead"><h2 data-am="ዋጋ ይጠይቁ">Request a price</h2><input name="name" required maxlength="80" placeholder="Name"><input name="phone" type="tel" required maxlength="30" placeholder="Phone"><textarea name="message" maxlength="1000" placeholder="Project"></textarea><button data-am="ጥያቄ ላክ">Send request</button><output></output></form>
 </main>
-<footer>© 2026 አማረ ጌታቸው · Kirkos Sub-city, Woreda 08, House No 005, Addis Ababa · <a href="tel:+251937103600">+251 937 103 600</a> · <a href="mailto:info@amaregetachew.com">info@amaregetachew.com</a><div id="social"></div></footer>
-<a class="float" href="https://wa.me/251937103600?text=Price%20and%20inquiry" target="_blank" rel="noopener"><img src="assets/icons/whatsapp.png" alt="WhatsApp" onerror="this.remove()"><span data-am="ዋጋ እና ጥያቄ">Price &amp; Inquiries</span></a>
-<script src="app.js"></script>
+<footer>© 2026 አማረ ጌታቸው · Kirkos Sub-city, Woreda 08, House No 005, Addis Ababa · <a href="tel:+251937103600">+251 937 103 600</a> · <a href="mailto:info@amaregetachew.com">info@amaregetachew.com</a></footer>
+<script src="app.js?v=5"></script>
 </body>
 </html>
