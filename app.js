@@ -266,28 +266,85 @@ $$('#social img').forEach((img) => {
   if (img.complete && !img.naturalWidth) asText();
 });
 
-// Opening screen: once per visit, tap to skip
+// Opening screen: a building goes up. Once per visit, with a skip button
 (() => {
   try {
     if (sessionStorage.getItem('intro')) return;
     sessionStorage.setItem('intro', '1');
   } catch {}
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = document.head.appendChild(document.createElement('style'));
   css.textContent = `
-#intro{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;background:radial-gradient(circle at 50% 40%,#16335a,#070f1a 70%);animation:intro-out .5s ease 2.2s forwards}
-#intro b{width:96px;height:96px;display:grid;place-items:center;border:2px solid #dfb55c;border-radius:24px;color:#dfb55c;font:700 40px Georgia,serif;animation:intro-up .7s ease both}
-#intro span{color:#fff;font-size:24px;font-weight:700;animation:intro-up .7s ease .35s both}
-#intro i{width:160px;height:2px;background:#dfb55c;animation:intro-line 1s ease .6s both}
-#intro small{color:#c9d6e8;font-size:14px;animation:intro-up .7s ease .9s both}
-@keyframes intro-up{from{opacity:0;transform:translateY(18px)}}
-@keyframes intro-line{from{transform:scaleX(0)}}
-@keyframes intro-out{to{opacity:0;visibility:hidden}}
-@media (prefers-reduced-motion:reduce){#intro *{animation:none!important}#intro{animation-delay:.8s}}`;
+#intro{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(#0b1c36,#1d3d66);color:#fff;text-align:center;transition:opacity .5s}
+#intro svg{width:min(92vw,480px);max-height:60vh}
+#intro p{margin:0;height:1.6em;font-size:18px;font-weight:700;color:#f4d58d}
+#intro button{position:absolute;bottom:24px;right:16px;background:none;border:1px solid #fff6;color:#fff;border-radius:8px;padding:8px 16px}
+#intro .rise{animation:rise .45s ease-out both}
+#intro .lit{animation:lit .4s both}
+#intro .dig{transform-box:view-box;transform-origin:70px 228px;animation:dig .5s ease-in-out 3 alternate}
+#intro .hole{animation:show .9s ease .2s both}
+#intro .machine{animation:hide .5s 1.6s both}
+#intro .crane{animation:show .4s 1.6s both,hide .5s 4.3s forwards}
+#intro .done{animation:show .7s 4.4s both}
+@keyframes rise{from{opacity:0;transform:translateY(-24px)}}
+@keyframes show{from{opacity:0}}
+@keyframes hide{to{opacity:0}}
+@keyframes lit{from{fill:#29466e}}
+@keyframes dig{to{transform:rotate(22deg)}}`;
+
+  // Six floors, one after another, then the windows light up
+  let floors = '';
+  for (let f = 0; f < 6; f++) {
+    let windows = '';
+    for (let w = 0; w < 4; w++) windows += `<rect class="lit" x="${130 + w * 27}" y="${214 - f * 26}" width="16" height="15" fill="#ffd97a" style="animation-delay:${4.2 + f * 0.1 + w * 0.05}s"/>`;
+    floors += `<g class="rise" style="animation-delay:${2 + f * 0.35}s"><rect x="120" y="${208 - f * 26}" width="120" height="26" fill="#d9e2ef" stroke="#8fa3bf"/>${windows}</g>`;
+  }
+
   const box = document.body.appendChild(document.createElement('div'));
   box.id = 'intro';
-  box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = `<b>AG</b><span>${t('Amare Getachew', 'አማረ ጌታቸው')}</span><i></i><small>${t('Apartments and shops in Addis Ababa', 'አፓርታማዎችና ሱቆች በአዲስ አበባ')}</small>`;
-  const close = () => { box.remove(); css.remove(); };
-  box.addEventListener('click', close);
-  setTimeout(close, 2800);
+  box.innerHTML = `
+<svg viewBox="0 0 360 270" aria-hidden="true">
+  <rect y="234" width="360" height="36" fill="#6b4a2f"/>
+  <path class="hole" d="M115 234H245L232 250H128Z" fill="#3d2918"/>
+  <g class="machine" fill="#e5a823">
+    <rect x="22" y="214" width="55" height="14" rx="3"/><rect x="30" y="196" width="28" height="20"/>
+    <rect x="20" y="227" width="62" height="10" rx="5" fill="#222"/>
+    <g class="dig"><path d="M62 212L94 188L122 224" fill="none" stroke="#e5a823" stroke-width="7"/><path d="M112 220h22l-8 16h-12z"/></g>
+  </g>
+  <rect class="rise" x="112" y="232" width="136" height="12" fill="#9aa3ad" style="animation-delay:1.4s"/>
+  <g class="crane" stroke="#e5a823" stroke-width="4" fill="none">
+    <path d="M278 234V35M300 35H160M278 18L300 35M278 18L190 35"/><path d="M190 35v30" stroke-width="2"/>
+  </g>
+  ${floors}
+  <g class="done">
+    <rect x="150" y="56" width="60" height="22" rx="4" fill="#07172c" stroke="#dfb55c" stroke-width="2"/>
+    <text x="180" y="73" text-anchor="middle" fill="#dfb55c" font="700 16px serif" font-weight="700">AG</text>
+    <rect x="168" y="212" width="24" height="22" fill="#07172c"/>
+    <path d="M90 234v-22M270 234v-22" stroke="#7a5230" stroke-width="5"/>
+    <circle cx="90" cy="204" r="15" fill="#3f9d5a"/><circle cx="270" cy="204" r="15" fill="#3f9d5a"/>
+  </g>
+</svg>
+<p></p>
+<button type="button">${t('Skip', 'ዝለል')}</button>`;
+
+  const caption = box.querySelector('p');
+  const say = (en, am) => { caption.textContent = t(en, am); };
+  const timers = [];
+  const close = () => {
+    timers.forEach(clearTimeout);
+    box.style.opacity = 0;
+    setTimeout(() => { box.remove(); css.remove(); }, 500);
+  };
+  box.querySelector('button').addEventListener('click', close);
+  if (still) {
+    css.textContent += '#intro *{animation:none!important}#intro .machine,#intro .crane{display:none}';
+    say('Amare Getachew', 'አማረ ጌታቸው');
+    timers.push(setTimeout(close, 1500));
+    return;
+  }
+  say('Breaking ground', 'ቁፋሮ');
+  [[1400, 'Laying the foundation', 'መሠረት መጣል'], [2000, 'Building the floors', 'ወለሎችን መገንባት'],
+   [4200, 'Finishing', 'ማጠናቀቅ'], [5000, 'Welcome to your new home', 'እንኳን ወደ አዲሱ ቤትዎ በደህና መጡ']]
+    .forEach(([ms, en, am]) => timers.push(setTimeout(say, ms, en, am)));
+  timers.push(setTimeout(close, 6500));
 })();
