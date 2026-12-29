@@ -17,7 +17,7 @@ header nav{display:none!important;order:4;width:100%!important}
 header nav.open{display:flex!important;flex-direction:column!important;position:static!important;transform:none!important;opacity:1!important;visibility:visible!important;max-height:65vh;overflow-y:auto}
 header nav a{padding:10px!important}
 main button,main .btn,main select,main input:not([type=range]):not([type=checkbox]){min-height:40px!important;height:auto!important;padding:8px 12px!important;font-size:16px!important}
-.float{padding:9px 14px!important;font-size:13px!important;right:10px!important;bottom:10px!important}
+.float{padding:9px 14px!important;font-size:13px!important;right:12px!important;bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}
 body{padding-bottom:70px}
 #compare{overflow-x:auto}
 }`;
