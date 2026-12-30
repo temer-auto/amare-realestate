@@ -196,6 +196,7 @@ if ($('#grid')) {
       [...new Set(items.map((i) => i.location))].forEach((l) => $('#loc').add(new Option(l, l)));
       state = 'ready';
       render();
+      showcase(items);
     })
     .catch((err) => { console.error('Properties failed to load:', err); state = 'error'; render(); });
 }
@@ -381,3 +382,85 @@ ${frame}${glass}
     .forEach(([ms, en, am]) => timers.push(setTimeout(say, ms, en, am)));
   timers.push(setTimeout(close, 7500));
 })();
+
+// Less empty space on the home page
+document.head.appendChild(document.createElement('style')).textContent = `
+main.home{padding-top:0!important}
+.hero{display:block!important;padding:0!important;margin:0!important}
+.hero .copy{min-height:0!important;margin:0 auto!important;padding:32px 16px 12px!important}
+.hero .search{margin-bottom:0!important}
+#listings{margin-top:0!important;padding-top:8px!important}
+@media (max-width:900px){.hero .copy{padding:18px 12px 8px!important}}`;
+
+// ===== Project showcase. Fill in developers and photos here =====
+// Use the location name exactly as it shows in "All locations".
+const PROJECTS = {
+  // 'Sarbet': { developer: 'Developer name', photo: 'images/sarbet.jpg' },
+};
+
+function showcase(items) {
+  const places = [...new Set(items.map((i) => i.location))];
+  if (!places.length || $('#show')) return;
+  document.head.appendChild(document.createElement('style')).textContent = `
+#show{max-width:1040px;margin:8px auto 24px;padding:0 14px}
+.stage{display:grid;grid-template-columns:1.7fr 1fr;border:1px solid #ffffff2e;border-radius:18px;overflow:hidden;background:#10233f;animation:appear .6s}
+.pic{position:relative;min-height:300px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#1b3a66,#0b1a30);color:#f4d58d;font-size:26px;font-weight:700;text-align:center}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 6s ease-out both}
+.pic small{display:block;color:#c9d6e8;font-size:13px;font-weight:400}
+.facts{padding:22px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.facts h2,.facts p{margin:0!important}
+.facts .btn{text-align:center}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
+.tabs button{flex:none;width:auto!important;padding:6px 14px!important;border-radius:20px;border:1px solid #dfb55c88;background:transparent;color:#fff;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#dfb55c;color:#07172c;font-weight:700}
+@keyframes appear{from{opacity:.2}}
+@keyframes zoom{from{transform:scale(1.1)}}
+@media (max-width:700px){.stage{grid-template-columns:1fr}.pic{min-height:200px}.facts{padding:16px}}
+@media (prefers-reduced-motion:reduce){.stage,.pic img{animation:none}}`;
+
+  const box = document.createElement('section');
+  box.id = 'show';
+  $('#listings').before(box);
+  let n = 0, paused = false, startX = 0;
+
+  const draw = () => {
+    const place = places[n], extra = PROJECTS[place] || {};
+    const here = items.filter((i) => i.location === place);
+    const beds = [...new Set(here.map((i) => i.bedrooms).filter(Boolean))].sort((a, b) => a - b);
+    const photo = extra.photo || here.find((i) => i.photos?.[0])?.photos[0];
+    const scroll = box.querySelector('.tabs')?.scrollLeft || 0;
+    box.innerHTML = `<div class="stage">
+      <div class="pic"><div>${esc(place)}<small>${t('Photo coming soon', 'ፎቶ በቅርቡ')}</small></div>${photo ? `<img src="${esc(photo)}" alt="${esc(place)}">` : ''}</div>
+      <div class="facts">
+        <h2>${esc(place)}</h2>
+        <p>${t('Developer', 'አልሚ')}: <b>${esc(extra.developer || t('To be added', 'ይጨመራል'))}</b></p>
+        <p>${here.length} ${t('properties', 'ንብረቶች')}${beds.length ? ` · ${esc(beds.join(', '))} ${t('bedrooms', 'መኝታ')}` : ''}</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://wa.me/251937103600?text=${encodeURIComponent('Price for ' + place)}">${t('Ask price', 'ዋጋ ይጠይቁ')}</a>
+        <button type="button" class="btn view">${t('View properties', 'ንብረቶቹን ይመልከቱ')}</button>
+      </div></div>
+      <div class="tabs">${places.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${i === n}">${esc(p)}</button>`).join('')}</div>`;
+    box.querySelector('.tabs').scrollLeft = scroll;
+    box.querySelector('img')?.addEventListener('error', (e) => e.target.remove());
+  };
+  const go = (i) => { n = (i + places.length) % places.length; draw(); };
+
+  box.addEventListener('click', (e) => {
+    const tab = e.target.closest('[data-i]');
+    if (tab) { paused = true; go(+tab.dataset.i); }
+    if (e.target.closest('.view')) {
+      $('#loc').value = places[n];
+      $('#loc').dispatchEvent(new Event('input'));
+      $('#listings').scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+  box.addEventListener('mouseenter', () => { paused = true; });
+  box.addEventListener('mouseleave', () => { paused = false; });
+  box.addEventListener('touchstart', (e) => { paused = true; startX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', (e) => {
+    const move = e.changedTouches[0].clientX - startX;
+    if (!e.target.closest('.tabs') && Math.abs(move) > 50) go(n + (move < 0 ? 1 : -1));
+  }, { passive: true });
+  setInterval(() => { if (!paused) go(n + 1); }, 5000);
+  onLang.push(draw);
+  draw();
+}
