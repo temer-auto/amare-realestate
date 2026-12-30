@@ -508,3 +508,49 @@ function showcase(items) {
     grid.querySelectorAll('.chosen').forEach((c) => c.classList.remove('chosen'));
   });
 })();
+
+// Calmer layout on phones
+document.head.appendChild(document.createElement('style')).textContent = `
+.float{transition:opacity .3s,transform .3s}
+.float.away{opacity:0;transform:translateY(80px);pointer-events:none}
+@media (max-width:700px){
+body{font-size:15px;line-height:1.55}
+header{padding:6px 12px!important}
+main h1{font-size:23px!important}
+main h2{font-size:19px!important;margin:0 0 10px!important}
+.hero .copy{padding:18px 14px 8px!important}
+.hero .copy h1{min-height:2.5em;display:flex;align-items:center;justify-content:center;margin:0!important}
+.hero .copy p{font-size:14px;margin:0 0 12px!important}
+.hero .search{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;padding:10px!important}
+.hero .search>*{width:100%!important;min-width:0;margin:0!important}
+.hero .search input,.hero .search button{grid-column:1/-1}
+main button,main .btn,main select,main input:not([type=range]):not([type=checkbox]){min-height:42px!important;padding:8px 12px!important;font-size:16px!important;border-radius:10px!important}
+main .btn,main button{font-size:14px!important}
+#show{margin:16px auto 24px;padding:0 14px}
+.pic{min-height:170px;font-size:21px}
+.facts{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.facts h2,.facts p{grid-column:1/-1;font-size:14px}
+.facts h2{font-size:18px!important}
+.tabs button{min-height:36px!important}
+#status{margin:8px 0 12px!important}
+#grid{gap:16px!important}
+.box{padding:18px 16px!important;margin:0 14px 20px!important}
+main:not(.home) .box{margin:0 0 16px!important}
+.box input,.box select,.box textarea{margin-bottom:10px}
+#lead input,#lead textarea{margin:0!important}
+.box textarea{min-height:80px!important;font-size:16px!important}
+footer{font-size:13px;padding:24px 20px 32px!important}
+.float{font-size:12px!important;padding:10px 14px!important;box-shadow:0 4px 14px #0006!important}
+}`;
+
+// Hide the green button while the request form or footer is on screen
+(() => {
+  const float = $('.float');
+  if (!float || !window.IntersectionObserver) return;
+  const seen = new Set();
+  const watch = new IntersectionObserver((list) => {
+    list.forEach((e) => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    float.classList.toggle('away', seen.size > 0);
+  }, { threshold: 0.15 });
+  [$('#lead'), $('footer')].forEach((el) => el && watch.observe(el));
+})();
