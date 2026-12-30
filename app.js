@@ -129,7 +129,7 @@ if ($('#price')) {
 if ($('#grid')) {
   let items = [], state = 'loading';
   const picked = new Set(), saved = new Set();
-  const STEP = 6;
+  const STEP = innerWidth <= 700 ? 2 : 3; // cards shown at a time
   let limit = STEP;
   const more = document.createElement('button');
   more.type = 'button'; more.className = 'btn more'; more.hidden = true;
@@ -267,120 +267,185 @@ $$('#social img').forEach((img) => {
   if (img.complete && !img.naturalWidth) asText();
 });
 
-// Opening screen: full-screen construction scene. Once per visit
+// Opening screen: website name, then a 3D building. Once per visit
 (() => {
   try {
-    if (sessionStorage.getItem('intro')) return;
-    sessionStorage.setItem('intro', '1');
+    if (sessionStorage.getItem('intro3d')) return;
+    sessionStorage.setItem('intro3d', '1');
   } catch {}
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = document.head.appendChild(document.createElement('style'));
   css.textContent = `
-#intro{position:fixed;inset:0;z-index:9999;overflow:hidden;background:linear-gradient(#10254a 0,#4a6fa5 45%,#f2b880 80%,#3a2618 80%);transition:opacity .6s}
-#intro svg{position:absolute;inset:0;width:100%;height:100%}
-#intro p{position:absolute;top:7%;left:12px;right:12px;margin:0;text-align:center;color:#fff;font-size:22px;font-weight:700;text-shadow:0 2px 10px #000}
-#intro button{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:16px;background:#0008;border:1px solid #fff8;color:#fff;border-radius:20px;padding:8px 18px}
-#intro .rise{animation:rise .5s cubic-bezier(.2,.8,.3,1) both}
-#intro .fade{animation:show .6s both}
-#intro .out{animation:hide .6s both}
-#intro .crane{animation:show .5s 1.4s both,hide .7s 5s forwards}
-#intro .load{animation:lift .9s ease-in-out 1.8s 3 alternate}
-#intro .dig{transform-box:view-box;transform-origin:92px 520px;animation:dig .5s ease-in-out 3 alternate}
-@keyframes rise{from{opacity:0;transform:translateY(-30px)}}
-@keyframes show{from{opacity:0}}
-@keyframes hide{to{opacity:0;visibility:hidden}}
-@keyframes lift{from{transform:translateY(150px)}}
-@keyframes dig{to{transform:rotate(24deg)}}`;
-
-  const rect = (x, y, w, h, fill, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
-  const delay = (s) => `style="animation-delay:${s}s"`;
-
-  // Distant city
-  let city = '';
-  [60, 110, 80, 150, 95, 130, 70, 120, 90].forEach((h, i) => { city += rect(i * 42 - 6, 540 - h, 36, h, '#2c456b', 'opacity=".55"'); });
-
-  // Concrete frame first, then glass walls, then warm lights
-  let frame = '', glass = '';
-  for (let f = 0; f < 8; f++) {
-    const y = 502 - f * 38;
-    let col = rect(80, y, 200, 7, 'url(#concrete)');
-    for (let c = 0; c < 5; c++) col += rect(82 + c * 47, y + 7, 8, 31, 'url(#concrete)');
-    frame += `<g class="rise" ${delay(2 + f * 0.27)}>${col}</g>`;
-    let panes = rect(80, y, 200, 38, '#e8e4dc');
-    for (let w = 0; w < 6; w++) {
-      const x = 86 + w * 32;
-      panes += rect(x, y + 7, 28, 27, 'url(#glass)') +
-        `<path d="M${x + 3} ${y + 33}L${x + 17} ${y + 8}h6L${x + 9} ${y + 33}z" fill="#fff" opacity=".22"/>`;
-      if ((f * 3 + w * 5) % 4 < 2) panes += rect(x, y + 7, 28, 27, '#ffcf73', `opacity=".75" class="fade" ${delay(5.3 + f * 0.08 + w * 0.04)}`);
-      panes += rect(x - 1, y + 27, 30, 2, '#3b4252');
-    }
-    glass += `<g class="fade" ${delay(4.4 + f * 0.1)}>${panes}${rect(78, y + 35, 204, 4, '#b9b3a8')}</g>`;
-  }
-
-  // Lattice crane
-  let lattice = 'M306 540V150M322 540V150';
-  for (let y = 540; y > 160; y -= 26) lattice += `M306 ${y}L322 ${y - 26}M306 ${y - 26}H322`;
-  for (let x = 306; x > 100; x -= 22) lattice += `M${x} 168L${x - 11} 150L${x - 22} 168`;
-
-  const tree = (x, s) => `<g transform="translate(${x} 540) scale(${s})">${rect(-3, -22, 6, 22, '#5b3b23')}<circle cy="-34" r="18" fill="#2f7a45"/><circle cx="-10" cy="-25" r="12" fill="#3f9556"/><circle cx="10" cy="-27" r="13" fill="#27683a"/></g>`;
-
+#intro{position:fixed;inset:0;z-index:9999;overflow:hidden;background:linear-gradient(#0a1730,#35578a 55%,#e9a878 80%,#3b4046);transition:opacity .8s}
+#intro canvas{position:absolute;inset:0;opacity:0;transform:scale(1.35);transition:opacity 1.1s,transform 1.8s cubic-bezier(.2,.8,.2,1)}
+#intro.go canvas{opacity:1;transform:none}
+#brand{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#070f1a;color:#fff;text-align:center;transition:opacity .9s,transform 1.1s ease-in}
+#brand b{width:92px;height:92px;display:grid;place-items:center;border:2px solid #dfb55c;border-radius:22px;color:#dfb55c;font:700 38px Georgia,serif;animation:up .8s ease both}
+#brand span{font:700 clamp(24px,7vw,40px) Georgia,serif;animation:up .8s ease .3s both}
+#brand small{color:#dfb55c;font-size:15px;letter-spacing:.08em;animation:up .8s ease .6s both}
+#intro.go #brand{opacity:0;transform:scale(2.4);pointer-events:none}
+#skip{position:absolute;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:1px solid #fff8;background:#0007;color:#fff;font-size:18px}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}`;
   const box = document.body.appendChild(document.createElement('div'));
   box.id = 'intro';
-  box.innerHTML = `
-<svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMax ${innerHeight > innerWidth ? 'slice' : 'meet'}" aria-hidden="true">
-<defs>
-  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bfe3ff"/><stop offset=".5" stop-color="#4d7fae"/><stop offset="1" stop-color="#1b3658"/></linearGradient>
-  <linearGradient id="concrete" x1="0" x2="1"><stop stop-color="#d6d2ca"/><stop offset="1" stop-color="#8d887f"/></linearGradient>
-  <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8a5f3c"/><stop offset="1" stop-color="#2e1d12"/></linearGradient>
-  <radialGradient id="sun"><stop stop-color="#fff6d5"/><stop offset=".3" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
-</defs>
-<circle cx="60" cy="380" r="90" fill="url(#sun)"/>
-${city}
-${rect(-1000, 540, 2360, 120, 'url(#soil)')}
-<ellipse cx="200" cy="548" rx="140" ry="10" fill="#000" opacity=".3"/>
-<g class="out" ${delay(1.5)}><path d="M80 540h200l-22 30H102z" fill="#2b190e"/></g>
-<g class="rise" ${delay(1.4)}>${rect(72, 540, 216, 14, 'url(#concrete)')}</g>
-${frame}${glass}
-<g class="crane">
-  <path d="${lattice}" fill="none" stroke="#f2b01e" stroke-width="2.5"/>
-  <path d="M314 118L314 150M314 118L110 150M314 118L350 154M322 154h30" fill="none" stroke="#f2b01e" stroke-width="2"/>
-  ${rect(332, 154, 22, 16, '#6d6a66')}${rect(298, 170, 22, 18, '#dce9f5', 'stroke="#f2b01e" stroke-width="2"')}
-  <g class="load"><path d="M130 168V210M112 224l18-14 18 14" stroke="#ddd" fill="none"/>${rect(105, 224, 50, 9, '#a4553a')}</g>
-</g>
-<g class="out" ${delay(1.6)}>
-  ${rect(18, 525, 92, 17, '#181818', 'rx="8"')}${rect(30, 502, 68, 24, '#f0a814', 'rx="4"')}${rect(34, 478, 34, 26, '#f0a814', 'rx="4"')}${rect(39, 483, 24, 17, 'url(#glass)')}
-  <g class="dig"><path d="M92 510L130 474L162 530" fill="none" stroke="#f0a814" stroke-width="10" stroke-linejoin="round"/><path d="M150 526h30l-10 22h-18z" fill="#444"/></g>
-</g>
-<g class="fade" ${delay(5.4)}>
-  ${rect(140, 196, 80, 28, '#07172c', 'rx="5" stroke="#dfb55c" stroke-width="2"')}
-  <text x="180" y="217" text-anchor="middle" fill="#dfb55c" font-family="Georgia,serif" font-size="20" font-weight="700">AG</text>
-  ${rect(160, 506, 40, 34, '#07172c', 'stroke="#dfb55c" stroke-width="2"')}
-  ${tree(56, 1.3)}${tree(304, 1.15)}${tree(338, .9)}
-</g>
-</svg>
-<p></p>
-<button type="button">${t('Skip', 'ዝለል')}</button>`;
+  box.innerHTML = `<div id="brand"><b>AG</b><span>${t('Amare Getachew', 'አማረ ጌታቸው')}</span><small>amaregetachew.com</small></div><button id="skip" type="button" aria-label="${t('Skip', 'ዝለል')}">✕</button>`;
 
-  const caption = box.querySelector('p');
-  const say = (en, am) => { caption.textContent = t(en, am); };
-  const timers = [];
+  let frame = 0, renderer, closed = false;
   const close = () => {
-    timers.forEach(clearTimeout);
+    if (closed) return;
+    closed = true;
     box.style.opacity = 0;
-    setTimeout(() => { box.remove(); css.remove(); }, 600);
+    setTimeout(() => {
+      cancelAnimationFrame(frame);
+      renderer?.dispose(); renderer?.forceContextLoss();
+      box.remove(); css.remove();
+    }, 800);
   };
-  box.querySelector('button').addEventListener('click', close);
-  if (still) {
-    css.textContent += '#intro *{animation:none!important}#intro .out,#intro .crane{display:none}';
-    say('Amare Getachew', 'አማረ ጌታቸው');
-    timers.push(setTimeout(close, 1500));
-    return;
+  box.querySelector('#skip').addEventListener('click', close);
+  if (still) return void setTimeout(close, 1800);
+
+  const shown = performance.now();
+  const giveUp = setTimeout(close, 6000);
+  const lib = document.createElement('script');
+  lib.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  lib.onerror = close;
+  lib.onload = () => {
+    clearTimeout(giveUp);
+    setTimeout(() => { if (!closed) { try { build(); } catch (e) { console.error(e); close(); } } },
+      Math.max(0, 2200 - (performance.now() - shown)));
+  };
+  document.head.appendChild(lib);
+
+  function build() {
+    const T = window.THREE, scene = new T.Scene();
+    const aspect = innerWidth / innerHeight;
+    const camera = new T.PerspectiveCamera(40, aspect, 0.1, 200);
+    renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFSoftShadowMap;
+    box.prepend(renderer.domElement);
+
+    // A painted sky for the glass to reflect
+    const sky = () => {
+      const c = document.createElement('canvas'); c.width = c.height = 128;
+      const g = c.getContext('2d'), fill = g.createLinearGradient(0, 0, 0, 128);
+      [[0, '#1c3562'], [0.55, '#8fb6e8'], [0.7, '#ffd2a0'], [1, '#4a4038']].forEach(([s, col]) => fill.addColorStop(s, col));
+      g.fillStyle = fill; g.fillRect(0, 0, 128, 128);
+      g.fillStyle = '#ffffff55';
+      for (let i = 0; i < 6; i++) g.fillRect(i * 23, 70 - (i % 3) * 14, 12, 40);
+      return c;
+    };
+    const env = new T.CubeTexture([sky(), sky(), sky(), sky(), sky(), sky()]);
+    env.needsUpdate = true;
+
+    const mat = (color, extra = {}) => new T.MeshStandardMaterial({ color, roughness: 0.75, ...extra });
+    const white = mat('#e9e5dc'), stone = mat('#b9a58c'), dark = mat('#252d38', { metalness: 0.6, roughness: 0.4 });
+    const wood = mat('#8a5a36'), yellow = mat('#e6a817', { roughness: 0.5 }), leaf = mat('#2f6b3c', { flatShading: true });
+    const rail = mat('#cfeaff', { metalness: 0.5, roughness: 0.05, envMap: env, transparent: true, opacity: 0.38 });
+    const add = (parent, geo, m, x, y, z) => {
+      const o = new T.Mesh(geo, m);
+      o.position.set(x, y, z); o.castShadow = m !== rail; o.receiveShadow = true;
+      parent.add(o); return o;
+    };
+    const cube = (parent, w, h, d, m, x, y, z) => add(parent, new T.BoxGeometry(w, h, d), m, x, y, z);
+
+    scene.add(new T.HemisphereLight('#bcd4ff', '#5a4636', 0.7));
+    const sun = new T.DirectionalLight('#ffd9a8', 1.15);
+    sun.position.set(-9, 14, 12); sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.001;
+    Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 16, bottom: -6 });
+    scene.add(sun);
+    const glow = new T.PointLight('#ffb35c', 0, 14);
+    glow.position.set(0, 1.5, 5); scene.add(glow);
+
+    // Ground, road, trees, street lamps, neighbours
+    cube(scene, 80, 0.2, 80, mat('#4b5055'), 0, -0.1, 0);
+    cube(scene, 11, 0.12, 8, mat('#a49d90'), 0, 0.05, 0);
+    cube(scene, 80, 0.02, 3, mat('#22262c'), 0, 0.02, 6.4);
+    for (let x = -30; x < 30; x += 2.4) cube(scene, 1, 0.02, 0.1, white, x, 0.04, 6.4);
+    [[-4.6, 3], [4.6, 3], [-5, -1], [5.1, -1.5]].forEach(([x, z]) => {
+      add(scene, new T.CylinderGeometry(0.08, 0.12, 0.9, 8), wood, x, 0.5, z);
+      [[0, 1.35, 0.6], [0.3, 1.1, 0.4], [-0.3, 1.15, 0.42]].forEach(([dx, y, r]) => add(scene, new T.IcosahedronGeometry(r, 1), leaf, x + dx, y, z));
+    });
+    const bulb = mat('#fff1c4', { emissive: '#ffcf73', emissiveIntensity: 0 });
+    [-3.2, 3.2].forEach((x) => {
+      cube(scene, 0.07, 1.6, 0.07, dark, x, 0.8, 4.5);
+      add(scene, new T.SphereGeometry(0.13, 12, 12), bulb, x, 1.65, 4.5);
+    });
+    const far = mat('#3d5273');
+    [[-13, 6], [-9, 9], [9, 7], [13, 10], [-5, 5], [6, 4]].forEach(([x, h], i) => cube(scene, 2.8, h, 2, far, x, h / 2, -12 - (i % 3) * 2));
+
+    // Tower crane
+    const crane = new T.Group(); scene.add(crane);
+    [-0.2, 0.2].forEach((dx) => cube(crane, 0.07, 13, 0.07, yellow, 4.3 + dx, 6.5, -2.4));
+    for (let y = 0.4; y < 12.8; y += 0.6) cube(crane, 0.56, 0.05, 0.05, yellow, 4.3, y, -2.4).rotation.z = (Math.round(y / 0.6) % 2 ? 0.75 : -0.75);
+    cube(crane, 9.5, 0.16, 0.16, yellow, 1, 13, -2.4);
+    cube(crane, 0.8, 0.5, 0.5, dark, 5.4, 12.7, -2.4);
+    const cable = cube(crane, 0.025, 1, 0.025, dark, -1, 12, -2.4);
+    const load = cube(crane, 1.6, 0.2, 0.5, stone, -1, 11.5, -2.4);
+
+    // Floors: first the concrete frame, then glass, balconies and lights
+    const frames = [], fronts = [], lamps = [];
+    const window3d = (g, x, y, z, w, turn) => {
+      const glass = mat('#3f6f9c', { metalness: 0.85, roughness: 0.08, envMap: env, emissive: '#ffbe6b', emissiveIntensity: 0 });
+      const pane = new T.Group(); pane.position.set(x, y, z); pane.rotation.y = turn; g.add(pane);
+      cube(pane, w, 0.82, 0.05, glass, 0, 0, 0);
+      cube(pane, 0.04, 0.84, 0.08, dark, 0, 0, 0);
+      cube(pane, w + 0.06, 0.04, 0.09, dark, 0, 0.42, 0);
+      lamps.push(glass);
+    };
+    for (let f = 0; f < 9; f++) {
+      const y = 0.1 + f * 1.1;
+      const frameG = new T.Group(), front = new T.Group(); scene.add(frameG, front);
+      cube(frameG, 6.3, 0.14, 4.3, white, 0, y + 1.05, 0);
+      [-2.9, -1, 1, 2.9].forEach((x) => [-1.9, 1.9].forEach((z) => cube(frameG, 0.18, 1, 0.18, stone, x, y + 0.5, z)));
+      cube(front, 5.7, 0.98, 3.6, stone, 0, y + 0.49, -0.05);
+      [-2.3, -1.15, 0, 1.15, 2.3].forEach((x) => window3d(front, x, y + 0.52, 1.8, 0.92, 0));
+      [-1.1, 0.3].forEach((z) => { window3d(front, 2.87, y + 0.52, z, 1, Math.PI / 2); window3d(front, -2.87, y + 0.52, z, 1, Math.PI / 2); });
+      cube(front, 0.35, 1.1, 0.5, wood, 0.58, y + 0.55, 1.95);
+      if (f > 0) [-1.75, 1.75].forEach((x) => {
+        cube(front, 2.1, 0.1, 0.85, white, x, y + 0.02, 2.4);
+        cube(front, 2.1, 0.45, 0.03, rail, x, y + 0.3, 2.81);
+        [-1.04, 1.04].forEach((dx) => cube(front, 0.03, 0.45, 0.8, rail, x + dx, y + 0.3, 2.41));
+        cube(front, 2.14, 0.035, 0.06, dark, x, y + 0.54, 2.81);
+        if ((f + (x > 0)) % 2) { add(front, new T.IcosahedronGeometry(0.17, 0), leaf, x + 0.75, y + 0.25, 2.55); }
+      });
+      frameG.visible = front.visible = false;
+      frames.push(frameG); fronts.push(front);
+    }
+    const roof = new T.Group(); scene.add(roof);
+    cube(roof, 6.4, 0.3, 4.4, dark, 0, 10.2, 0);
+    cube(roof, 2.2, 0.7, 1.6, white, -0.8, 10.7, -0.4);
+    roof.visible = false;
+
+    const ease = (v) => { const x = Math.min(1, Math.max(0, v)); return 1 - Math.pow(1 - x, 3); };
+    const rise = (g, p, drop) => { g.visible = p > 0; g.position.y = (1 - ease(p)) * drop; };
+    const start = performance.now();
+    box.classList.add('go');
+    const tick = (now) => {
+      const s = (now - start) / 1000;
+      frames.forEach((g, f) => rise(g, (s - 0.5 - f * 0.28) / 0.5, 2.5));
+      fronts.forEach((g, f) => rise(g, (s - 2 - f * 0.28) / 0.6, -0.5));
+      rise(roof, (s - 4.8) / 0.6, 2);
+      lamps.forEach((m, i) => { if ((i * 7) % 11 < 7) m.emissiveIntensity = 0.85 * ease((s - 5.3 - ((i * 13) % 17) * 0.08) / 0.5); });
+      glow.intensity = 1.4 * ease((s - 5.5) / 1);
+      bulb.emissiveIntensity = ease((s - 5.5) / 1);
+      sun.intensity = 1.15 - 0.55 * ease((s - 5) / 2);
+      const top = Math.min(10, Math.max(1.5, (s - 0.5) * 3.6));
+      load.position.y = top + 1.2; cable.scale.y = 13 - top - 1.2; cable.position.y = (13 + top + 1.2) / 2;
+      crane.position.y = -16 * ease((s - 5.6) / 1.4);
+      const far3 = Math.max(21, 10.5 / (0.728 * aspect));
+      const angle = 0.75 - 0.45 * ease(s / 7.5), dist = far3 * (1.12 - 0.12 * ease(s / 7));
+      camera.position.set(Math.sin(angle) * dist, 3.5 + 4 * ease(s / 6), Math.cos(angle) * dist);
+      camera.lookAt(0, 3 + 2.4 * ease(s / 5), 0);
+      renderer.render(scene, camera);
+      if (s > 8.3) close();
+      if (!closed || s < 9.2) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
   }
-  say('Breaking ground', 'ቁፋሮ');
-  [[1400, 'Laying the foundation', 'መሠረት መጣል'], [2000, 'Raising the structure', 'ወለሎችን መገንባት'],
-   [4400, 'Finishing', 'ማጠናቀቅ'], [5600, 'Welcome to your new home', 'እንኳን ወደ አዲሱ ቤትዎ በደህና መጡ']]
-    .forEach(([ms, en, am]) => timers.push(setTimeout(say, ms, en, am)));
-  timers.push(setTimeout(close, 7500));
 })();
 
 // Less empty space on the home page
@@ -554,3 +619,19 @@ footer{font-size:13px;padding:24px 20px 32px!important}
   }, { threshold: 0.15 });
   [$('#lead'), $('footer')].forEach((el) => el && watch.observe(el));
 })();
+
+// Glowing WhatsApp button, shorter cards, no empty space at the bottom
+document.head.appendChild(document.createElement('style')).textContent = `
+body{padding-bottom:0!important;min-height:0!important}
+footer{margin-bottom:0!important;padding-bottom:16px!important}
+#social{margin-bottom:0!important}
+.float{bottom:90px!important;right:20px!important;font-size:16px!important;padding:14px 22px!important;z-index:50;animation:glow 1.6s ease-in-out infinite!important}
+.float:hover{animation-play-state:paused!important}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 3px #25d366)}50%{filter:drop-shadow(0 0 16px #5dff9b) brightness(1.12)}}
+@media (max-width:700px){
+.float{bottom:calc(48px + env(safe-area-inset-bottom,0px))!important;right:12px!important;font-size:13px!important;padding:12px 16px!important}
+footer{padding:18px 16px 14px!important}
+.card img:first-child,.card .ph{aspect-ratio:16/8!important}
+.card{padding:12px!important;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){.float{animation:none!important;filter:drop-shadow(0 0 8px #25d366)}}`;
