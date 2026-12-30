@@ -464,3 +464,47 @@ function showcase(items) {
   onLang.push(draw);
   draw();
 }
+
+// Tap a property card: the top background changes to that property
+(() => {
+  const hero = $('.hero'), grid = $('#grid');
+  if (!hero || !grid) return;
+  document.head.appendChild(document.createElement('style')).textContent = `
+.hero{position:relative!important;overflow:hidden}
+.hero .copy{position:relative!important;z-index:2}
+#herobg{position:absolute;inset:0;z-index:1;background-size:cover;background-position:center;opacity:0;transition:opacity .6s;pointer-events:none}
+#herobg.on{opacity:1}
+#picked{display:block;margin:12px auto 0;width:auto!important;max-width:100%;background:#000a;color:#fff;border:1px solid #dfb55c;border-radius:20px;padding:6px 14px!important;cursor:pointer}
+#picked[hidden]{display:none}
+.card{cursor:pointer}
+.card.chosen{outline:2px solid #dfb55c}`;
+  const bg = document.createElement('div'), chip = document.createElement('button');
+  bg.id = 'herobg';
+  chip.id = 'picked'; chip.type = 'button'; chip.hidden = true;
+  hero.prepend(bg);
+  hero.querySelector('.copy').append(chip);
+  const shade = 'linear-gradient(#07101fb3,#07101f80),';
+
+  grid.addEventListener('click', (e) => {
+    const card = e.target.closest('.card');
+    if (!card || e.target.closest('a,button,input,label,details')) return;
+    const name = card.querySelector('h3').textContent;
+    const img = card.querySelector('img');
+    // Real photo if it loaded, otherwise a colour made from the name
+    const hue = [...name].reduce((h, c) => (h + c.charCodeAt(0) * 7) % 360, 0);
+    bg.style.backgroundImage = shade + (img?.naturalWidth
+      ? `url("${img.src.replace(/"/g, '%22')}")`
+      : `linear-gradient(135deg,hsl(${hue} 55% 38%),hsl(${(hue + 60) % 360} 60% 18%))`);
+    bg.classList.add('on');
+    chip.textContent = `${name}  ✕`;
+    chip.hidden = false;
+    grid.querySelectorAll('.chosen').forEach((c) => c.classList.remove('chosen'));
+    card.classList.add('chosen');
+    hero.scrollIntoView({ behavior: 'smooth' });
+  });
+  chip.addEventListener('click', () => {
+    bg.classList.remove('on');
+    chip.hidden = true;
+    grid.querySelectorAll('.chosen').forEach((c) => c.classList.remove('chosen'));
+  });
+})();
