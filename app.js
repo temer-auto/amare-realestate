@@ -486,7 +486,7 @@ function showcase(items) {
   const box = document.createElement('section');
   box.id = 'show';
   $('#listings').before(box);
-  let n = 0, paused = false, startX = 0;
+  let n = 0, paused = false, startX = 0, until = 0;
 
   const draw = () => {
     const place = places[n], extra = PROJECTS[place] || {};
@@ -504,28 +504,31 @@ function showcase(items) {
         <button type="button" class="btn view">${t('View properties', 'ንብረቶቹን ይመልከቱ')}</button>
       </div></div>
       <div class="tabs">${places.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${i === n}">${esc(p)}</button>`).join('')}</div>`;
-    box.querySelector('.tabs').scrollLeft = scroll;
+    const tabs = box.querySelector('.tabs'), on = tabs.children[n];
+    tabs.scrollLeft = scroll;
+    tabs.scrollTo({ left: on.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
     box.querySelector('img')?.addEventListener('error', (e) => e.target.remove());
   };
   const go = (i) => { n = (i + places.length) % places.length; draw(); };
 
   box.addEventListener('click', (e) => {
     const tab = e.target.closest('[data-i]');
-    if (tab) { paused = true; go(+tab.dataset.i); }
+    if (tab) { hold(); go(+tab.dataset.i); }
     if (e.target.closest('.view')) {
       $('#loc').value = places[n];
       $('#loc').dispatchEvent(new Event('input'));
       $('#listings').scrollIntoView({ behavior: 'smooth' });
     }
   });
-  box.addEventListener('mouseenter', () => { paused = true; });
-  box.addEventListener('mouseleave', () => { paused = false; });
-  box.addEventListener('touchstart', (e) => { paused = true; startX = e.touches[0].clientX; }, { passive: true });
+  const hold = () => { until = Date.now() + 6000; };
+  box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') paused = true; });
+  box.addEventListener('pointerleave', () => { paused = false; });
+  box.addEventListener('touchstart', (e) => { hold(); startX = e.touches[0].clientX; }, { passive: true });
   box.addEventListener('touchend', (e) => {
     const move = e.changedTouches[0].clientX - startX;
     if (!e.target.closest('.tabs') && Math.abs(move) > 50) go(n + (move < 0 ? 1 : -1));
   }, { passive: true });
-  setInterval(() => { if (!paused) go(n + 1); }, 5000);
+  setInterval(() => { if (!paused && Date.now() > until) go(n + 1); }, 4000);
   onLang.push(draw);
   draw();
 }
@@ -635,3 +638,42 @@ footer{padding:18px 16px 14px!important}
 .card{padding:12px!important;gap:6px}
 }
 @media (prefers-reduced-motion:reduce){.float{animation:none!important;filter:drop-shadow(0 0 8px #25d366)}}`;
+
+// Chat button: soft glow, and it can be dragged up and down
+document.head.appendChild(document.createElement('style')).textContent = `
+.float{animation:soft 3.5s ease-in-out infinite!important;touch-action:none;user-select:none;-webkit-user-drag:none}
+@keyframes soft{0%,70%,100%{filter:drop-shadow(0 2px 4px #0006)}85%{filter:drop-shadow(0 0 7px #25d36699)}}
+.facts{display:grid!important;grid-template-columns:1fr;align-content:center}
+@media (max-width:700px){.facts{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.float{animation:none!important}}`;
+
+(() => {
+  const chat = $('.float');
+  if (!chat) return;
+  let startY = 0, startBottom = 0, moved = false, held = false;
+  const place = (px) => {
+    const max = innerHeight - chat.offsetHeight - 90; // stay below the header
+    chat.style.setProperty('bottom', `${Math.max(12, Math.min(max, px))}px`, 'important');
+  };
+  try { const saved = +localStorage.getItem('chatY'); if (saved) place(saved); } catch {}
+  chat.addEventListener('pointerdown', (e) => {
+    held = true; moved = false;
+    startY = e.clientY;
+    startBottom = parseFloat(getComputedStyle(chat).bottom);
+    chat.setPointerCapture(e.pointerId);
+  });
+  chat.addEventListener('pointermove', (e) => {
+    if (!held) return;
+    if (Math.abs(e.clientY - startY) > 8) moved = true;
+    if (moved) place(startBottom + startY - e.clientY);
+  });
+  const drop = () => {
+    held = false;
+    if (moved) try { localStorage.setItem('chatY', parseFloat(chat.style.bottom)); } catch {}
+  };
+  chat.addEventListener('pointerup', drop);
+  chat.addEventListener('pointercancel', drop);
+  chat.addEventListener('dragstart', (e) => e.preventDefault());
+  // A drag must not open WhatsApp
+  chat.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } });
+})();
